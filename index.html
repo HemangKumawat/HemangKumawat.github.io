@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hxn3kb6j8afCB8W1ENMN1rRk7BlC0fsZbkiik+Nmmq0=' 'sha256-6dLBAUqpHUJ9TlRPz9xEp3fRpu/GCc2Dg3C+KP44C28='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action https://formsubmit.co; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hxn3kb6j8afCB8W1ENMN1rRk7BlC0fsZbkiik+Nmmq0=' 'sha256-6dLBAUqpHUJ9TlRPz9xEp3fRpu/GCc2Dg3C+KP44C28='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action https://api.web3forms.com; connect-src 'none'">
   <title>Hemang Kumawat — Physics, verification &amp; curiosity map</title>
   <meta name="description" content="Hemang Kumawat, MSc Physics student in Berlin: EEG finite-element inverse models, open scientific verification tools, and a map of ideas across fields.">
   <style>/* Tokens: one set, two skies. Day is a parchment codex, night a deep-blue sky. light-dark() picks
@@ -278,13 +278,13 @@ dialog h3.eyebrow{margin:24px 0 10px}#about ul{padding-left:20px;font-size:13px;
           </div>
           <p class="contact-line"><span class="muted">Profiles:</span> <span id="footer-contacts"></span></p>
         </div>
-        <form id="contact-form" class="contact-form" action="https://formsubmit.co/hello@hemang.science" method="POST">
+        <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
           <p id="form-sent-banner" class="sent-banner" role="status" hidden>Message sent. Thanks for reaching out, I will reply soon.</p>
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <input type="hidden" name="_subject" value="New message via hemang.science">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://hemang.science/?sent=1#contact">
+          <input type="hidden" name="access_key" value="4125910c-0ff3-4978-bd32-5d3837543ad4">
+          <input type="hidden" name="subject" value="New message via hemang.science">
+          <input type="hidden" name="from_name" value="hemang.science">
+          <input type="hidden" name="redirect" value="https://hemang.science/?sent=1#contact">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label><span>Your name</span><input type="text" name="name" required autocomplete="name" placeholder="Name"></label>
           <label><span>Your email</span><input type="email" name="email" required autocomplete="email" placeholder="Email address"></label>
           <label><span>Topic</span>
