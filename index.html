@@ -34,7 +34,7 @@ button:hover{background:var(--hover);border-color:var(--accent)}
 a{color:inherit;text-underline-offset:5px}p{margin:0 0 16px}h1,h2,h3{font-weight:400;margin:0;line-height:1.08}h1,h2{font-family:var(--serif)}
 .skip{position:absolute;top:-100px;left:20px;z-index:20;padding:12px;background:var(--ink);color:var(--page)}.skip:focus{top:10px}
 header{max-width:1148px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:15px}
-.wordmark{font-size:11px;letter-spacing:.15em;text-decoration:none;display:flex;align-items:center;gap:12px;min-height:44px}.wordmark>span{font-size:30px;color:var(--accent);line-height:1}
+.wordmark{font-size:11px;letter-spacing:.15em;text-decoration:none;display:flex;align-items:center;gap:11px;min-height:44px}.wordmark .mark{color:var(--accent);flex:none;display:block}
 .header-right{display:flex;align-items:center;gap:18px}.header-right a{font-size:13px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .header-right a:hover{text-decoration:underline}.header-right button{font-size:13px;padding:6px 12px}
 .theme-toggle{display:inline-flex;align-items:center;gap:8px;border-radius:999px!important}
@@ -181,7 +181,7 @@ dialog h3.eyebrow{margin:24px 0 10px}#about ul{padding-left:20px;font-size:13px;
 @media(max-width:1000px){.sky-wrap{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}.atlas{height:600px;position:relative}}
 @media(max-width:900px){.direction-grid,.shelf-list{grid-template-columns:1fr}.equation-box{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.search-label{grid-column:1/-1}.results{grid-template-columns:1fr 1fr}footer{margin-inline:24px}}
 @media(max-width:599px){.atlas{display:none}.side{border-top:0}}
-@media(max-width:580px){header{padding:12px 16px}.wordmark{font-size:9px;letter-spacing:.08em;gap:7px}.wordmark>span{font-size:24px}.header-right{gap:10px}.header-right a{display:none}.header-right button{font-size:12px;padding:4px 10px;min-height:40px}
+@media(max-width:580px){header{padding:12px 16px}.wordmark{font-size:9px;letter-spacing:.08em;gap:7px}.wordmark .mark{width:22px;height:16px}.header-right{gap:10px}.header-right a{display:none}.header-right button{font-size:12px;padding:4px 10px;min-height:40px}
   main>section{padding-inline:16px}.index-heading{display:block}.index-heading h2{font-size:30px}.index-heading>.muted{text-align:left;margin-top:12px}
   .atlas{height:560px}a[id^=open-] span{font-size:17px;line-height:22px}.map-top,.map-bottom{left:12px;right:12px}.map-top{font-size:8px}.map-key{gap:5px}.map-bottom p{font-size:10px}.map-bottom p span{display:none}
   .galaxy-label{max-width:150px;padding:4px 6px}.galaxy-label strong{font-size:15px}.galaxy-label small{font-size:8px}.galaxies{gap:2px}.galaxies button{padding:9px;font-size:11px}
@@ -193,7 +193,7 @@ dialog h3.eyebrow{margin:24px 0 10px}#about ul{padding-left:20px;font-size:13px;
 <body>
   <a class="skip" href="#atlas">Skip to the ontology map</a>
   <header>
-    <a class="wordmark" href="#" aria-label="Hemang Kumawat, back to the top"><span aria-hidden="true">✻</span> HEMANG KUMAWAT</a>
+    <a class="wordmark" href="#" aria-label="Hemang Kumawat, back to the top"><svg class="mark" viewBox="0 0 28 20" width="26" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="10.2" cy="10" r="6.8"/><circle cx="17.8" cy="10" r="6.8"/><path d="M14 6.6 16.4 10 14 13.4 11.6 10Z" fill="currentColor" stroke="none"/></svg> HEMANG KUMAWAT</a>
     <nav class="header-right" aria-label="Page">
       <a href="#experience">Experience</a><a href="#builds">Builds</a><a href="#directions">Directions</a><a href="#shelf">Shelf</a><a href="#atlas">Map</a>
       <button id="theme-toggle" class="theme-toggle" aria-pressed="false"><span aria-hidden="true" class="theme-icon"></span><span id="theme-label">Night sky</span></button>
