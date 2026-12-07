@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hxn3kb6j8afCB8W1ENMN1rRk7BlC0fsZbkiik+Nmmq0=' 'sha256-6dLBAUqpHUJ9TlRPz9xEp3fRpu/GCc2Dg3C+KP44C28='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action https://api.web3forms.com; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IPMRj42tTqN3Nkz13WN1KC0Cc6wmuY81WFdip40pOuU=' 'sha256-W5ym2zb8dnyeNltDXP0EV0afr2PRd/NBIgp7SDQPxGQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action https://api.web3forms.com; connect-src 'none'">
   <title>Hemang Kumawat — Physics, verification &amp; curiosity map</title>
   <meta name="description" content="Hemang Kumawat, MSc Physics student in Berlin: EEG finite-element inverse models, open scientific verification tools, and a map of ideas across fields.">
   <style>/* Tokens: one set, two skies. Day is a parchment codex, night a deep-blue sky. light-dark() picks
@@ -179,12 +179,12 @@ dialog h3.eyebrow{margin:24px 0 10px}#about ul{padding-left:20px;font-size:13px;
 @media(min-width:1001px){#sky{mask-image:linear-gradient(#000 80%,transparent)}}
 @media(max-width:1000px){.sky-wrap{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}.atlas{height:580px;position:relative}}
 @media(max-width:900px){.focus-row,.contact-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.search-label{grid-column:1/-1}.results{grid-template-columns:1fr 1fr}footer{margin-inline:24px}}
-@media(max-width:599px){.atlas{display:none}.side{border-top:0}}
 @media(max-width:580px){header{padding:12px 16px}.wordmark{font-size:10px;letter-spacing:.1em;gap:8px}.wordmark .mark{width:22px;height:16px}.header-right{width:100%;justify-content:space-between;gap:8px}.header-links{gap:2px 12px}.header-right a{font-size:12px;min-height:36px}.header-right button{font-size:12px;padding:4px 10px;min-height:38px}
   main>section{padding-inline:16px}.index-heading{display:block}.index-heading h2{font-size:30px}.index-heading>.muted{text-align:left;margin-top:10px}
   .contact-intro h2{font-size:30px}.contact-form{padding:18px}
-  a[id^=open-] span{font-size:17px;line-height:22px}.map-top,.map-bottom{left:12px;right:12px}.map-top{font-size:8px}.map-key{gap:5px}.map-bottom p{font-size:10px}.map-bottom p span{display:none}
-  .galaxy-label{max-width:150px;padding:4px 6px}.galaxy-label strong{font-size:15px}.galaxy-label small{font-size:8px}.galaxies{gap:2px}.galaxies button{padding:9px;font-size:11px}
+  .atlas{height:520px}.map-key-legend{display:none}.topic-toggle{font-size:9px;padding:4px 9px;min-height:30px;margin-left:0}
+  a[id^=open-] span{font-size:17px;line-height:22px}.map-top,.map-bottom{left:12px;right:12px}.map-top{top:12px;font-size:9px}.map-key{gap:5px}.map-bottom{bottom:12px}.map-bottom p{font-size:10px}.map-bottom p span{display:none}
+  .galaxy-label{max-width:154px;padding:4px 7px}.galaxy-label strong{font-size:14px}.galaxy-label small{font-size:8px}.galaxies{gap:2px}.galaxies button{padding:9px;font-size:11px}
   .side{padding:20px 16px}.results{grid-template-columns:1fr}.star-card{min-height:110px;padding:16px 0}footer{margin-inline:16px;align-items:start;flex-direction:column;gap:12px}footer button{padding-left:0}dialog{padding:28px 18px}dialog h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}#card-hero,figure[id^=plate-]{transform:none!important}}
 </style>
@@ -218,7 +218,7 @@ dialog h3.eyebrow{margin:24px 0 10px}#about ul{padding-left:20px;font-size:13px;
       <nav class="galaxies" id="galaxies" aria-label="Explore a galaxy"><button class="active" aria-pressed="true" data-galaxy="">Whole atlas</button></nav>
       <div class="sky-wrap">
         <div class="atlas" aria-label="Interactive galaxy map" role="group">
-          <div class="map-top"><span id="map-caption">THE WHOLE ATLAS</span><span class="map-key"><i class="work-symbol"></i> Project <i class="reference-symbol"></i> Topic <i class="link-symbol"></i> Link <button id="toggle-topics" class="topic-toggle" aria-pressed="false">Show explored topics</button></span></div>
+          <div class="map-top"><span id="map-caption">THE WHOLE ATLAS</span><span class="map-key"><span class="map-key-legend"><i class="work-symbol"></i> Project <i class="reference-symbol"></i> Topic <i class="link-symbol"></i> Link</span><button id="toggle-topics" class="topic-toggle" aria-pressed="false">Show explored topics</button></span></div>
           <canvas id="sky" aria-hidden="true"></canvas>
           <div id="labels"></div>
           <div class="map-bottom"><p id="map-help">Pick a cluster or tap a diamond<br><span>Drag to pan. Use + / − to zoom.</span></p><div class="zoom" aria-label="Map controls"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Reset map">↺</button><button id="zoom-in" aria-label="Zoom in">+</button></div></div>
@@ -349,7 +349,7 @@ var GalaxyModel = (() => {
   }
   function centers(width, height) {
     const points = width < 580 ?
-      [[.25,.18],[.75,.18],[.25,.45],[.75,.45],[.25,.72],[.75,.72]] :  // Bottom row clears the zoom bar.
+      [[.26,.20],[.74,.20],[.26,.47],[.74,.47],[.26,.74],[.74,.74]] :  // Mobile 2x3 clears top bar and zoom bar.
       [[.20,.27],[.49,.23],[.79,.28],[.20,.70],[.50,.70],[.80,.70]];
     return points.map(([x, y]) => ({x: x * width, y: y * height}));
   }
@@ -579,10 +579,8 @@ var GalaxyModel = (() => {
     const galaxy = galaxyOf[side ? themeGalaxy[side] : state.galaxy];
     byId("side-kicker").textContent = galaxy ? galaxy.name.toUpperCase() : "CLUSTERS & PROJECTS";
     byId("side-title").textContent = side ? themes[side] : galaxy ? galaxy.name : "Pick a cluster to explore.";
-    const mobile = window.innerWidth < 600;
     byId("side-line").textContent = side ? sides[side] : galaxy ? galaxy.blurb :
-      (mobile ? "Choose a cluster above to see its projects and themes."
-        : "Six clusters across physics, mind, AI, hardware, and biology. Click a cluster or hover a diamond to inspect.");
+      "Six clusters across physics, mind, AI, hardware, and biology. Tap a cluster or diamond on the map to inspect.";
     const chips = byId("theme-chips"); chips.replaceChildren();
     if (galaxy) {
       for (const [id, name] of galaxy.themes) {
@@ -750,7 +748,7 @@ var GalaxyModel = (() => {
       const label = labels.querySelector(".galaxy-label[data-galaxy='" + g.id + "']");
       label.hidden = !!state.galaxy;
       label.style.left = p.x + "px";
-      label.style.top = Math.min(height - 72, p.y + Math.min(width < 580 ? 58 : 74, radius * .45)) + "px";
+      label.style.top = Math.min(height - 70, p.y + Math.min(width < 580 ? 44 : 74, radius * .45)) + "px";
       const here = visible.filter(s => s.galaxy === g.id);
       const works = here.filter(s => s.kind === "work").length;
       label.querySelector("small").textContent = number(works) + (works === 1 ? " PROJECT · " : " PROJECTS · ") +
