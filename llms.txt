@@ -1,0 +1,37 @@
+# Hemang Kumawat — hemang.science
+
+> Physicist (MSc Physics, University of Münster, thesis in progress) and systems builder in Berlin wiring AI models into real machines, lab instruments, and Lean 4 proof checkers.
+
+- Website: https://hemang.science/
+- BioEM-RS Showcase: https://hemang.science/bioem-rs/
+- BioEM-RS Live Thesis Queue: https://hemang.science/bioem-rs/thesis/
+- BioEM-RS 10-Pillar Results: https://hemang.science/bioem-rs/results/
+- BioEM-RS 3D Brain & SEP Explorer: https://hemang.science/bioem-rs/explorer/
+- GitHub: https://github.com/HemangKumawat
+- More Moonshots: https://www.moremoonshots.com/hemang-kumawat
+- LinkedIn: https://www.linkedin.com/in/hemang-kumawat-97299a232
+- Contact: hello@hemang.science
+
+## Core Work & Measured Proof Points (as of 2026-12-09)
+
+- **444 zero-sorry Lean 4 theorems** across physics, accounting/ERP invariants, fleet scheduling, and reactive notebooks:
+  - **Statera** (`210` theorems, public MIT/Apache-2.0): https://github.com/HemangKumawat/statera — formally verified, post-quantum (`X25519MLKEM768` + `ML-DSA-65`) single-binary Rust ERP & CRM.
+  - **BioEM-RS** (`107` theorems across 21 modules, public MIT/Apache-2.0): https://github.com/HemangKumawat/bioem-rs — 5 pure-Rust crates for EEG, MEG, and OPM-MEG bioelectromagnetism: FP64 AMGX 2.5 transfer matrices & analytical Local Subtraction (`< 5 GiB` RSS on 34.66M tets), Vulkan 1.4 ray-query cortical-to-CSF distance (`0.808 ms` for 5,000 dipoles on SimNIBS Ernie), `#![forbid(unsafe_code)]` exact invariant-subspace Kalman & Matérn-3/2 RTS smoothing (`14.49 TiB` to `5.0 MiB` on 223k-DOF NYHead), and convex Frank–Wolfe / Kiefer–Wolfowitz D-optimal OPM array design.
+  - **Command Deck** (`60` theorems, private, in progress): Lean-proved `ProjectDag` orchestrator, `CapabilityGateway` project-scoped API keys, closed-catalog A2UI surfaces, and `Ontology` / `Synthesis` specs.
+  - **SOMA & ALETHEIA-NEXUS** (`53` theorems across 6 specs, private, in progress): a model-agnostic harness that turns servers, a home GPU workstation, a laptop, and Linux phones into an AI model's sense organs. Holds 353 declared machine facts with live SHA-256 drift diffing, crawlable depth mandala (`soma see --depth 1|2`), passive Mycelial fleet graph, KV-cache-preserving delta-only state piercing, pure-Rust GPU/CPU/RAM resource distributor (`resourced`, 14 theorems including `laptop_never_dispatched`, HAMi-core GPU co-packing, and `cuda-checkpoint` VRAM-to-RAM-to-swap offloading), and a 3-tier L1 FTS5 Discovery Bubble to multi-terabyte Knowledge Suitcase memory hierarchy (~30k LOC Python, ~25k LOC Rust; 1 operator, private demo on request).
+  - **marimo-rs** (`14` theorems, public MIT/Apache-2.0): https://github.com/HemangKumawat/marimo-rs — clean-room pure-Rust reactive notebook, SQLite SQL runner, Axum IDE, and a 41 KiB zero-dependency Rust/WASM spatial-grid & brush/lasso engine powering the interactive Knowledge Embedding Atlas at https://hemang.science/#atlas.
+
+## Hardware, Kernel, Verification & Civic Builds
+
+- **egis-fingerprint** (public Rust, v0.4.0): https://github.com/HemangKumawat/egis-fingerprint — `fprintd`-compatible Linux driver for the Egis ETU905A80-E sensor with SDCP attestation.
+- **omarchy-mobile-coral** (public, upstream PR merged): https://github.com/derekross/omamobile/pull/52 — mainline Linux 6.17 bring-up on Pixel 4 XL (13 subsystems in testing; sensor/Soli radar embodiment direction still open).
+- **Claim Guard for Research** (public Python, MIT): https://github.com/HemangKumawat/claim-guard-research — offline Crossref/OpenAlex manuscript citation verifier built after catching fabricated DOIs in the thesis pipeline.
+- **Germany Homelessness Atlas** (public): https://github.com/HemangKumawat/germany-homelessness-atlas — public-record civic atlas of homelessness in Germany (Destatis counts, Träger, contracts, housing law) with every number anchored to an archived primary source.
+- **vphone-spark** (public Rust): https://github.com/HemangKumawat/vphone-spark — `aarch64` / DGX Spark port and 17-tool Rust MCP control plane (48 tests green on arm64 CI; awaiting Spark hardware).
+- **Local GPU inference & optics background:** measured n-gram speculative decoding on `llama.cpp` (50 to 174 tok/s, 3.5x on context-reproduction workloads), rejected vLLM on measured VRAM fit, honest negative write-up on 2-bit KV-cache quantization overshoot; hands-on MSc optics labs (Q-switched Nd:YAG 1064→532 nm SHG, two-photon fluorescence microscope) and BSc 10-inch Dobsonian telescope & cloud chamber builds.
+
+## Working Style & Calibration
+
+- AI coding agents write most implementation; Hemang owns the physics, formal Lean 4 invariants, architecture, and verification on real hardware.
+- Status honesty: MSc thesis is in progress; SOMA, Command Deck, and DraftKeel are private and in progress (1 operator, no external users yet, private demo on request).
+- Open to ambitious research teams, scientific-AI / verified-physics / lab-automation labs, fellowships, grants, second-machine SOMA testers, and people who like breaking formal or experimental verifiers (Berlin, Europe, or remote).
