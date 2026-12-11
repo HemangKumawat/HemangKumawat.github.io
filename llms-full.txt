@@ -1,0 +1,65 @@
+# Hemang Kumawat — Full Public Dossier (hemang.science)
+
+Last updated: 2026-12-11
+Canonical site: https://hemang.science/
+Summary file: https://hemang.science/llms.txt
+Contact: hello@hemang.science
+GitHub: https://github.com/HemangKumawat
+More Moonshots: https://www.moremoonshots.com/hemang-kumawat
+LinkedIn: https://www.linkedin.com/in/hemang-kumawat-97299a232
+Operating System across entire stack: Omarchy (https://omarchy.org/)
+
+## Overview
+
+Finishing my MSc thesis on EEG brain-source modeling (Institute for Biomagnetism and Biosignal Analysis, University of Münster), based in Berlin. Singularity as a sword against lethargic, bureaucratic academia. Science with tools that verify their own work.
+
+Right now that means GPU physics solvers (BioEM-RS), a clean-room Rust reactive notebook (marimo-rs), my own multi-machine agent setup (SOMA & Command Deck), formally verified accounting/email tools (Statera & DraftKeel), and Linux drivers. AI coding agents write most of the code; I decide what gets built, verify the math and tests, and run it.
+
+## 1. BioEM-RS (Public · Rust + Lean 4 · MIT/Apache-2.0)
+- Repository: https://github.com/HemangKumawat/bioem-rs
+- Showcase: https://hemang.science/bioem-rs/
+- 10-pillar results: https://hemang.science/bioem-rs/results/
+- 3D brain & SEP explorer: https://hemang.science/bioem-rs/explorer/
+- Live thesis queue: https://hemang.science/bioem-rs/thesis/
+- Specifications & measured results:
+  - `duneuro-amgx`: P1 tetrahedral stiffness assembly, FP64 AMGX 2.5 transfer matrices, analytical Local Subtraction (`lsub0–lsub3`), and streaming POD–Galerkin ROMs (`< 5 GiB` RSS on 34.66M tetrahedra).
+  - `bioem-rt`: Vulkan 1.4 ray-query (`VK_KHR_ray_query`) cortical-to-CSF distance in `0.808 ms` for 5,000 dipoles on 34.66M-tet SimNIBS Ernie.
+  - `subspace-skf`: `#![forbid(unsafe_code)]` invariant-subspace Kalman & Matérn-3/2 RTS smoothing with Gavish–Donoho SVD — shrinking 223k-DOF NYHead storage from `14.49 TiB` to `5.0 MiB`.
+  - `bioem-cal` & Lean 4: Frank–Wolfe D-optimal OPM array design + `107` zero-sorry Lean 4 theorems across 21 modules (including catching a missing `sqrt` in upstream Zeffiro `kf_sL_update.m:18`).
+
+## 2. marimo-rs (Public · Rust + WASM + Lean 4 · v0.2.0 · MIT/Apache-2.0)
+- Repository: https://github.com/HemangKumawat/marimo-rs
+- Release: https://github.com/HemangKumawat/marimo-rs/releases/tag/v0.2.0
+- Specifications & measured results:
+  - Python 3.12+ AST scope analysis (`rustpython-parser`), certified topological ordering, and minimal cycle witnesses.
+  - Incremental persistent Python + SQLite worker with isolated protocol FD, live UI widget overrides, and downstream skipping on error.
+  - Mode-isolated Axum HTTP/WebSocket IDE and app server with SHA-256 CSP, `.ipynb` converter, and offline single-file HTML/WASM export.
+  - `17` zero-sorry Lean 4 theorems covering DAG reactivity and spatial-grid completeness; `51 KiB` zero-dependency WASM handles brush/lasso filtering and k-NN in the Knowledge Observatory at https://hemang.science/#atlas.
+
+## 3. SOMA & Command Deck (Private · In Progress · Python + Rust + Lean 4)
+- Overview: https://www.moremoonshots.com/hemang-kumawat
+- Specifications:
+  - Declared machine state: `declaration.toml` + SHA-256 diffing across `353` facts (units, ports, users, configs), injecting only changed deltas at the prompt tail so prefix caches stay warm.
+  - Local-first memory: FTS5 local index → multi-TB offline library (papers, ontologies, Wikipedia/SE ZIMs) before falling back to web search.
+  - `resourced` (`14` Lean 4 theorems): Pure-Rust GPU/RAM/swap job scheduler with HAMi-core GPU sharing, `cuda-checkpoint` VRAM offloading, and laptop kept interactive-only by theorem.
+  - Command Deck (`60` Lean 4 theorems): DAG task orchestrator, project-scoped API keys, and zero-history adversarial review passes. ~30k LOC Python + ~25k LOC Rust; 1 operator (Hemang), private demo on request.
+
+## 4. Statera & DraftKeel (Rust + Lean 4)
+- Statera (public, MIT/Apache-2.0): https://github.com/HemangKumawat/statera — Single-binary Rust ERP & CRM with `210` zero-sorry Lean 4 theorems proving double-entry conservation invariants + post-quantum `X25519MLKEM768` and `ML-DSA-65`.
+- DraftKeel (private): Local email drafting tool backed by a Lean-checked state machine that guarantees AI-written replies only save locally as drafts and can never auto-send.
+
+## 5. Linux Drivers, Phone Kernel & Local GPUs (Public · Rust + Linux 6.17)
+- `egis-fingerprint` (`v0.4.0`): https://github.com/HemangKumawat/egis-fingerprint — Pure-Rust `fprintd` Linux driver for the Egis ETU905A80-E (`1c7a:0582`) sensor with SDCP attestation.
+- `omarchy-mobile-coral`: https://github.com/derekross/omamobile/pull/52 — Mainline Linux 6.17 on Pixel 4 XL (13 subsystems in testing, upstream PR #52 merged; Soli radar still open).
+- Local GPU inference: Measured n-gram speculative decoding on `llama.cpp` (`50 → 174 tok/s`, 3.5× on context reproduction); rejected vLLM on VRAM fit; negative result on 2-bit KV-cache correction overshoot.
+- `vphone-spark`: https://github.com/HemangKumawat/vphone-spark — `aarch64` / DGX Spark 17-tool Rust MCP server (48 arm64 CI tests green).
+
+## 6. Claim Guard & Germany Homelessness Atlas (Public · Verification Tools)
+- `Claim Guard for Research` (MIT): https://github.com/HemangKumawat/claim-guard-research — Checks `.bib`, `.tex`, and `.md` citations offline against cached Crossref and OpenAlex records (35 offline tests); built after catching fabricated DOIs in the thesis pipeline.
+- `Germany Homelessness Atlas`: https://github.com/HemangKumawat/germany-homelessness-atlas — Public-record atlas (Destatis counts, Träger, public grants/contracts, German housing law) where every number links to an archived primary source.
+
+## 7. Research, Education & Background
+- **M.Sc. Physics (2021–present, thesis in progress), University of Münster:** Focus in photonics, nonlinear optics, and magnonics. Thesis tests Local Subtraction EEG dipole inverse localization across tens of thousands of FEM fits; presented at the DAAD-funded Tampere–Münster inverse-problems workshop (PerEpi), Tampere University, Finland (05/2026). Hands-on labs: two-photon fluorescence microscope characterization and diode-pumped Q-switched Nd:YAG laser with 1064→532 nm SHG.
+- **Zebrafish heart single-cell collaboration (11/2026):** 3 PRs merged including research plan, merge rules, and committed list of 32,044 cells across 22 libraries (https://github.com/Mesi395/ClaudeLab_Drerio/pull/13).
+- **B.Sc. (Honours) Physics (07/2017–09/2020), Manipal University Jaipur:** Built a 10-inch Dobsonian telescope; Raman & fluorescence spectroscopy.
+- **Knowledge Observatory (https://hemang.science/#atlas):** 2,279 mapped nodes (2,249 explored topics from 2018–2026 study + 30 documented builds) across six core science & engineering clusters (Optics & Quanta, Brains & Epistemics, Verified AI & Proof, Sensors & Hardware, Biophysics & Earth, Silicon & Linux) plus separated wider curiosity.

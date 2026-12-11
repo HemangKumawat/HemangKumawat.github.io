@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hemang.science/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
-  <url><loc>https://hemang.science/llms.txt</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hemang.science/bioem-rs/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
-  <url><loc>https://hemang.science/bioem-rs/thesis/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hemang.science/bioem-rs/results/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hemang.science/bioem-rs/explorer/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hemang.science/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://hemang.science/llms.txt</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hemang.science/llms-full.txt</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hemang.science/bioem-rs/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hemang.science/bioem-rs/thesis/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hemang.science/bioem-rs/results/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hemang.science/bioem-rs/explorer/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
 </urlset>
