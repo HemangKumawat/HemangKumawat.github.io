@@ -11,7 +11,7 @@ Operating System across entire stack: Omarchy (https://omarchy.org/)
 
 ## Overview
 
-Finishing my MSc thesis on EEG brain-source modeling (Institute for Biomagnetism and Biosignal Analysis, University of Münster), based in Berlin. Singularity as a sword against lethargic, bureaucratic academia. Science with tools that verify their own work.
+Finishing my MSc thesis on EEG brain-source modeling (Institute for Biomagnetism and Biosignal Analysis, University of Münster), based in Berlin. Singularity as a sword through lethargic, bureaucratic academia. Science with tools that verify their own work.
 
 Right now that means GPU physics solvers (BioEM-RS), a clean-room Rust reactive notebook (marimo-rs), my own multi-machine agent setup (SOMA & Command Deck), formally verified accounting/email tools (Statera & DraftKeel), and Linux drivers. AI coding agents write most of the code; I decide what gets built, verify the math and tests, and run it.
 

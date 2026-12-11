@@ -1,6 +1,6 @@
 # Hemang Kumawat — hemang.science
 
-> Finishing my MSc thesis on EEG brain-source modeling (Münster), based in Berlin. Singularity as a sword against lethargic, bureaucratic academia. Science with tools that verify their own work.
+> Finishing my MSc thesis on EEG brain-source modeling (Münster), based in Berlin. Singularity as a sword through lethargic, bureaucratic academia. Science with tools that verify their own work.
 
 - Website: https://hemang.science/
 - Full LLM Dossier: https://hemang.science/llms-full.txt
