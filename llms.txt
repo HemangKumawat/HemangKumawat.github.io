@@ -3,11 +3,12 @@
 > Finishing my MSc thesis on EEG brain-source modeling (Münster), based in Berlin. Singularity as a sword through lethargic, bureaucratic academia. Science with tools that verify their own work.
 
 - Website: https://hemang.science/
+- Bench Log & Releases (Atom/RSS): https://hemang.science/feed.xml
 - Full LLM Dossier: https://hemang.science/llms-full.txt
-- BioEM-RS Showcase (view-only, zero downloads): https://hemang.science/bioem-rs/
-- BioEM-RS Live Thesis Queue (`T0-T8 + R0`, view-only): https://hemang.science/bioem-rs/thesis/
-- BioEM-RS Results (view-only): https://hemang.science/bioem-rs/results/
-- BioEM-RS 3D Brain & SEP Explorer (view-only): https://hemang.science/bioem-rs/explorer/
+- Thesis & Beyond Showcase (`bioem-rs`, view-only, zero downloads): https://hemang.science/bioem-rs/
+- Thesis & Beyond Live Thesis Queue (`T0-T8 + R0`, view-only): https://hemang.science/bioem-rs/thesis/
+- Thesis & Beyond Results (view-only): https://hemang.science/bioem-rs/results/
+- Thesis & Beyond 3D Brain & SEP Explorer (view-only): https://hemang.science/bioem-rs/explorer/
 - GitHub: https://github.com/HemangKumawat
 - More Moonshots: https://www.moremoonshots.com/hemang-kumawat
 - LinkedIn: https://www.linkedin.com/in/hemang-kumawat-97299a232
@@ -17,7 +18,7 @@
 ## Core Builds & Measured Proof Points (as of 2026-12-19)
 
 - **643 zero-sorry Lean 4 proofs total** (`208 + 17 + 127 + 291`) across GPU physics solvers, accounting invariants, compute scheduling, and reactive notebooks:
-  - **BioEM-RS** (`208` Lean 4.36 Mathlib proofs across `27` modules, standard axioms only, public MIT/Apache-2.0): https://github.com/HemangKumawat/bioem-rs
+  - **Thesis & Beyond (`bioem-rs`)** (`208` Lean 4.36 Mathlib proofs across `27` modules, standard axioms only, public MIT/Apache-2.0): https://github.com/HemangKumawat/bioem-rs
     - GPU finite-element solver, 3D explorer, and formally verified numerical suite for EEG, MEG, and OPM-MEG bioelectromagnetism (`duneuro-amgx` FP64 AMGX 2.5 transfer matrices & analytical Local Subtraction `< 5 GiB` RSS on 34.66M tets; `bioem-rt` Vulkan 1.4 ray-query cortical-to-CSF distance in `0.808 ms` for 5,000 dipoles; `subspace-skf` `#![forbid(unsafe_code)]` invariant-subspace Kalman & Matérn-3/2 RTS smoothing shrinking 223k-DOF NYHead storage from `14.49 TiB` to `5.0 MiB`; `bioem-cal` Frank-Wolfe D-optimal OPM array design).
     - **Thesis suite (`T0-T8 + R0`):** New `T8` real-data empirical gap-closure suite (`306k` to `4.88M` cross-mesh h-convergence, FP64/FP32/BF16 precision law, `1,198`-trial combined `344`-ch EMEG `0.00 mm` jitter & Nathan/Wolters HBM 2026 power bias, real Feb 2026 OPM drift + physical `123`-ch Kernel Flux phantom `LSUB2 4.40 mm == Sarvas`).
     - **Beyond-thesis real-data numerical theorem suite:** `OpenNeuro ds004837` `369`-ch simultaneous MEG+EEG DICS `5.34e13x` Ruiz rescue + `NYHead 223k` / physical `4D/BTi` precision phase map.

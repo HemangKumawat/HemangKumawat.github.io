@@ -13,9 +13,9 @@ Operating System across entire stack: Omarchy (https://omarchy.org/)
 
 Finishing my MSc thesis on EEG brain-source modeling (Institute for Biomagnetism and Biosignal Analysis, University of Münster), based in Berlin. Singularity as a sword through lethargic, bureaucratic academia. Science with tools that verify their own work.
 
-Right now that means GPU physics solvers (BioEM-RS), a clean-room Rust reactive notebook (marimo-rs), my private in-progress multi-machine agent setup (SOMA & Command Deck), formally verified accounting/email tools (Statera & DraftKeel), and Linux drivers. Across these four builds there are **643 zero-sorry Lean 4 proofs total** (`208 + 17 + 127 + 291`). AI coding agents write most of the code; I decide what gets built, verify the math and tests, and operate what ships.
+Right now that means GPU physics solvers (Thesis & Beyond / `bioem-rs`), a clean-room Rust reactive notebook (marimo-rs), my private in-progress multi-machine agent setup (SOMA & Command Deck), formally verified accounting/email tools (Statera & DraftKeel), and Linux drivers. Across these four builds there are **643 zero-sorry Lean 4 proofs total** (`208 + 17 + 127 + 291`). AI coding agents write most of the code; I decide what gets built, verify the math and tests, and operate what ships.
 
-## 1. BioEM-RS (Public, Rust + Lean 4.36, MIT/Apache-2.0)
+## 1. Thesis & Beyond — `bioem-rs` (Public, Rust + Lean 4.36, MIT/Apache-2.0)
 - Repository: https://github.com/HemangKumawat/bioem-rs
 - View-only showcase (zero ZIP/PDF downloads, zero thesis PDF): https://hemang.science/bioem-rs/
 - View-only live thesis queue (`T0-T8 + R0`): https://hemang.science/bioem-rs/thesis/
