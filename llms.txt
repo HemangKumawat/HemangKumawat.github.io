@@ -1,38 +1,45 @@
-# Hemang Kumawat — hemang.science
+# Hemang Kumawat: hemang.science
 
 > Finishing my MSc thesis on EEG brain-source modeling (Münster), based in Berlin. Singularity as a sword through lethargic, bureaucratic academia. Science with tools that verify their own work.
 
 - Website: https://hemang.science/
 - Full LLM Dossier: https://hemang.science/llms-full.txt
-- BioEM-RS Showcase: https://hemang.science/bioem-rs/
-- BioEM-RS Live Thesis Queue: https://hemang.science/bioem-rs/thesis/
-- BioEM-RS 10-Pillar Results: https://hemang.science/bioem-rs/results/
-- BioEM-RS 3D Brain & SEP Explorer: https://hemang.science/bioem-rs/explorer/
+- BioEM-RS Showcase (view-only, zero downloads): https://hemang.science/bioem-rs/
+- BioEM-RS Live Thesis Queue (`T0-T8 + R0`, view-only): https://hemang.science/bioem-rs/thesis/
+- BioEM-RS Results (view-only): https://hemang.science/bioem-rs/results/
+- BioEM-RS 3D Brain & SEP Explorer (view-only): https://hemang.science/bioem-rs/explorer/
 - GitHub: https://github.com/HemangKumawat
 - More Moonshots: https://www.moremoonshots.com/hemang-kumawat
 - LinkedIn: https://www.linkedin.com/in/hemang-kumawat-97299a232
-- OS on all my Stack: https://omarchy.org/ (Omarchy — Arch Linux + Hyprland)
+- OS on all my Stack: https://omarchy.org/ (Omarchy: Arch Linux + Hyprland)
 - Contact: hello@hemang.science
 
-## Core Builds & Measured Proof Points (as of 2026-12-11)
+## Core Builds & Measured Proof Points (as of 2026-12-19)
 
-- **444 zero-sorry Lean 4 theorems** across GPU physics solvers, accounting invariants, compute scheduling, and reactive notebooks:
-  - **BioEM-RS** (`107` Lean 4 theorems across 21 modules, public MIT/Apache-2.0): https://github.com/HemangKumawat/bioem-rs — GPU finite-element solver and 3D explorer for EEG/MEG brain-source modeling (`duneuro-amgx` FP64 AMGX 2.5 transfer matrices & analytical Local Subtraction `< 5 GiB` RSS on 34.66M tets; `bioem-rt` Vulkan 1.4 ray-query cortical-to-CSF distance in `0.808 ms` for 5,000 dipoles; `subspace-skf` `#![forbid(unsafe_code)]` invariant-subspace Kalman & Matérn-3/2 RTS smoothing shrinking 223k-DOF NYHead storage from `14.49 TiB` to `5.0 MiB`; `bioem-cal` Frank–Wolfe D-optimal OPM array design; caught a missing `sqrt` in upstream Zeffiro `kf_sL_update.m:18`).
-  - **marimo-rs** (`v0.2.0`, `17` Lean 4 theorems, public MIT/Apache-2.0): https://github.com/HemangKumawat/marimo-rs — Clean-room pure-Rust reactive Python notebook (Python 3.12+ AST scope analysis via `rustpython-parser`, certified DAG + minimal cycle witnesses, incremental persistent Python + SQLite worker, SHA-256 CSP Axum IDE & offline export) and the `51 KiB` zero-dependency Rust/WASM spatial-grid & brush/lasso engine powering the 2,279-point Knowledge Observatory at https://hemang.science/#atlas.
-  - **Statera & DraftKeel** (`210` Lean 4 theorems, Statera public MIT/Apache-2.0): https://github.com/HemangKumawat/statera — Single-binary Rust ERP & CRM proving double-entry conservation invariants in Lean 4 + post-quantum `X25519MLKEM768` and `ML-DSA-65`; DraftKeel (private) enforces draft-only email saving via a Lean-checked state machine.
-  - **SOMA & Command Deck** (`113` Lean 4 theorems across SOMA + `resourced` + Command Deck, private, in progress): Multi-machine AI coding-agent setup across a Linux server, GPU workstation, and laptop. Holds 353 declared machine facts (`declaration.toml` + SHA-256 diffing), local-first FTS5 + multi-TB offline library before web search, pure-Rust `resourced` GPU/RAM/swap scheduler (HAMi-core, `cuda-checkpoint`, laptop kept interactive-only by theorem), and Command Deck DAG orchestrator (~30k LOC Python + ~25k LOC Rust; 1 operator, private demo on request).
+- **643 zero-sorry Lean 4 proofs total** (`208 + 17 + 127 + 291`) across GPU physics solvers, accounting invariants, compute scheduling, and reactive notebooks:
+  - **BioEM-RS** (`208` Lean 4.36 Mathlib proofs across `27` modules, standard axioms only, public MIT/Apache-2.0): https://github.com/HemangKumawat/bioem-rs
+    - GPU finite-element solver, 3D explorer, and formally verified numerical suite for EEG, MEG, and OPM-MEG bioelectromagnetism (`duneuro-amgx` FP64 AMGX 2.5 transfer matrices & analytical Local Subtraction `< 5 GiB` RSS on 34.66M tets; `bioem-rt` Vulkan 1.4 ray-query cortical-to-CSF distance in `0.808 ms` for 5,000 dipoles; `subspace-skf` `#![forbid(unsafe_code)]` invariant-subspace Kalman & Matérn-3/2 RTS smoothing shrinking 223k-DOF NYHead storage from `14.49 TiB` to `5.0 MiB`; `bioem-cal` Frank-Wolfe D-optimal OPM array design).
+    - **Thesis suite (`T0-T8 + R0`):** New `T8` real-data empirical gap-closure suite (`306k` to `4.88M` cross-mesh h-convergence, FP64/FP32/BF16 precision law, `1,198`-trial combined `344`-ch EMEG `0.00 mm` jitter & Nathan/Wolters HBM 2026 power bias, real Feb 2026 OPM drift + physical `123`-ch Kernel Flux phantom `LSUB2 4.40 mm == Sarvas`).
+    - **Beyond-thesis real-data numerical theorem suite:** `OpenNeuro ds004837` `369`-ch simultaneous MEG+EEG DICS `5.34e13x` Ruiz rescue + `NYHead 223k` / physical `4D/BTi` precision phase map.
+    - **Formal specs & comparator bundles:** `2` standalone Palomar Comparator bundles (`SubspaceKalman` `17` + `NumericalPrecision` `16`) and 4-target `bioem-spec` (`8` kernels / `25` theorems, zero drift across Lean 4, Rust, Python, and LaTeX); also caught a missing `sqrt` in upstream Zeffiro `kf_sL_update.m:18`.
+    - Portal at https://hemang.science/bioem-rs/ is strictly **view-only** (zero ZIP/PDF downloads, zero thesis PDF).
+  - **marimo-rs** (`v0.2.0`, `17` Lean 4 proofs, public MIT/Apache-2.0): https://github.com/HemangKumawat/marimo-rs (clean-room pure-Rust reactive Python notebook via `rustpython-parser`, certified DAG + minimal cycle witnesses, incremental persistent Python + SQLite worker, SHA-256 CSP Axum IDE & offline export, plus the `51 KiB` zero-dependency Rust/WASM spatial-grid & brush/lasso engine powering https://hemang.science/#atlas).
+  - **SOMA & Command Deck** (`127` Lean 4 proofs across SOMA `53` + Command Deck `60` + `resourced` `14`, private, in progress): Multi-machine AI coding-agent setup across a Linux server, GPU workstation, and laptop. Holds `353` declared machine facts (`declaration.toml` + SHA-256 diffing), local-first FTS5 + multi-TB offline library before web search, pure-Rust `resourced` GPU/RAM/swap scheduler (HAMi-core, `cuda-checkpoint`, laptop kept interactive-only by theorem), and Command Deck DAG orchestrator (~30k LOC Python + ~25k LOC Rust; 1 operator, private demo on request).
+  - **Statera & DraftKeel** (`291` Lean 4 proofs, Statera public MIT/Apache-2.0): https://github.com/HemangKumawat/statera (single-binary Rust ERP & CRM proving double-entry conservation invariants in Lean 4 + post-quantum `X25519MLKEM768` and `ML-DSA-65`; DraftKeel is private and enforces draft-only email saving via a Lean-checked state machine).
 
-## Hardware, Linux, Verification & Civic Builds
+## Hardware, Garage, Linux, Verification & Fleet Work
 
-- **egis-fingerprint** (`v0.4.0`, public Rust): https://github.com/HemangKumawat/egis-fingerprint — Pure-Rust `fprintd` Linux driver for the Egis ETU905A80-E (`1c7a:0582`) sensor with SDCP attestation.
-- **omarchy-mobile-coral** (public, upstream PR #52 merged): https://github.com/derekross/omamobile/pull/52 — Mainline Linux 6.17 on Pixel 4 XL (13 subsystems in testing; Soli radar open).
-- **Claim Guard for Research** (public Python, MIT): https://github.com/HemangKumawat/claim-guard-research — Offline `.bib`/`.tex`/`.md` manuscript citation verifier against cached Crossref/OpenAlex records (35 offline tests), built after catching fabricated DOIs in the thesis pipeline.
-- **Germany Homelessness Atlas** (public): https://github.com/HemangKumawat/germany-homelessness-atlas — Primary-source civic dataset across Germany (Destatis counts, Träger, public grants/contracts, German housing law) linking every number to an archived primary source.
-- **vphone-spark** (public Rust): https://github.com/HemangKumawat/vphone-spark — `aarch64` / DGX Spark port and 17-tool Rust MCP server (48 arm64 CI tests green).
-- **Local GPU inference & optics labs:** Measured n-gram speculative decoding on `llama.cpp` (`50 → 174 tok/s`, 3.5× on context reproduction); rejected vLLM on VRAM fit; negative result on 2-bit KV-cache correction overshoot; MSc optics labs (Q-switched Nd:YAG 1064→532 nm SHG, two-photon fluorescence microscope) and BSc 10-inch Dobsonian telescope build.
+- **Garage, track & field (https://hemang.science/#garage):** Load-cell + elastomer brake conversion on a Thrustmaster TMX Pro backed by `352` local MoTeC telemetry logs (`58.3 hrs`, `840` timed laps; Nürburgring 24h `8:37.797`, Spa `2:20.459`, Silverstone `2:02.072`), scrapped-parts fixed-gear bike hand-laced around a Sturmey-Archer S3X 3-speed fixed hub + RockShox fork rebuilds, PTM-7950 phase-change thermal repastes, `-3 C` winter bikepacking without tent/mat, BSc 10-inch Dobsonian telescope, and MSc optics labs (Q-switched Nd:YAG 1064 to 532 nm SHG, two-photon fluorescence microscope).
+- **egis-fingerprint** (`v0.4.0`, public Rust): https://github.com/HemangKumawat/egis-fingerprint (pure-Rust `fprintd` Linux driver for the Egis ETU905A80-E `1c7a:0582` sensor with SDCP attestation).
+- **omarchy-mobile-coral** (public, upstream PR #52 merged): https://github.com/derekross/omamobile/pull/52 (mainline Linux 6.17 on Pixel 4 XL; 13 subsystems in testing; Soli radar open).
+- **Claim Guard for Research** (public Python, MIT): https://github.com/HemangKumawat/claim-guard-research (offline `.bib`/`.tex`/`.md` citation verifier against cached Crossref/OpenAlex records, `35` offline tests).
+- **Germany Homelessness Atlas** (public): https://github.com/HemangKumawat/germany-homelessness-atlas (primary-source civic dataset linking every figure to an archived public record).
+- **vphone-spark** (public Rust): https://github.com/HemangKumawat/vphone-spark (`aarch64` / DGX Spark port and `17`-tool Rust MCP server, `48` arm64 CI tests green).
+- **Local GPU inference:** Measured n-gram speculative decoding on `llama.cpp` (`50` to `174 tok/s`, `3.5x` on context reproduction); rejected vLLM on VRAM fit; negative result on 2-bit KV-cache correction overshoot.
+- **Sovereign Linux fleet migrations (https://hemang.science/#fleet):** Declarative Omarchy (`omafleet` Rust `<10 MB` signed Btrfs/UKI auto-rollback) and NixOS fleets with EU DORA exit-layer readiness and CRA SBOM generation across Europe.
 
 ## Knowledge Observatory & Working Style
 
-- https://hemang.science/#atlas projects 8 years of study (2018–2026: `2,249` explored topics + `30` documented projects = `2,279` points across 6 core science & engineering clusters plus separated wider curiosity) from 384-D `bge-small-en-v1.5` semantic embeddings, computed client-side via `marimo-rs` WASM with zero tracking and zero external requests.
+- https://hemang.science/#atlas projects `2018-2026` study and builds (`2,249` explored topics + `30` documented projects = `2,279` points across `6` core science & engineering clusters plus separated wider curiosity) from `384-D` `bge-small-en-v1.5` semantic embeddings, computed client-side via `marimo-rs` WASM with zero tracking and zero external requests.
 - AI coding agents write most implementation; Hemang owns the specifications, physics, Lean 4 invariants, tests, and operations on Linux (Omarchy).
 - Open to collaborations, independent science, simulation/Rust/Linux tooling, fellowships, or stress-testing BioEM-RS, marimo-rs, and SOMA (Berlin, Europe, or remote).
