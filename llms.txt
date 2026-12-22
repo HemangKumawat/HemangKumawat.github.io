@@ -9,6 +9,7 @@
 - Thesis & Beyond Live Thesis Queue (`T0-T8 + R0`, view-only): https://hemang.science/bioem-rs/thesis/
 - Thesis & Beyond Results (view-only): https://hemang.science/bioem-rs/results/
 - Thesis & Beyond 3D Brain & SEP Explorer (view-only): https://hemang.science/bioem-rs/explorer/
+- Thesis & Beyond Clinical Psychosis Suite (N=336, view-only): https://hemang.science/bioem-rs/clinical/
 - GitHub: https://github.com/HemangKumawat
 - More Moonshots: https://www.moremoonshots.com/hemang-kumawat
 - LinkedIn: https://www.linkedin.com/in/hemang-kumawat-97299a232

@@ -1,6 +1,6 @@
 # Hemang Kumawat: Full Public Dossier (hemang.science)
 
-Last updated: 2026-12-19
+Last updated: 2026-12-22
 Canonical site: https://hemang.science/
 Summary file: https://hemang.science/llms.txt
 Contact: hello@hemang.science
