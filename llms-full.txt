@@ -8,6 +8,7 @@ GitHub: https://github.com/HemangKumawat
 More Moonshots: https://www.moremoonshots.com/hemang-kumawat
 LinkedIn: https://www.linkedin.com/in/hemang-kumawat-97299a232
 Operating System across entire stack: Omarchy (https://omarchy.org/)
+Omarchy Themes Showcase: https://hemang.science/themes/ (Release v1.0.0: https://github.com/HemangKumawat/omarchy-themes/releases/tag/v1.0.0)
 
 ## Overview
 
@@ -53,6 +54,7 @@ Right now that means GPU physics solvers (Thesis & Beyond / `bioem-rs`), a clean
 - `omarchy-mobile-coral`: https://github.com/derekross/omamobile/pull/52 (mainline Linux 6.17 on Pixel 4 XL, `13` subsystems in testing, upstream PR #52 merged; Soli radar still open).
 - Local GPU inference: Measured n-gram speculative decoding on `llama.cpp` (`50` to `174 tok/s`, `3.5x` on context reproduction); rejected vLLM on VRAM fit; negative result on 2-bit KV-cache correction overshoot.
 - `vphone-spark`: https://github.com/HemangKumawat/vphone-spark (`aarch64` / DGX Spark `17`-tool Rust MCP server, `48` arm64 CI tests green).
+- `omarchy-themes` (`v1.0.0`): https://hemang.science/themes/ and https://github.com/HemangKumawat/omarchy-themes/releases/tag/v1.0.0 (`10` native Omarchy 4.6 theme packs across Craft & Engineering, Architecture & Stone, Physics & Optics, and Nature & Atmosphere: `40` scenes, `8` dark + `2` light, 16:9 laptop and 21:9 ultrawide framed, with silent click-to-play intro previews, SHA-256 checksums, and one-command installs).
 
 ## 6. Claim Guard & Germany Homelessness Atlas (Public, Verification Tools)
 - `Claim Guard for Research` (MIT): https://github.com/HemangKumawat/claim-guard-research (checks `.bib`, `.tex`, and `.md` citations offline against cached Crossref and OpenAlex records, `35` offline tests; built after catching fabricated DOIs in the thesis pipeline).
@@ -61,6 +63,7 @@ Right now that means GPU physics solvers (Thesis & Beyond / `bioem-rs`), a clean
 ## 7. Garage, Track & Field + Sovereign Linux Fleets
 - **Garage & physical builds (https://hemang.science/#garage):** Thrustmaster TMX Pro load-cell & elastomer brake conversion backed by `352` local MoTeC telemetry logs (`58.3 hrs`, `840` timed laps, `2,647` setups; Nürburgring 24h `8:37.797`, Spa-Francorchamps `2:20.459`, Silverstone `2:02.072`); BeamNG.drive multiplayer touge & custom Automation cars; scrapped-parts fixed-gear bike hand-laced around a Sturmey-Archer S3X 3-speed fixed hub + RockShox suspension teardowns; PTM-7950 phase-change thermal repastes; `-3 C` winter bikepacking on loose hay; 10-inch Dobsonian plywood telescope; planar-magnetic audio (Hifiman Sundara + Questyle M15i) and college RC aircraft.
 - **Sovereign Linux fleet migrations (https://hemang.science/#fleet):** Omarchy (`omafleet` Rust `<10 MB`, 2-of-3 signed frozen snapshots, Btrfs Snapper + signed UKI auto-rollback, pull-only mailbox architecture) and NixOS declarative builds with EU DORA Art. 10 exit-layer readiness and CRA SBOM generation across Europe.
+- **Omarchy Themes I am Currently Running (https://hemang.science/themes/):** 10 custom native Omarchy 4.6 theme packs (`40` scenes, `8` dark and `2` light modes, `16:9` laptop and `21:9` ultrawide framing) across Craft & Engineering, Architecture & Stone, Physics & Optics, and Nature & Atmosphere, with lazy previews, click-to-play silent intro motion, SHA-256 checksums, and one-command installs from https://github.com/HemangKumawat/omarchy-themes/releases/tag/v1.0.0 (`saab-koenigsegg`, `sri-basalt`, `zeiss-cortex`, `berlin-loft`, `soma-pavilion`, `nordic-granite`, `himalayan-cedar`, `kaveri-monsoon`, `diya-sandalwood`, `kriya-resonance`).
 
 ## 8. Research, Education & Knowledge Observatory
 - **M.Sc. Physics (2021-present, thesis in progress), University of Münster:** Focus in photonics, nonlinear optics, and magnonics. Thesis tests Local Subtraction EEG dipole inverse localization across tens of thousands of FEM fits (`T0-T8 + R0`); presented at the DAAD-funded Tampere-Münster inverse-problems workshop (PerEpi), Tampere University, Finland (`05/2026`). Hands-on labs: two-photon fluorescence microscope characterization and diode-pumped Q-switched Nd:YAG laser with 1064 to 532 nm SHG.

@@ -5,11 +5,19 @@
   <link href="https://hemang.science/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://hemang.science/" rel="alternate" type="text/html"/>
   <id>https://hemang.science/feed.xml</id>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-22T01:15:00Z</updated>
   <author>
     <name>Hemang Kumawat</name>
     <uri>https://hemang.science/</uri>
   </author>
+
+  <entry>
+    <title>Omarchy Themes I am Currently Running (v1.0.0): 10 native Omarchy 4.6 packs and 40 scenes</title>
+    <link href="https://hemang.science/themes/" rel="alternate" type="text/html"/>
+    <id>https://hemang.science/feed/2026-12-22-omarchy-themes-v1-0-0</id>
+    <updated>2026-12-22T01:15:00Z</updated>
+    <summary>Published the lazy /themes/ showcase and GitHub v1.0.0 release containing 10 native Omarchy 4.6 theme packs (8 dark, 2 light, 40 scenes framed for 16:9 laptops and 21:9 ultrawides) with click-to-play silent intro previews, direct .tar.gz archives, SHA-256 checksums, and one-command installs.</summary>
+  </entry>
 
   <entry>
     <title>Thesis &amp; Beyond (bioem-rs): 208 Lean 4.36 proofs, T8 real-data gap closure &amp; 5.34e13x Ruiz rescue</title>

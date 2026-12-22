@@ -3,6 +3,7 @@
 > Finishing my MSc thesis on EEG brain-source modeling (Münster), based in Berlin. Singularity as a sword through lethargic, bureaucratic academia. Science with tools that verify their own work.
 
 - Website: https://hemang.science/
+- Omarchy Themes I am Currently Running (10 native Omarchy 4.6 packs, 40 scenes, lazy previews & downloadable `.tar.gz` archives): https://hemang.science/themes/
 - Bench Log & Releases (Atom/RSS): https://hemang.science/feed.xml
 - Full LLM Dossier: https://hemang.science/llms-full.txt
 - Thesis & Beyond Showcase (`bioem-rs`, view-only, zero downloads): https://hemang.science/bioem-rs/
@@ -39,6 +40,7 @@
 - **vphone-spark** (public Rust): https://github.com/HemangKumawat/vphone-spark (`aarch64` / DGX Spark port and `17`-tool Rust MCP server, `48` arm64 CI tests green).
 - **Local GPU inference:** Measured n-gram speculative decoding on `llama.cpp` (`50` to `174 tok/s`, `3.5x` on context reproduction); rejected vLLM on VRAM fit; negative result on 2-bit KV-cache correction overshoot.
 - **Sovereign Linux fleet migrations (https://hemang.science/#fleet):** Declarative Omarchy (`omafleet` Rust `<10 MB` signed Btrfs/UKI auto-rollback) and NixOS fleets with EU DORA exit-layer readiness and CRA SBOM generation across Europe.
+- **Omarchy Themes (`v1.0.0`, public):** https://hemang.science/themes/ and https://github.com/HemangKumawat/omarchy-themes/releases/tag/v1.0.0 (`10` native Omarchy 4.6 packs, `40` scenes, `8` dark and `2` light, 16:9 laptop and 21:9 ultrawide framed, with SHA-256 checksums and one-command installs).
 
 ## Knowledge Observatory & Working Style
 
