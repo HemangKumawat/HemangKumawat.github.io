@@ -1,0 +1,146 @@
+{
+  "schema": "hemang-science/receipts/1.0.0",
+  "generated_date": "2026-12-24",
+  "receipts": [
+    {
+      "id": "lean-index",
+      "label": "Lean 4 Comparator Index (lean-index.json)",
+      "group": "Live site ledger",
+      "same_origin_url": "/tools/lean-index.json",
+      "url": "https://hemang.science/tools/lean-index.json",
+      "bytes": 324802,
+      "sha256": "9ebfc12f5e46149b9a6816f5b3623eb7974779d55f2b08f0796db37b73fdd077",
+      "note": "Deterministic public Lean 4 theorem ledger across bioem-rs, statera, sky-open-science, and marimo-rs."
+    },
+    {
+      "id": "glimmer-data",
+      "label": "Glimmer-Lens & BioEM Benchmarks (glimmer-data.json)",
+      "group": "Live site ledger",
+      "same_origin_url": "/tools/glimmer-data.json",
+      "url": "https://hemang.science/tools/glimmer-data.json",
+      "bytes": 7319,
+      "sha256": "3fc80230f58ceea880d7eaafd03077c76a0d26048f449769b1086a1a9c0fbd39",
+      "note": "Recorded Blackwell 16 GB offload, FP32 steering sweep, Logit-Lens audit, and BioEM-RS runs."
+    },
+    {
+      "id": "citation-bib",
+      "label": "BibTeX Citations (citation.bib)",
+      "group": "Live site artifact",
+      "same_origin_url": "/citation.bib",
+      "url": "https://hemang.science/citation.bib",
+      "bytes": 2081,
+      "sha256": "bc3a45ab8e21bc580465ca98fc6fabe4c32134c73a4bbc70c384a34181adcbf7",
+      "note": "Machine-readable BibTeX records carrying ORCID 0009-0009-0546-6743."
+    },
+    {
+      "id": "llms-txt",
+      "label": "LLM Summary (llms.txt)",
+      "group": "Live site artifact",
+      "same_origin_url": "/llms.txt",
+      "url": "https://hemang.science/llms.txt",
+      "bytes": 8414,
+      "sha256": "bdce85f06cc9fe2228bd2765a9ea56c276418ac01eb42acdc04c0940c4555ed9",
+      "note": "Canonical plain-text summary for LLM crawlers and researchers."
+    },
+    {
+      "id": "llms-full-txt",
+      "label": "Full LLM Dossier (llms-full.txt)",
+      "group": "Live site artifact",
+      "same_origin_url": "/llms-full.txt",
+      "url": "https://hemang.science/llms-full.txt",
+      "bytes": 11152,
+      "sha256": "1ddfd47873531e0e03842def7fbfbbbf9c1c6924ec15d2c4317f54bf1d2157b7",
+      "note": "Complete public technical dossier on hemang.science."
+    },
+    {
+      "id": "omarchy-saab-koenigsegg",
+      "label": "Omarchy Pack: Saab Koenigsegg (35.5 MB)",
+      "group": "Omarchy v1.0.0 release",
+      "same_origin_url": null,
+      "url": "https://github.com/HemangKumawat/omarchy-themes/releases/download/v1.0.0/saab-koenigsegg.tar.gz",
+      "sha256": "72e6966338ed93d37c627e4526607e88ed3fe878e7bd40c2be36d144cf14c05d",
+      "note": "Published SHA-256 for saab-koenigsegg.tar.gz on GitHub Release v1.0.0."
+    },
+    {
+      "id": "omarchy-sri-basalt",
+      "label": "Omarchy Pack: Sri Basalt (32.7 MB)",
+      "group": "Omarchy v1.0.0 release",
+      "same_origin_url": null,
+      "url": "https://github.com/HemangKumawat/omarchy-themes/releases/download/v1.0.0/sri-basalt.tar.gz",
+      "sha256": "3f75b489580257c603154bef3be9ffc238b665f12abaa92ecdbf9c16fcd7fa85",
+      "note": "Published SHA-256 for sri-basalt.tar.gz on GitHub Release v1.0.0."
+    },
+    {
+      "id": "omarchy-zeiss-cortex",
+      "label": "Omarchy Pack: Zeiss Cortex (26.2 MB)",
+      "group": "Omarchy v1.0.0 release",
+      "same_origin_url": null,
+      "url": "https://github.com/HemangKumawat/omarchy-themes/releases/download/v1.0.0/zeiss-cortex.tar.gz",
+      "sha256": "2ebea74b7257c2c7c97d074238b610795d3f466d730457795fe790a4d0509260",
+      "note": "Published SHA-256 for zeiss-cortex.tar.gz on GitHub Release v1.0.0."
+    },
+    {
+      "id": "omarchy-berlin-loft",
+      "label": "Omarchy Pack: Berlin Loft (35.2 MB)",
+      "group": "Omarchy v1.0.0 release",
+      "same_origin_url": null,
+      "url": "https://github.com/HemangKumawat/omarchy-themes/releases/download/v1.0.0/berlin-loft.tar.gz",
+      "sha256": "2d20613602bc24566c3848dc3a1cfbe62efe2a105b1806a60b5340c079e3664d",
+      "note": "Published SHA-256 for berlin-loft.tar.gz on GitHub Release v1.0.0."
+    },
+    {
+      "id": "omarchy-soma-pavilion",
+      "label": "Omarchy Pack: Soma Pavilion (34.4 MB)",
+      "group": "Omarchy v1.0.0 release",
+      "same_origin_url": null,
+      "url": "https://github.com/HemangKumawat/omarchy-themes/releases/download/v1.0.0/soma-pavilion.tar.gz",
+      "sha256": "44850fb9a466463c8f0e7136bbf25bbfdfe599b745b89980c8f9f87d1d2f73de",
+      "note": "Published SHA-256 for soma-pavilion.tar.gz on GitHub Release v1.0.0."
+    },
+    {
+      "id": "omarchy-nordic-granite",
+      "label": "Omarchy Pack: Nordic Granite (40.5 MB)",
+      "group": "Omarchy v1.0.0 release",
+      "same_origin_url": null,
+      "url": "https://github.com/HemangKumawat/omarchy-themes/releases/download/v1.0.0/nordic-granite.tar.gz",
+      "sha256": "beebc1c03cdf79350f70d5c00e14ecb922a3301f958f53b9a8b6999012521443",
+      "note": "Published SHA-256 for nordic-granite.tar.gz on GitHub Release v1.0.0."
+    },
+    {
+      "id": "omarchy-himalayan-cedar",
+      "label": "Omarchy Pack: Himalayan Cedar (58.3 MB)",
+      "group": "Omarchy v1.0.0 release",
+      "same_origin_url": null,
+      "url": "https://github.com/HemangKumawat/omarchy-themes/releases/download/v1.0.0/himalayan-cedar.tar.gz",
+      "sha256": "0928654c50be8ef5dc42b30ace9c83b79ea3f1ee745f368f07f66b8ca74d19b7",
+      "note": "Published SHA-256 for himalayan-cedar.tar.gz on GitHub Release v1.0.0."
+    },
+    {
+      "id": "omarchy-kaveri-monsoon",
+      "label": "Omarchy Pack: Kaveri Monsoon (47.1 MB)",
+      "group": "Omarchy v1.0.0 release",
+      "same_origin_url": null,
+      "url": "https://github.com/HemangKumawat/omarchy-themes/releases/download/v1.0.0/kaveri-monsoon.tar.gz",
+      "sha256": "78dd79782456543d77d1f4f8ccd954557df6d9e39c2ab2d6459852b68d1d4198",
+      "note": "Published SHA-256 for kaveri-monsoon.tar.gz on GitHub Release v1.0.0."
+    },
+    {
+      "id": "omarchy-diya-sandalwood",
+      "label": "Omarchy Pack: Diya Sandalwood (35.1 MB)",
+      "group": "Omarchy v1.0.0 release",
+      "same_origin_url": null,
+      "url": "https://github.com/HemangKumawat/omarchy-themes/releases/download/v1.0.0/diya-sandalwood.tar.gz",
+      "sha256": "e174a796ca770abd751ce81863adea2fb18b5b166bba30d500ce8d14ca478790",
+      "note": "Published SHA-256 for diya-sandalwood.tar.gz on GitHub Release v1.0.0."
+    },
+    {
+      "id": "omarchy-kriya-resonance",
+      "label": "Omarchy Pack: Kriya Resonance (41.3 MB)",
+      "group": "Omarchy v1.0.0 release",
+      "same_origin_url": null,
+      "url": "https://github.com/HemangKumawat/omarchy-themes/releases/download/v1.0.0/kriya-resonance.tar.gz",
+      "sha256": "68738601aff8147904b5544a9239f2d1a271cf5f4b5e9d69b4dbab98d5a7220a",
+      "note": "Published SHA-256 for kriya-resonance.tar.gz on GitHub Release v1.0.0."
+    }
+  ]
+}

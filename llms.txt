@@ -3,7 +3,12 @@
 > Finishing my MSc thesis on EEG brain-source modeling (Münster), based in Berlin. Singularity as a sword through lethargic, bureaucratic academia. Science with tools that verify their own work.
 
 - Website: https://hemang.science/
+- Interactive Tools & Proof Ledgers (Lean 4 Comparator Index, WebCrypto SHA-256 Receipt Verifier, Glimmer-Lens & BioEM Observatory): https://hemang.science/tools/
+- Public Lean 4 Comparator Index (`837` public declarations across `98` `.lean` files, `0` escape hatches, raw JSON `/tools/lean-index.json`): https://hemang.science/tools/lean-index/
+- Client-Side SHA-256 Receipt Verifier (WebCrypto, nothing leaves browser): https://hemang.science/tools/receipt-verifier/
+- Glimmer-Lens & BioEM Benchmark Observatory (RTX 5070 Ti 16 GB Blackwell + BioEM-RS runs, raw JSON `/tools/glimmer-data.json`): https://hemang.science/tools/glimmer-lens/
 - Omarchy Themes I am Currently Running (10 native Omarchy 4.6 packs, 40 scenes, lazy previews & downloadable `.tar.gz` archives): https://hemang.science/themes/
+- BibTeX Citations (ORCID `0009-0009-0546-6743`): https://hemang.science/citation.bib
 - Bench Log & Releases (Atom/RSS): https://hemang.science/feed.xml
 - Full LLM Dossier: https://hemang.science/llms-full.txt
 - Thesis & Beyond Showcase (`bioem-rs`, view-only, zero downloads): https://hemang.science/bioem-rs/

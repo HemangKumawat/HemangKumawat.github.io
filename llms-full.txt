@@ -1,7 +1,10 @@
 # Hemang Kumawat: Full Public Dossier (hemang.science)
 
-Last updated: 2026-12-22
+Last updated: 2026-12-25
 Canonical site: https://hemang.science/
+Interactive Tools & Proof Ledgers: https://hemang.science/tools/ (`/tools/lean-index/`, `/tools/receipt-verifier/`, `/tools/glimmer-lens/`, `/tools/lean-index.json`, `/tools/glimmer-data.json`, `/tools/receipts.json`)
+BibTeX Citations: https://hemang.science/citation.bib
+ORCID: https://orcid.org/0009-0009-0546-6743
 Summary file: https://hemang.science/llms.txt
 Contact: hello@hemang.science
 GitHub: https://github.com/HemangKumawat
