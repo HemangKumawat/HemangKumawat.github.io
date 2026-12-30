@@ -84,6 +84,65 @@
   margin-bottom: 10px;
 }
 
+/* Visible "What I built / Where the data came from" provenance receipt box */
+.prov-receipt {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.80rem;
+  line-height: 1.45;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 6px 16px;
+}
+.prov-receipt.is-me {
+  background: var(--prov-me-bg);
+  border: 1px solid var(--prov-me-border);
+  color: #094D37;
+}
+.prov-receipt.is-hybrid {
+  background: var(--prov-hybrid-bg);
+  border: 1px solid var(--prov-hybrid-border);
+  color: #78350F;
+}
+.prov-receipt.is-external {
+  background: var(--prov-ext-bg);
+  border: 1px solid var(--prov-ext-border);
+  color: #1E327A;
+}
+.prov-receipt strong {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Inline dataset tags in tables */
+.ds-pill-me {
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #F3E8FF;
+  color: #5B21B6;
+  border: 1px solid #C4B5FD;
+  margin-right: 5px;
+}
+.ds-pill-pub {
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--prov-ext-bg);
+  color: var(--prov-ext);
+  border: 1px solid var(--prov-ext-border);
+  margin-right: 5px;
+}
+
 /* Clean embed mode when loaded inside the unified single-page hub */
 body.is-embedded .studio-header,
 body.is-embedded .report-header {
