@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hemang Kumawat × ai-coustics — Unified Audio, 5-Stage Eval &amp; 3D Spatial Acoustics Lab</title>
+  <meta name="description" content="One unified interactive showcase combining live audio failure labs, 5-stage dataset & 48-room acoustics evaluation, and zero-allocation Rust 3D spatial binaural separation — color-coded by original work vs. public data.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Crect x='6' y='13' width='3' height='6' rx='1.5' fill='%23F6F4EF' opacity='.6'/%3E%3Crect x='11' y='8' width='3' height='16' rx='1.5' fill='%230B6E4F'/%3E%3Crect x='16' y='5' width='3' height='22' rx='1.5' fill='%23FF6B42'/%3E%3Crect x='21' y='9' width='3' height='14' rx='1.5' fill='%2338D9C0'/%3E%3Crect x='26' y='13' width='3' height='6' rx='1.5' fill='%23F6F4EF' opacity='.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --recessed: #EFECE4;
+      --border: #DDD7CA;
+      --border-strong: #C8C0B0;
+      --ink: #18181B;
+      --ink-muted: #4E4C46;
+      --me: #0B6E4F;
+      --me-bg: #E7F7F0;
+      --me-b: #86D6B7;
+      --hyb: #B45309;
+      --hyb-bg: #FEF5E6;
+      --hyb-b: #F2C57C;
+      --ext: #2D46A8;
+      --ext-bg: #EDF1FD;
+      --ext-b: #A8B8F0;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+
+    .hub-bar {
+      flex: 0 0 auto;
+      background: rgba(246, 244, 239, 0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 2px 10px rgba(24, 24, 27, 0.04);
+      z-index: 20;
+    }
+    .hub-inner {
+      width: min(1160px, 100%);
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hub-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sig {
+      display: inline-flex; align-items: center; gap: 2.5px;
+      padding: 7px 7px; border-radius: 9px; background: var(--ink); height: 32px;
+    }
+    .sig span { width: 2.5px; border-radius: 2px; background: #F6F4EF; }
+    .sig span:nth-child(1) { height: 8px; opacity: .55; }
+    .sig span:nth-child(2) { height: 14px; background: #38D9C0; }
+    .sig span:nth-child(3) { height: 19px; background: #FF6B42; }
+    .sig span:nth-child(4) { height: 12px; }
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem; font-weight: 700; letter-spacing: -0.015em;
+    }
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.70rem; color: var(--ink-muted); display: block;
+    }
+
+    .tabs {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem; font-weight: 600;
+      padding: 7px 13px; border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .tab-btn:hover { background: var(--recessed); }
+    .tab-btn.is-active {
+      background: var(--ink); color: #FFFFFF; border-color: var(--ink);
+    }
+    .tab-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; opacity: 0.78;
+    }
+
+    .tools {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .tool-btn {
+      appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
+      color: var(--ink); font-size: 0.76rem; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    .tool-btn:hover { background: var(--recessed); }
+
+    .hub-row-2 {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      padding-top: 6px; border-top: 1px dashed var(--border);
+      font-size: 0.74rem;
+    }
+    .legend {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .legend-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.70rem; font-weight: 600; color: var(--ink-muted);
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .leg-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .leg-pill::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+    }
+    .leg-me { background: var(--me-bg); color: var(--me); border: 1px solid var(--me-b); }
+    .leg-me::before { background: var(--me); }
+    .leg-hyb { background: var(--hyb-bg); color: var(--hyb); border: 1px solid var(--hyb-b); }
+    .leg-hyb::before { background: var(--hyb); }
+    .leg-ext { background: var(--ext-bg); color: var(--ext); border: 1px solid var(--ext-b); }
+    .leg-ext::before { background: var(--ext); }
+
+    .headphone-tip {
+      font-size: 0.73rem; color: var(--ink-muted); font-weight: 500;
+    }
+
+    .stage-frame-wrap {
+      flex: 1 1 auto;
+      position: relative;
+      width: 100%;
+      min-height: 0;
+    }
+    iframe.view-frame {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      border: 0;
+      background: var(--bg);
+      display: none;
+    }
+    iframe.view-frame.is-active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header class="hub-bar">
+    <div class="hub-inner">
+      <div class="hub-row-1">
+        <div class="brand">
+          <div class="sig" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div>
+            <span class="brand-title">Hemang Kumawat × ai-coustics</span>
+            <span class="brand-sub">Unified Audio Labs · 5-Stage Eval · 3D Binaural Acoustics (Berlin · Dec 2026)</span>
+          </div>
+        </div>
+
+        <nav class="tabs" role="tablist" aria-label="Unified showcase sections">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="overview">
+            <span class="tab-num">01</span> Overview &amp; Live Labs
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="eval">
+            <span class="tab-num">02</span> 5-Stage Dataset &amp; 48-Room Eval
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="scene3d">
+            <span class="tab-num">03</span> 3D Spatial &amp; Binaural Lab
+          </button>
+        </nav>
+
+        <div class="tools">
+          <button type="button" class="tool-btn" id="zoom-out" title="Smaller text">A−</button>
+          <button type="button" class="tool-btn" id="zoom-reset" title="Reset zoom">100%</button>
+          <button type="button" class="tool-btn" id="zoom-in" title="Larger text">A+</button>
+          <button type="button" class="tool-btn" id="copy-url-btn" title="Copy direct link to current tab">Copy Link</button>
+        </div>
+      </div>
+
+      <div class="hub-row-2">
+        <div class="legend" aria-label="Color key for original work vs public data">
+          <span class="legend-lbl">Color Key:</span>
+          <span class="leg-pill leg-me" title="Code, models, proofs, hardware & empirical benchmarks built and run by Hemang">Built &amp; Measured by Hemang</span>
+          <span class="leg-pill leg-hyb" title="Hemang's Rust/GPU engines applied directly to public Hugging Face or MIT datasets">My Engine × Public Data</span>
+          <span class="leg-pill leg-ext" title="Public datasets, blog numbers, or peer-reviewed literature from external sources">Public Data / External Ref</span>
+        </div>
+        <span class="headphone-tip">🎧 Headphones recommended on Tab 03 (real binaural stereo) · Keys: <code>1</code> <code>2</code> <code>3</code></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage-frame-wrap">
+    <iframe id="frame-overview" class="view-frame is-active" src="overview.html?embed=1" title="Overview and Live Audio Labs" allow="autoplay"></iframe>
+    <iframe id="frame-eval" class="view-frame" data-src="report/index.html?embed=1" title="5-Stage Audio Dataset and 48-Room Eval Report" allow="autoplay"></iframe>
+    <iframe id="frame-scene3d" class="view-frame" data-src="report/scene3d.html?embed=1" title="3D Spatial Acoustics and Binaural Lab" allow="autoplay"></iframe>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+      const tabs = ['overview', 'eval', 'scene3d'];
+      const buttons = Array.from(document.querySelectorAll('.tab-btn'));
+      let currentTab = 'overview';
+      let zoom = 1;
+
+      function activateTab(name, updateHash = true) {
+        if (!tabs.includes(name)) name = 'overview';
+        currentTab = name;
+        buttons.forEach((b) => {
+          const active = b.dataset.tab === name;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        tabs.forEach((t) => {
+          const fr = document.getElementById(`frame-${t}`);
+          const active = t === name;
+          if (active && !fr.getAttribute('src') && fr.dataset.src) {
+            fr.setAttribute('src', fr.dataset.src);
+            fr.addEventListener('load', () => {
+              fr.contentWindow?.postMessage({ type: 'sonometry-zoom', scale: zoom }, '*');
+            }, { once: true });
+          }
+          fr.classList.toggle('is-active', active);
+        });
+        if (updateHash) {
+          history.replaceState(null, '', `#${name}`);
+        }
+      }
+
+      buttons.forEach((b) => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+
+      // Hash routing (#overview, #eval, #scene3d)
+      const initHash = window.location.hash.replace('#', '');
+      if (tabs.includes(initHash)) activateTab(initHash, false);
+      window.addEventListener('hashchange', () => {
+        const h = window.location.hash.replace('#', '');
+        if (tabs.includes(h)) activateTab(h, false);
+      });
+
+      // Listen for internal navigation links from child iframes
+      window.addEventListener('message', (ev) => {
+        if (ev.data?.type === 'sonometry-switch-tab' && tabs.includes(ev.data.tab)) {
+          activateTab(ev.data.tab);
+        }
+      });
+
+      // Broadcast zoom to loaded frames
+      function applyZoom(v) {
+        zoom = Math.max(0.85, Math.min(1.3, Math.round(v * 100) / 100));
+        document.getElementById('zoom-reset').textContent = `${Math.round(zoom * 100)}%`;
+        tabs.forEach((t) => {
+          const fr = document.getElementById(`frame-${t}`);
+          if (fr.getAttribute('src')) {
+            fr.contentWindow?.postMessage({ type: 'sonometry-zoom', scale: zoom }, '*');
+          }
+        });
+      }
+      document.getElementById('zoom-in').addEventListener('click', () => applyZoom(zoom + 0.08));
+      document.getElementById('zoom-out').addEventListener('click', () => applyZoom(zoom - 0.08));
+      document.getElementById('zoom-reset').addEventListener('click', () => applyZoom(1));
+
+      document.getElementById('copy-url-btn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(window.location.href).then(() => {
+          const btn = document.getElementById('copy-url-btn');
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy Link'; }, 1400);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+        if (e.key === '1') activateTab('overview');
+        if (e.key === '2') activateTab('eval');
+        if (e.key === '3') activateTab('scene3d');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hemang Kumawat × ai-coustics — Audio Notes &amp; Live Playground</title>
+  <meta name="description" content="Live audio failure clips, interactive evaluation checks, and current systems built and measured by Hemang Kumawat in Berlin.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Crect x='6' y='12' width='3' height='8' rx='1.5' fill='%23F6F4EF' opacity='.6'/%3E%3Crect x='11' y='8' width='3' height='16' rx='1.5' fill='%23F6F4EF'/%3E%3Crect x='16' y='5' width='3' height='22' rx='1.5' fill='%23FF6B42'/%3E%3Crect x='21' y='9' width='3' height='14' rx='1.5' fill='%23F6F4EF'/%3E%3Crect x='26' y='13' width='3' height='6' rx='1.5' fill='%23F6F4EF' opacity='.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="provenance.css">
+</head>
+<body>
+  <header class="studio-header">
+    <div class="shell">
+      <div class="header-top">
+        <div class="brand-lockup">
+          <div class="signal-badge" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Berlin · Audio Notes &amp; Live Playground · Dec 2026</p>
+            <h1>Hemang Kumawat <span class="amp">×</span> ai-coustics</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a class="pill-btn" href="report/scene3d.html" style="background:var(--teal);color:#FFFFFF;border-color:var(--teal);text-decoration:none;" title="Interactive 3D Spatial Acoustics, Binaural Audio Lab &amp; 360° GCC-PHAT Radar">3D Audio-Scene Lab →</a>
+          <div class="zoom-controls" role="group" aria-label="Presentation text size">
+            <button type="button" class="pill-btn" id="zoom-out" title="Smaller text">A−</button>
+            <button type="button" class="pill-btn" id="zoom-reset" title="Reset text size">100%</button>
+            <button type="button" class="pill-btn" id="zoom-in" title="Larger text for screen share">A+</button>
+          </div>
+          <button type="button" class="pill-btn pill-primary" id="toggle-all-btn" commandfor="cards-root" command="--toggle-all" aria-expanded="false">
+            <span class="expand-label">Expand all</span>
+            <span class="collapse-label">Collapse all</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="lead">
+        A few real audio clips, interactive evaluation checks, and the current stack I run across speech, physics, Rust, and local GPU hardware.
+        Open any card to poke around. Most of the heavy scaffolding here is built with my own AI agent setup, while I design the splits, test on real hardware, and inspect what actually breaks.
+      </p>
+
+      <nav class="filter-bar" aria-label="Filter topics">
+        <button type="button" class="filter-pill is-active" data-filter="all">Everything <span class="count">9</span></button>
+        <button type="button" class="filter-pill" data-filter="lab">Live Labs <span class="count">4</span></button>
+        <button type="button" class="filter-pill" data-filter="built">Current Stack &amp; Builds <span class="count">3</span></button>
+        <button type="button" class="filter-pill" data-filter="explore">Ideas &amp; Questions <span class="count">2</span></button>
+        <span class="open-counter" id="open-counter" aria-live="polite">0 of 9 open</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="cards-root">
+    <!-- ==================== SECTION I: LIVE LABS ==================== -->
+    <section class="chapter" data-group="lab" aria-labelledby="sec-labs">
+      <div class="chapter-head">
+        <span class="chapter-num">01</span>
+        <div>
+          <h2 id="sec-labs">Live Audio &amp; Evaluation Labs</h2>
+          <p class="chapter-sub">Real clips and quick checks running in the browser. Click a card to hear what breaks speech models and poke at where standard metrics lie.</p>
+        </div>
+      </div>
+
+      <div class="card-stack">
+        <!-- CARD 1: LIVE AUDIO & FAILURE-SLICE INSPECTOR -->
+        <details class="topic-card" data-category="lab" id="card-audio-lab">
+          <summary>
+            <span class="card-meta">
+              <span class="tag tag-lab">Live Audio</span>
+              <span class="metric-chip">5 public HF clips · 16 &amp; 48 kHz</span>
+            </span>
+            <span class="card-title">Listen to Real Failure Clips: Spectrogram, Speech Mask &amp; Real Bandwidth</span>
+            <span class="card-teaser">Play 5 clips from <code>voice-focus-examples</code>, <code>aic_drive_thru_intercom_en</code> &amp; <code>aic_test_calls_en</code>. See why a file stamped "48 kHz" doesn't always carry 24 kHz of real sound.</span>
+          </summary>
+          <div class="card-body">
+            <div class="clip-selector" id="clip-buttons" role="group" aria-label="Select public audio clip">
+              <div class="skeleton-bar"></div>
+            </div>
+
+            <div class="audio-workbench">
+              <div class="audio-header-row">
+                <div>
+                  <div class="clip-dataset" id="clip-dataset">Loading dataset…</div>
+                  <div class="clip-title-live" id="clip-title">—</div>
+                </div>
+                <div class="audio-transport">
+                  <button type="button" class="play-btn" id="audio-play-btn" disabled>▶ Play clip</button>
+                  <span class="time-readout" id="audio-time">00.0s / 00.0s</span>
+                </div>
+              </div>
+
+              <div class="canvas-panel">
+                <div class="canvas-label-row">
+                  <span>Spectrogram (sound energy over time · click anywhere to jump)</span>
+                  <span id="clip-vad-badge" class="mono-note"></span>
+                </div>
+                <canvas id="spec-canvas" width="900" height="190" aria-label="Audio spectrogram and waveform"></canvas>
+                <div class="vad-strip-wrap" id="vad-strip-wrap" hidden>
+                  <span class="vad-strip-label">10 ms Human Foreground Speech Mask</span>
+                  <canvas id="vad-canvas" width="900" height="28" aria-label="Foreground speech activity timeline"></canvas>
+                </div>
+                <div class="live-fft-row">
+                  <span class="fft-label">Live FFT</span>
+                  <canvas id="fft-canvas" width="900" height="36" aria-label="Live frequency analyzer"></canvas>
+                </div>
+              </div>
+
+              <div class="telemetry-grid" id="clip-telemetry"></div>
+
+              <div class="transcript-box">
+                <div class="box-kicker">What Was Said &amp; What to Listen For</div>
+                <p class="transcript-text" id="clip-transcript">—</p>
+                <p class="why-note" id="clip-why">—</p>
+              </div>
+              <audio id="lab-audio" preload="metadata"></audio>
+            </div>
+          </div>
+        </details>
+
+        <!-- CARD 2: WER & NORMALIZATION TRAP PLAYGROUND -->
+        <details class="topic-card" data-category="lab" id="card-wer-lab">
+          <summary>
+            <span class="card-meta">
+              <span class="tag tag-lab">Interactive Check</span>
+              <span class="metric-chip">Live word-by-word diff</span>
+            </span>
+            <span class="card-title">How Word Error Rate Fools You: Spelling Drift, Clipped Starts &amp; Flipped Meanings</span>
+            <span class="card-teaser">A model can look "better" on paper while silently breaking the call. Flip the cleanup switches below and watch the score swing live.</span>
+          </summary>
+          <div class="card-body">
+            <div class="preset-row" id="wer-presets" role="group" aria-label="WER failure presets"></div>
+
+            <div class="wer-grid">
+              <div class="wer-inputs">
+                <label class="field-label" for="wer-ref">What the person actually said</label>
+                <textarea id="wer-ref" rows="2"></textarea>
+                <label class="field-label" for="wer-hyp">What the speech model wrote</label>
+                <textarea id="wer-hyp" rows="2"></textarea>
+                <div class="toggle-strip">
+                  <label class="check-pill"><input type="checkbox" id="norm-case" checked> Ignore caps &amp; punctuation</label>
+                  <label class="check-pill"><input type="checkbox" id="norm-nums" checked> Match spoken numbers</label>
+                  <label class="check-pill"><input type="checkbox" id="norm-fillers"> Drop "uh / um" &amp; stutters</label>
+                  <label class="check-pill"><input type="checkbox" id="norm-script"> Match Hinglish script drift</label>
+                </div>
+              </div>
+
+              <div class="wer-output">
+                <div class="wer-big-row">
+                  <div class="wer-kpi">
+                    <span class="kpi-label">Word Error Rate</span>
+                    <span class="kpi-value" id="wer-score">0.0%</span>
+                  </div>
+                  <div class="wer-kpi">
+                    <span class="kpi-label">Real-Call Meaning Risk</span>
+                    <span class="kpi-value kpi-risk" id="wer-risk">Low</span>
+                  </div>
+                </div>
+                <div class="sdi-bar-wrap" aria-label="Substitutions, deletions, insertions breakdown">
+                  <div class="sdi-bar" id="sdi-bar"></div>
+                  <div class="sdi-legend" id="sdi-legend"></div>
+                </div>
+                <div class="diff-tokens" id="wer-diff"></div>
+                <p class="lab-takeaway" id="wer-note"></p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- CARD 3: STATISTICAL RELEASE GATE SIMULATOR -->
+        <details class="topic-card" data-category="lab" id="card-stats-lab">
+          <summary>
+            <span class="card-meta">
+              <span class="tag tag-lab">Live Simulator</span>
+              <span class="metric-chip">1,000 Bootstrap Draws</span>
+            </span>
+            <span class="card-title">Small Eval Sets &amp; Speaker Luck: When a "Win" Isn't Real Yet</span>
+            <span class="card-teaser">If 34 test clips come from 4 people and one person talks in half of them, clip-by-clip error bars look way too confident. Resample live to see the gap.</span>
+          </summary>
+          <div class="card-body">
+            <div class="sim-controls">
+              <div class="slider-group">
+                <label for="sim-delta">Headline WER drop: <strong id="sim-delta-val">−2.4 pp</strong></label>
+                <input type="range" id="sim-delta" min="0.5" max="6.0" step="0.1" value="2.4">
+              </div>
+              <div class="slider-group">
+                <label for="sim-skew">Share of clips from 1 speaker: <strong id="sim-skew-val">50%</strong></label>
+                <input type="range" id="sim-skew" min="25" max="65" step="5" value="50">
+              </div>
+              <div class="slider-group">
+                <label for="sim-speakers">How many different people: <strong id="sim-speakers-val">4</strong></label>
+                <input type="range" id="sim-speakers" min="4" max="30" step="2" value="4">
+              </div>
+              <button type="button" class="pill-btn pill-primary" id="sim-run-btn">↻ Resample 1,000× now</button>
+            </div>
+
+            <div class="sim-visual">
+              <canvas id="boot-canvas" width="900" height="210" aria-label="Clip-level vs speaker-clustered bootstrap confidence intervals"></canvas>
+              <div class="sim-verdicts" id="sim-verdicts"></div>
+            </div>
+
+            <p class="lab-takeaway">
+              <strong>Why this stuck with me:</strong> In my Münster physics work (Wolters Group, 3D head-mesh inverse fits), we locked the bootstrap + paired Wilcoxon decision rule in git <em>before</em> looking at the sweep so noisy slices couldn't steer conclusions. Same exact habit applies when an audio eval set only has a handful of speakers.
+            </p>
+          </div>
+        </details>
+
+        <!-- CARD 4: TYTO × QUAIL DO-NO-HARM PARETO EXPLORER -->
+        <details class="topic-card" data-category="lab" id="card-pareto-lab">
+          <summary>
+            <span class="card-meta">
+              <span class="tag tag-lab">Trade-off Curve</span>
+              <span class="metric-chip">Quail VF 2.3 + Tyto 1.2</span>
+            </span>
+            <span class="card-title">When Cleaning Goes Too Far: Quiet Caller vs. Noisy Room</span>
+            <span class="card-teaser">Voice Focus 2.3 cut quiet lone-speaker errors from 26.1% down to 12.1% (vs. 9.4% raw). Move the room sliders to see what happens if Tyto dials enhancement up or down per room.</span>
+          </summary>
+          <div class="card-body">
+            <div class="pareto-layout">
+              <div class="pareto-controls">
+                <div class="slider-group">
+                  <label for="env-snr">Background noise (higher = quieter room): <strong id="env-snr-val">14 dB</strong></label>
+                  <input type="range" id="env-snr" min="0" max="24" step="1" value="14">
+                </div>
+                <div class="slider-group">
+                  <label for="env-interferer">Someone else talking nearby: <strong id="env-interferer-val">15%</strong></label>
+                  <input type="range" id="env-interferer" min="0" max="100" step="5" value="15">
+                </div>
+                <div class="slider-group">
+                  <label for="env-reverb">Room echo (tiled kitchen / far-field): <strong id="env-reverb-val">25%</strong></label>
+                  <input type="range" id="env-reverb" min="0" max="100" step="5" value="25">
+                </div>
+                <div class="mode-pills" id="gate-mode-pills" role="group" aria-label="Enhancement policy">
+                  <button type="button" class="mini-pill is-active" data-mode="adaptive">Tyto-Adaptive Gate</button>
+                  <button type="button" class="mini-pill" data-mode="vf23">Always-On VF 2.3</button>
+                  <button type="button" class="mini-pill" data-mode="raw">Off (Raw)</button>
+                </div>
+
+                <div class="tyto-meters">
+                  <div class="box-kicker">Simulated Tyto 6-Dimension Readout</div>
+                  <div id="tyto-bars"></div>
+                </div>
+              </div>
+
+              <div class="pareto-chart-col">
+                <canvas id="pareto-canvas" width="520" height="310" aria-label="Lone speaker vs competing talker WER Pareto plot"></canvas>
+                <p class="chart-caption">
+                  Solid dots = public Nov 2026 blog numbers (Raw 9.4% / 33.2%, VF 2.2 26.1% / 18.5%, VF 2.3 12.1% / 18.3%).
+                  Dashed curve = rough test of letting Tyto adjust <code>enhancement_level</code> per room.
+                </p>
+                <div class="gate-readout" id="gate-readout"></div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION II: CURRENT STACK & BUILDS ==================== -->
+    <section class="chapter" data-group="built" aria-labelledby="sec-built">
+      <div class="chapter-head">
+        <span class="chapter-num">02</span>
+        <div>
+          <h2 id="sec-built">Current Stack &amp; Real Builds</h2>
+          <p class="chapter-sub">Where things stand right now (Dec 2026): speech &amp; voice-dubbing evals, 3D head-mesh physics, custom GPU inference on my RTX 5070 Ti, and formally verified Rust.</p>
+        </div>
+      </div>
+
+      <div class="card-stack">
+        <!-- CARD 5: SPEECH & VOICE PIPELINES (HINGLISH + DUBBING EVAL + DAILY DICTATION) -->
+        <details class="topic-card" data-category="built" id="card-hinglish">
+          <summary>
+            <span class="card-meta">
+              <span class="tag tag-built">Speech &amp; Voice Eval</span>
+              <span class="metric-chip">9 ASR models · 3 LoRA rounds · ECAPA dubbing eval</span>
+            </span>
+            <span class="card-title">Hinglish ASR Loop (Rounds 1–3), Voice-Cloning Eval &amp; Daily Local Dictation</span>
+            <span class="card-teaser">Benchmarked 9 open ASR models, caught my own nightly LoRA overfitting twice on Rounds 2 &amp; 3 and auto-rejected both, plus built an ECAPA + Whisper-v3 bake-off for German/French voice cloning.</span>
+          </summary>
+          <div class="card-body">
+            <div class="split-header">
+              <div class="stat-strip">
+                <div class="stat-box"><span class="stat-val">9 → 1</span><span class="stat-lbl">ASR models tested (Apex RTF 0.011)</span></div>
+                <div class="stat-box"><span class="stat-val">1 / 3</span><span class="stat-lbl">LoRA rounds promoted (R2 &amp; R3 blocked)</span></div>
+                <div class="stat-box"><span class="stat-val">3 TTS</span><span class="stat-lbl">Chatterbox · OmniVoice · VoxCPM2</span></div>
+                <div class="stat-box"><span class="stat-val">~89 MB</span><span class="stat-lbl">Daily laptop push-to-talk STT</span></div>
+              </div>
+              <div class="sort-controls" role="group" aria-label="Sort benchmark chart">
+                <button type="button" class="mini-pill is-active" data-sort="wer">Sort by WER</button>
+                <button type="button" class="mini-pill" data-sort="cer">Sort by CER</button>
+              </div>
+            </div>
+
+            <div class="bench-bars" id="hinglish-bars"></div>
+
+            <div class="two-col-notes">
+              <div class="note-card">
+                <div class="box-kicker">What actually happened across 3 live LoRA rounds (Dec 2026)</div>
+                <ul>
+                  <li><strong>Why raw WER lied:</strong> Stock Whisper quietly translated Hindi into English. Qwen, Trelis, and shunya flipped mid-sentence into Devanagari (<code>"Hetzner"</code> → <code>हेल्थनर</code>). Content-hashing caught duplicate clips arriving from both Telegram and WhatsApp.</li>
+                  <li><strong>Round 1 promoted:</strong> Kept 24 clips where Apex and Qwen agreed (dropped 11 noisy ones). Held-out WER dropped <code>0.1854 → 0.1822</code>, CER <code>0.0815 → 0.0789</code>.</li>
+                  <li><strong>Rounds 2 &amp; 3 auto-rejected:</strong> As more voice notes rolled in (79 → 85 examples), training loss plunged (<code>0.115 → 0.027</code>), yet held-out WER crept up to <code>0.1851</code> and <code>0.1860</code>. The gate blocked both automatically and kept <code>v1</code> live.</li>
+                </ul>
+              </div>
+              <div class="note-card">
+                <div class="box-kicker">Beyond ASR: Voice Cloning Eval, Local Dictation &amp; Android</div>
+                <ul>
+                  <li><strong>Multilingual dubbing eval (DE/FR):</strong> Built a local GPU bake-off comparing <code>Chatterbox</code>, <code>OmniVoice</code>, and <code>VoxCPM2</code> (24 kHz) scored with <strong>ECAPA speaker-embedding cosine similarity</strong> + <code>faster-whisper-large-v3</code> round-trip WER (explicitly flagging that ECAPA checks timbre, not accent!).</li>
+                  <li><strong>Daily Linux &amp; Android voice:</strong> Most of my daily writing uses a local ~89 MB push-to-talk STT model on my laptop (PipeWire clean-voice DMIC tuning, pinned to E-cores) plus an Android voice companion (<code>nexus-voice v0.6</code>).</li>
+                  <li><strong>Honest gap:</strong> The Hinglish v1 held-out set still mixes consensus pseudo-labels with manual edits, which is exactly why seeing Rounds 2 &amp; 3 fail on held-out mattered so much.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- CARD 6: 3D HEAD-MESH PHYSICS, BIOEM-RS & FORMAL PROOFS -->
+        <details class="topic-card" data-category="built" id="card-physics">
+          <summary>
+            <span class="card-meta">
+              <span class="tag tag-built">Physics &amp; Proofs</span>
+              <span class="metric-chip">BioEM-RS · 1,421 Lean 4 theorems (0 sorry)</span>
+            </span>
+            <span class="card-title">3D Head-Mesh Physics, BioEM-RS &amp; Formally Verified Rust</span>
+            <span class="card-teaser">Connecting physical measurement, signal processing, and formal proofs: from Münster 3D head-mesh FEM &amp; wearable OPM-MEG benchmarks to a 741 KB pure-Rust engine and 1,421 Lean 4 theorems.</span>
+          </summary>
+          <div class="card-body">
+            <p class="body-lead">
+              My long-term obsession is pulling interdisciplinary ontologies — physical measurement, signal processing, ML, and formal proofs — into one place where numbers actually mean what they claim. Clean simulations always crack the moment they touch real geometry and noisy sensors (something I also map across my own 26,821-video technical concept ontology — e.g. <em>signal-to-background depth limits</em> in microscopy vs. far-field speech, and <em>sound as pressure wave vs. perception</em>).
+            </p>
+            <div class="bridge-table-wrap">
+              <table class="bridge-table">
+                <thead>
+                  <tr>
+                    <th>What I build in Physics &amp; Formal Verification</th>
+                    <th>How the same problem shows up in Audio Data &amp; Eval</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>3D head-mesh FEM &amp; BioEM-RS:</strong> Münster Wolters Group solvers + Rust rewrite with 186 public Lean 4 theorems, wearable QuSpin OPM-MEG benchmarks, and <code>0.808 ms</code> Vulkan RT proximity queries</td>
+                    <td>Room transfer functions, echo decay (RT60/DRR), mic-to-mouth geometry, and sub-millisecond real-time audio budgets</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pre-registered stats &amp; honest negative results:</strong> Bootstrap CIs + paired Wilcoxon locked in git beforehand; publishing where methods actually fail (e.g. neck-mesh boundary cases)</td>
+                    <td>Speaker-clustered confidence intervals, S/D/I slices, and never hiding when a model fails on quiet lone speakers</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pure-Rust + Lean 4 (<code>soma-hl</code> &amp; <code>All_Science</code>):</strong> <code>741 KB</code> static musl Rust binary (<code>unsafe_code = "forbid"</code>, <code>25 µs</code> mean / <code>78 µs</code> worst on 10k nodes), SHACL/RDF ontology validator, <code>68/68</code> Lean specs (<code>1,421</code> theorems, <code>0 sorry</code>)</td>
+                    <td>Same zero-allocation, tiny-binary discipline as AirTen (<code>&lt;1 MB</code> pure <code>no_std</code> Rust) plus provable pipeline &amp; split invariants</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- CARD 7: BARE-METAL GPU INFERENCE, RUST HARDWARE & FULL-STACK UPGRADES -->
+        <details class="topic-card" data-category="built" id="card-systems">
+          <summary>
+            <span class="card-meta">
+              <span class="tag tag-built">Hardware &amp; Bare-Metal</span>
+              <span class="metric-chip">Basalt v0.12 · 412 tok/s Qwen4-35B · nvidia_rs.ko · Statera v0.17</span>
+            </span>
+            <span class="card-title">Custom GPU Inference (Basalt + Rust Driver), Bare-Metal Linux Audio &amp; Real Hardware</span>
+            <span class="card-teaser">Pushing my 16 GB RTX 5070 Ti past its stock limits (Qwen4-35B at 412 tok/s, 30B NVFP4 at 512K context, open-source Rust GPU driver), Pixel 4 XL Rust audio, Statera Rust ERP, and mechanical builds.</span>
+          </summary>
+          <div class="card-body">
+            <div class="quad-grid">
+              <article class="mini-card">
+                <div class="box-kicker">Custom GPU Inference &amp; Rust Driver (Dec 2026)</div>
+                <p>Booting my RTX 5070 Ti permanently on the open-source Rust GPU driver (<code>nvidia_rs.ko</code>, upstream PR <code>#1547</code> merged) and running custom C++/CUDA <strong>Basalt v0.12</strong> (upstream PR <a href="https://github.com/jesdga95/basalt/pull/3363" target="_blank" rel="noopener">basalt#3363</a>): <strong>Qwen4-35B</strong> at <code>412 tok/s</code> decode / <code>882 tok/s</code> JSON, <strong>Muse-Glimmer 1.5 30B NVFP4</strong> at <strong>512K context</strong> in 16 GB VRAM via double-buffered PCIe 5.0 offload (<code>48.7 GB/s</code>) + DFlash-2, plus <a href="https://github.com/HemangKumawat/glimmer-lens" target="_blank" rel="noopener">glimmer-lens</a> mechanistic audits &amp; Wilson-CI token-efficiency ratchets.</p>
+              </article>
+              <article class="mini-card">
+                <div class="box-kicker">Bare-Metal Linux Audio (Pixel 4 XL Rust)</div>
+                <p>Brought up an ARM64 Linux ALSA audio stack on a Pixel 4 XL: dual CS35L36 amps + an IA8508 DSP SPI firmware loader in Rust. Caught 3 hardware driver bugs before live tests (zero-current clamp, missing <code>S32_LE</code> routing width, dropped TDM sync fields) and verified against raw S16/S24 captures.</p>
+              </article>
+              <article class="mini-card">
+                <div class="box-kicker">From 5,079-Doc RAG Eval → Full Rust ERP (Statera v0.17)</div>
+                <p>Started by indexing 5,079 messy German hospitality files (10,889 chunks) and judging drafts by per-claim grounding + real staff edit rate across 19 live drafts (catching outdated price sheets that top-k hid). That grew into <a href="https://github.com/HemangKumawat/statera" target="_blank" rel="noopener">Statera v0.17</a> — an open-source Rust multi-venue ERP with 55 Lean 4 proof modules (527 theorems) and post-quantum ML-DSA-65 signed ledgers.</p>
+              </article>
+              <article class="mini-card">
+                <div class="box-kicker">Real Rooms, Provenance &amp; Physical Builds</div>
+                <p>Installed conference-room AV (Poly Studio X52 video bars + TC10) near Düsseldorf. Open-source provenance work: <a href="https://github.com/HemangKumawat/claim-guard-research" target="_blank" rel="noopener">Claim Guard</a>, <a href="https://github.com/HemangKumawat/sky-open-science" target="_blank" rel="noopener">sky-open-science</a>, <a href="https://github.com/HemangKumawat/germany-homelessness-atlas" target="_blank" rel="noopener">germany-homelessness-atlas</a>, and <strong>SOMA</strong> (my private model-agnostic harness connecting AI directly to real machines). Off-screen: built a 10-inch Dobsonian telescope, laced a fixed-gear rear wheel around a Sturmey-Archer S3X 3-speed no-freewheel hub, and modded a second-hand TMX Pro brake pedal with a load cell and elastomer.</p>
+              </article>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION III: IDEAS & QUESTIONS ==================== -->
+    <section class="chapter" data-group="explore" aria-labelledby="sec-explore">
+      <div class="chapter-head">
+        <span class="chapter-num">03</span>
+        <div>
+          <h2 id="sec-explore">Ideas &amp; Questions</h2>
+          <p class="chapter-sub">Things that came up while listening to ai-coustics' public Hugging Face sets and reading the 2026 Wrapped notes.</p>
+        </div>
+      </div>
+
+      <div class="card-stack">
+        <!-- CARD 8: ACOUSTIC LAKEHOUSE & 1-HOUR CUSTOM BENCHMARK PIPELINE -->
+        <details class="topic-card" data-category="explore" id="card-lakehouse">
+          <summary>
+            <span class="card-meta">
+              <span class="tag tag-lab">Shipped Live · 30 Dec</span>
+              <span class="metric-chip">713 Clips · 48 Real MIT Rooms · Pure Rust + Lean 4</span>
+            </span>
+            <span class="card-title">Going from 96 to 1,000+ Audio Datasets + Custom Benchmarks in Under an Hour</span>
+            <span class="card-teaser">Built and executed live across all 4 ai-coustics Hugging Face datasets + 48 real measured MIT physical rooms + my Hinglish corpus. Click in to open the full playable report.</span>
+          </summary>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent);">
+              <div style="flex:1 1 380px;">
+                <strong style="color:var(--accent);">Built &amp; Executed Live Today (<code>sonometry</code> v0.1 + 3D Scene Lab):</strong>
+                <span style="font-size:0.88rem;color:var(--ink);">Pure-Rust physics (<code>1,073 files/s</code>), ECAPA voice-leakage firewall, 3 cached GPU Whisper models + <code>extended-wer-normalizer</code>, pure-Rust speaker-clustered CIs, 48 MIT Room IRs → <code>CamillaDSP</code> YAML, <strong>interactive 3D binaural wave-separation &amp; 360° GCC-PHAT radar lab</strong>, DuckDB lakehouse &amp; zero-sorry Lean 4.36 proofs.</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="report/" class="pill-btn pill-primary" style="text-decoration:none;white-space:nowrap;">5-Stage Eval Report →</a>
+                <a href="report/scene3d.html" class="pill-btn" style="background:var(--teal);color:#FFFFFF;border-color:var(--teal);text-decoration:none;white-space:nowrap;">3D Audio-Scene Lab →</a>
+              </div>
+            </div>
+            <div class="stage-strip" id="stage-strip" role="tablist" aria-label="Pipeline stages"></div>
+            <div class="stage-detail" id="stage-detail" role="tabpanel"></div>
+          </div>
+        </details>
+
+        <!-- CARD 9: THREE CURIOUS QUESTIONS -->
+        <details class="topic-card" data-category="explore" id="card-questions">
+          <summary>
+            <span class="card-meta">
+              <span class="tag tag-explore">Questions</span>
+              <span class="metric-chip">3 Things I Want to Ask</span>
+            </span>
+            <span class="card-title">Three Things I'm Curious About</span>
+            <span class="card-teaser">What broke first going to ~100 datasets, how weird customer failure clips get back to ML, and the nastiest sim-to-real audio gap in Physical AI.</span>
+          </summary>
+          <div class="card-body">
+            <div class="question-list" id="question-list">
+              <label class="q-item">
+                <input type="checkbox" class="q-check">
+                <span class="q-num">01</span>
+                <span class="q-copy">
+                  <strong>Scaling from 10 to 96+ datasets (and moving beyond single-room test sets):</strong>
+                  What broke first as the catalog grew? Finding the right clips fast, stopping the same speaker from slipping into train and test, or recording across multiple real rooms that are tough enough to break speech-to-text without becoming untranscribable?
+                </span>
+              </label>
+              <label class="q-item">
+                <input type="checkbox" class="q-check">
+                <span class="q-num">02</span>
+                <span class="q-copy">
+                  <strong>Different speech-to-text APIs, different cliffs — and closing the loop back to ML:</strong>
+                  Since turning enhancement up hits the missing-words cliff at different points on different STT engines (like Deepgram vs. Soniox), how tightly do Data &amp; Eval and ML work together when a weird customer room or far-field clip breaks in production?
+                </span>
+              </label>
+              <label class="q-item">
+                <input type="checkbox" class="q-check">
+                <span class="q-num">03</span>
+                <span class="q-copy">
+                  <strong>2027's unified audio-scene model (Voice Agents → Physical AI):</strong>
+                  Corvin's end-of-year note on moving from one model per task to a single perception model for the whole 3D acoustic scene (who's speaking from where, mood, background events) is the exact kind of cross-domain problem I want to work on. How do you design ground-truth datasets and evals for that jump?
+                </span>
+              </label>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="shell footer-inner">
+      <span>Hemang Kumawat · Berlin · <a href="https://github.com/HemangKumawat" target="_blank" rel="noopener">github.com/HemangKumawat</a></span>
+      <span class="kbd-hint">Shortcuts: <kbd>E</kbd> open/close all · <kbd>+</kbd>/<kbd>−</kbd> text size</span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script src="provenance.js" defer></script>
+</body>
+</html>

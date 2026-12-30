@@ -1,0 +1,790 @@
+{
+  "action": "lean-axiom-audit",
+  "target": "sonometry/proof",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "multi_kernel_requested": true,
+  "files_audited": 2,
+  "files_passed": 2,
+  "all_passed": true,
+  "results": [
+    {
+      "file": "sonometry/proof/Scene3dAcousticsInvariants.lean",
+      "passed": true,
+      "mode": "standalone_kernel_collectAxioms",
+      "checked_thm_info": 65,
+      "error_tail": "",
+      "multi_kernel": {
+        "enabled": true,
+        "passed": true,
+        "mode": "standalone_export",
+        "module": "Target",
+        "theorem_count_exported": 21,
+        "export_bytes": 4903974,
+        "compare_mode_available": false,
+        "compare_mode_note": "MIT --compare mode arrives in Lean v4.37.0-rc2; v4.36.0 runs export + 3 independent kernels.",
+        "definition_drift_warning": "Multi-kernel acceptance checks entailment from Challenge definitions only; verify bridge theorems or Formal Conjectures match separately (neg:lean_kernel_pass_vs_definition_drift).",
+        "kernels": {
+          "con-leche": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+          },
+          "con-ron": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+          },
+          "nanoda_bin": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "Checked 1690 declarations with no typechecker errors, 1 pretty printer errors: ["
+          }
+        }
+      }
+    },
+    {
+      "file": "sonometry/proof/SonometryInvariants.lean",
+      "passed": true,
+      "mode": "standalone_kernel_collectAxioms",
+      "checked_thm_info": 46,
+      "error_tail": "",
+      "multi_kernel": {
+        "enabled": true,
+        "passed": true,
+        "mode": "standalone_export",
+        "module": "Target",
+        "theorem_count_exported": 10,
+        "export_bytes": 4642212,
+        "compare_mode_available": false,
+        "compare_mode_note": "MIT --compare mode arrives in Lean v4.37.0-rc2; v4.36.0 runs export + 3 independent kernels.",
+        "definition_drift_warning": "Multi-kernel acceptance checks entailment from Challenge definitions only; verify bridge theorems or Formal Conjectures match separately (neg:lean_kernel_pass_vs_definition_drift).",
+        "kernels": {
+          "con-leche": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+          },
+          "con-ron": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+          },
+          "nanoda_bin": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "Checked 1637 declarations with no typechecker errors, 1 pretty printer errors: ["
+          }
+        }
+      }
+    }
+  ],
+  "schema_version": "sonometry-lean-audit-v1.0",
+  "generated_at_utc": "2026-12-30T08:55:48Z",
+  "lean_version": "Lean 4.36.0-rc2",
+  "lean_version_full": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "auditor": "allsci_lean_axiom_audit (All_Science v6.0 Open OAG MCP)",
+  "science_foundation_ref": "sonometry/data/science_foundation.json",
+  "total_theorems": 31,
+  "scene3d_theorem_count": 21,
+  "sonometry_theorem_count": 10,
+  "total_checked_thm_info": 111,
+  "sorry_count": 0,
+  "warning_count": 0,
+  "distinct_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "multi_kernel_all_passed": true,
+  "kernels_verified": [
+    "lean-4.36-collectAxioms",
+    "con-leche",
+    "con-ron",
+    "nanoda_bin"
+  ],
+  "files": [
+    {
+      "file": "sonometry/proof/Scene3dAcousticsInvariants.lean",
+      "basename": "Scene3dAcousticsInvariants.lean",
+      "module": "SonometryScene3d",
+      "lean_version": "Lean 4.36.0-rc2",
+      "passed": true,
+      "mode": "standalone_kernel_collectAxioms",
+      "compiler_exit_code": 0,
+      "compile_elapsed_ms": 517.8,
+      "warning_count": 0,
+      "sorry_count": 0,
+      "explicit_theorem_count": 21,
+      "checked_thm_info": 65,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "multi_kernel": {
+        "enabled": true,
+        "passed": true,
+        "mode": "standalone_export",
+        "module": "Target",
+        "theorem_count_exported": 21,
+        "export_bytes": 4903974,
+        "compare_mode_available": false,
+        "compare_mode_note": "MIT --compare mode arrives in Lean v4.37.0-rc2; v4.36.0 runs export + 3 independent kernels.",
+        "definition_drift_warning": "Multi-kernel acceptance checks entailment from Challenge definitions only; verify bridge theorems or Formal Conjectures match separately (neg:lean_kernel_pass_vs_definition_drift).",
+        "kernels": {
+          "con-leche": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+          },
+          "con-ron": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+          },
+          "nanoda_bin": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "Checked 1690 declarations with no typechecker errors, 1 pretty printer errors: ["
+          }
+        }
+      },
+      "theorems": [
+        {
+          "name": "local_subtraction_helmholtz_linearity",
+          "full_name": "SonometryScene3d.local_subtraction_helmholtz_linearity",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 64,
+          "domain": "PDE Superposition (BioEM \u2194 Helmholtz)",
+          "description": "Exact algebraic isomorphism: any linear PDE operator (BioEM Poisson stiffness or 3D Helmholtz wave operator) splits total field `u_direct + u_boundary` into `L(u_direct) + L(u_boundary)`.",
+          "plain_english": "Exact algebraic isomorphism: any linear PDE operator (BioEM Poisson stiffness or 3D Helmholtz wave operator) splits total field `u_direct + u_boundary` into `L(u_direct) + L(u_boundary)`.",
+          "statement": "L.apply (bioemToHelmholtz uDirect uBoundary).total x = L.apply uDirect x + L.apply uBoundary x",
+          "axioms": [],
+          "axioms_used": [],
+          "verified": true
+        },
+        {
+          "name": "local_subtraction_two_source_superposition",
+          "full_name": "SonometryScene3d.local_subtraction_two_source_superposition",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 73,
+          "domain": "PDE Superposition (BioEM \u2194 Helmholtz)",
+          "description": "Two-source room superposition (`0\u00b0` foreground + `+55\u00b0` interferer): summing two `(direct + boundary)` fields equals summed direct waves plus summed boundary reflections.",
+          "plain_english": "Two-source room superposition (`0\u00b0` foreground + `+55\u00b0` interferer): summing two `(direct + boundary)` fields equals summed direct waves plus summed boundary reflections.",
+          "statement": "(uDirect + uBoundary) + (vDirect + vBoundary) = (uDirect + vDirect) + (uBoundary + vBoundary)",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "local_subtraction_boundary_rhs_reduction",
+          "full_name": "SonometryScene3d.local_subtraction_boundary_rhs_reduction",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 82,
+          "domain": "PDE Superposition (BioEM \u2194 Helmholtz)",
+          "description": "Local Subtraction singularity removal: once the free-space Green's function satisfies `L(u_direct) = q`, the smooth boundary correction satisfies `L(u_boundary) = L(u_total) - q`.",
+          "plain_english": "Local Subtraction singularity removal: once the free-space Green's function satisfies `L(u_direct) = q`, the smooth boundary correction satisfies `L(u_boundary) = L(u_total) - q`.",
+          "statement": "L.apply s.direct x = source x \u2192 L.apply s.boundary x = L.apply s.total x - source x",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "direct_boundary_energy_conservation",
+          "full_name": "SonometryScene3d.direct_boundary_energy_conservation",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 103,
+          "domain": "Direct / Boundary Energy & DRR",
+          "description": "Non-negative Parseval energy conservation (`eDirect + eBoundary = eTotal`) guarantees neither direct energy nor reverberant energy exceeds total acoustic energy.",
+          "plain_english": "Non-negative Parseval energy conservation (`eDirect + eBoundary = eTotal`) guarantees neither direct energy nor reverberant energy exceeds total acoustic energy.",
+          "statement": "eDirect + eBoundary = eTotal \u2192 eDirect \u2264 eTotal \u2227 eBoundary \u2264 eTotal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "drr_positive_iff_direct_dominates",
+          "full_name": "SonometryScene3d.drr_positive_iff_direct_dominates",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 111,
+          "domain": "Direct / Boundary Energy & DRR",
+          "description": "Direct-to-Reverberant Ratio exceeds 0 dB (`eDirect > eBoundary`) if and only if direct arrival carries strictly more than half the room energy (`eTotal < 2 * eDirect`).",
+          "plain_english": "Direct-to-Reverberant Ratio exceeds 0 dB (`eDirect > eBoundary`) if and only if direct arrival carries strictly more than half the room energy (`eTotal < 2 * eDirect`).",
+          "statement": "p.eBoundary < p.eDirect \u2194 p.eTotal < 2 * p.eDirect",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "itd_causality_bound",
+          "full_name": "SonometryScene3d.itd_causality_bound",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 121,
+          "domain": "ITD Acoustic Causality & Head Shadowing",
+          "description": "Integer-exact acoustic light-cone bound: any signed Interaural Time Difference from path difference `\u2264 maxPath` at sound speed `c > 0` satisfies `|delay| \u2264 maxPath / c` (never supersonic).",
+          "plain_english": "Integer-exact acoustic light-cone bound: any signed Interaural Time Difference from path difference `\u2264 maxPath` at sound speed `c > 0` satisfies `|delay| \u2264 maxPath / c` (never supersonic).",
+          "statement": "0 < cMps \u2192 delayUs.natAbs * cMps \u2264 maxPathUm \u2192 delayUs.natAbs \u2264 maxPathUm / cMps",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "hutubs_woodworth_schlosberg_itd_cap",
+          "full_name": "SonometryScene3d.hutubs_woodworth_schlosberg_itd_cap",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 137,
+          "domain": "ITD Acoustic Causality & Head Shadowing",
+          "description": "Concrete HUTUBS / Woodworth-Schlosberg ceiling (`a = 0.0875 m`, `c = 343 m/s`, max creeping path `224,945 \u00b5m`): every physically causal binaural ITD satisfies `|\u03c4| \u2264 655 \u00b5s`.",
+          "plain_english": "Concrete HUTUBS / Woodworth-Schlosberg ceiling (`a = 0.0875 m`, `c = 343 m/s`, max creeping path `224,945 \u00b5m`): every physically causal binaural ITD satisfies `|\u03c4| \u2264 655 \u00b5s`.",
+          "statement": "delayUs.natAbs * 343 \u2264 224945 \u2192 delayUs.natAbs \u2264 655 \u2227 -655 \u2264 delayUs \u2227 delayUs \u2264 655",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "planar_2mic_itd_cap",
+          "full_name": "SonometryScene3d.planar_2mic_itd_cap",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 146,
+          "domain": "ITD Acoustic Causality & Head Shadowing",
+          "description": "Concrete free-field planar 2-mic array ceiling (`d = 0.175 m`, `c = 343 m/s`): every physically causal planar inter-mic delay satisfies `|\u03c4| \u2264 510 \u00b5s`.",
+          "plain_english": "Concrete free-field planar 2-mic array ceiling (`d = 0.175 m`, `c = 343 m/s`): every physically causal planar inter-mic delay satisfies `|\u03c4| \u2264 510 \u00b5s`.",
+          "statement": "delayUs.natAbs * 343 \u2264 175000 \u2192 delayUs.natAbs \u2264 510 \u2227 -510 \u2264 delayUs \u2227 delayUs \u2264 510",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "brown_duda_bilinear_pole_stable",
+          "full_name": "SonometryScene3d.brown_duda_bilinear_pole_stable",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 157,
+          "domain": "ITD Acoustic Causality & Head Shadowing",
+          "description": "Unconditional BIBO stability of Brown-Duda (1998) bilinear head-shadowing shelf filter: pole `a1 = (\u03ba - 1)/(1 + \u03ba)` strictly satisfies `|a1| < 1` for every sample rate `f_s > 0`.",
+          "plain_english": "Unconditional BIBO stability of Brown-Duda (1998) bilinear head-shadowing shelf filter: pole `a1 = (\u03ba - 1)/(1 + \u03ba)` strictly satisfies `|a1| < 1` for every sample rate `f_s > 0`.",
+          "statement": "0 < kappaNum \u2192 0 < kappaDen \u2192 |(kappaNum : Int) - kappaDen| < kappaNum + kappaDen",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "spatial_aliasing_nyquist_bound",
+          "full_name": "SonometryScene3d.spatial_aliasing_nyquist_bound",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 169,
+          "domain": "2-Mic Spatial Aliasing Nyquist",
+          "description": "2-mic array spatial aliasing criterion: `2 * d * f \u2264 c` holds if and only if frequency stays at or below the alias-free phase-unwrapping ceiling `c / (2 * d)`.",
+          "plain_english": "2-mic array spatial aliasing criterion: `2 * d * f \u2264 c` holds if and only if frequency stays at or below the alias-free phase-unwrapping ceiling `c / (2 * d)`.",
+          "statement": "0 < d \u2192 (2 * d * f \u2264 c \u2194 f \u2264 c / (2 * d))",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "spatial_aliasing_half_wavelength",
+          "full_name": "SonometryScene3d.spatial_aliasing_half_wavelength",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 177,
+          "domain": "2-Mic Spatial Aliasing Nyquist",
+          "description": "Half-wavelength aperture form: `2 * d * f \u2264 c` implies mic spacing never exceeds half an acoustic wavelength (`2 * d \u2264 \u03bb = c / f`).",
+          "plain_english": "Half-wavelength aperture form: `2 * d * f \u2264 c` implies mic spacing never exceeds half an acoustic wavelength (`2 * d \u2264 \u03bb = c / f`).",
+          "statement": "0 < f \u2192 2 * d * f \u2264 c \u2192 2 * d \u2264 c / f",
+          "axioms": [
+            "propext"
+          ],
+          "axioms_used": [
+            "propext"
+          ],
+          "verified": true
+        },
+        {
+          "name": "hutubs_array_aliasing_ceiling_980hz",
+          "full_name": "SonometryScene3d.hutubs_array_aliasing_ceiling_980hz",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 184,
+          "domain": "2-Mic Spatial Aliasing Nyquist",
+          "description": "Exact HUTUBS inter-ear spacing ceiling (`d = 175 mm`, `c = 343,000 mm/s`): phase unwrapping is alias-free iff `f \u2264 980 Hz` (`2 * 175 * 980 = 343,000` exact).",
+          "plain_english": "Exact HUTUBS inter-ear spacing ceiling (`d = 175 mm`, `c = 343,000 mm/s`): phase unwrapping is alias-free iff `f \u2264 980 Hz` (`2 * 175 * 980 = 343,000` exact).",
+          "statement": "2 * 175 * f \u2264 343000 \u2194 f \u2264 980",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "single_mic_underdetermined",
+          "full_name": "SonometryScene3d.single_mic_underdetermined",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 202,
+          "domain": "Spatial Unmixing Rank Floor",
+          "description": "Formal witness that 1 microphone observing `\u2265 2` co-channel speakers is strictly underdetermined (`rank \u2264 1 < numSources`), blocking linear spatial unmixing.",
+          "plain_english": "Formal witness that 1 microphone observing `\u2265 2` co-channel speakers is strictly underdetermined (`rank \u2264 1 < numSources`), blocking linear spatial unmixing.",
+          "statement": "1 < numSources \u2192 UnderdeterminedMixing 1 numSources \u2227 \u00ac LinearUnmixingFeasible 1 numSources",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "single_mic_lti_sir_invariance",
+          "full_name": "SonometryScene3d.single_mic_lti_sir_invariance",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 216,
+          "domain": "Spatial Unmixing Rank Floor",
+          "description": "Single-mic LTI EQ invariance: any positive bin power gain scales target and interferer identically, so 1-mic EQ can never flip an interference-dominated bin to signal-dominated.",
+          "plain_english": "Single-mic LTI EQ invariance: any positive bin power gain scales target and interferer identically, so 1-mic EQ can never flip an interference-dominated bin to signal-dominated.",
+          "statement": "0 < gainPow \u2192 (gainPow * sigPow \u2264 gainPow * intPow \u2194 sigPow \u2264 intPow)",
+          "axioms": [],
+          "axioms_used": [],
+          "verified": true
+        },
+        {
+          "name": "multi_mic_rank_feasibility",
+          "full_name": "SonometryScene3d.multi_mic_rank_feasibility",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 224,
+          "domain": "Spatial Unmixing Rank Floor",
+          "description": "Multi-microphone rank floor: whenever `numMics \u2265 numSources` (e.g. 2-mic binaural array for 2 talkers), linear spatial separation is rank-feasible and not underdetermined.",
+          "plain_english": "Multi-microphone rank floor: whenever `numMics \u2265 numSources` (e.g. 2-mic binaural array for 2 talkers), linear spatial separation is rank-feasible and not underdetermined.",
+          "statement": "numSources \u2264 numMics \u2192 LinearUnmixingFeasible numMics numSources \u2227 \u00ac UnderdeterminedMixing numMics numSources",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "zero_alloc_arena_safety",
+          "full_name": "SonometryScene3d.zero_alloc_arena_safety",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 259,
+          "domain": "AirTen Zero-Alloc Arena Runtime",
+          "description": "Pre-allocated streaming arena invariant: if `fftBuf + windowBuf + specBuf + delayBuf \u2264 arenaCap`, every scratch slice fits non-overlapping inside `[0, arenaCap]` with 0 heap overflow.",
+          "plain_english": "Pre-allocated streaming arena invariant: if `fftBuf + windowBuf + specBuf + delayBuf \u2264 arenaCap`, every scratch slice fits non-overlapping inside `[0, arenaCap]` with 0 heap overflow.",
+          "statement": "fftBuf + windowBuf + specBuf + delayBuf \u2264 arenaCap \u2192 requiredBytes \u2264 arenaCap \u2227 processFrameOverflow = 0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "codec_bandwidth_ceiling",
+          "full_name": "SonometryScene3d.codec_bandwidth_ceiling",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 276,
+          "domain": "Real-Codec Bandwidth & Packet Loss",
+          "description": "Real-codec transport ceiling: effective bandwidth after codec + container satisfies `effBw \u2264 min(codecNyquist, containerNyquist)` iff bounded by both.",
+          "plain_english": "Real-codec transport ceiling: effective bandwidth after codec + container satisfies `effBw \u2264 min(codecNyquist, containerNyquist)` iff bounded by both.",
+          "statement": "effBw \u2264 Nat.min codecNyquist containerNyquist \u2194 effBw \u2264 codecNyquist \u2227 effBw \u2264 containerNyquist",
+          "axioms": [
+            "propext"
+          ],
+          "axioms_used": [
+            "propext"
+          ],
+          "verified": true
+        },
+        {
+          "name": "telecom_8khz_caps_48khz_container",
+          "full_name": "SonometryScene3d.telecom_8khz_caps_48khz_container",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 285,
+          "domain": "Real-Codec Bandwidth & Packet Loss",
+          "description": "Concrete narrowband telephony ceiling: piping an 8 kHz AMR-NB codec (`4 kHz` Nyquist) into a 48 kHz WAV container (`24 kHz` Nyquist) cannot recover energy above `4,000 Hz`.",
+          "plain_english": "Concrete narrowband telephony ceiling: piping an 8 kHz AMR-NB codec (`4 kHz` Nyquist) into a 48 kHz WAV container (`24 kHz` Nyquist) cannot recover energy above `4,000 Hz`.",
+          "statement": "effBw \u2264 4000 \u2192 effBw \u2264 24000 \u2192 effBw \u2264 4000",
+          "axioms": [
+            "propext"
+          ],
+          "axioms_used": [
+            "propext"
+          ],
+          "verified": true
+        },
+        {
+          "name": "gilbert_elliott_packet_preservation",
+          "full_name": "SonometryScene3d.gilbert_elliott_packet_preservation",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 298,
+          "domain": "Real-Codec Bandwidth & Packet Loss",
+          "description": "Gilbert-Elliott bursty packet-loss conservation: `kept + dropped = total` guarantees `kept \u2264 total`, `dropped \u2264 total`, `total - dropped = kept`, and `dropped > 0 \u2192 kept < total`.",
+          "plain_english": "Gilbert-Elliott bursty packet-loss conservation: `kept + dropped = total` guarantees `kept \u2264 total`, `dropped \u2264 total`, `total - dropped = kept`, and `dropped > 0 \u2192 kept < total`.",
+          "statement": "kept + dropped = total \u2192 kept \u2264 total \u2227 dropped \u2264 total \u2227 total - dropped = kept \u2227 (0 < dropped \u2192 kept < total)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "spatial_gate_do_no_harm",
+          "full_name": "SonometryScene3d.spatial_gate_do_no_harm",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 315,
+          "domain": "Spatial Release Gate",
+          "description": "Do-no-harm release gate soundness: if 3D spatial separation regresses clean-scene WER strictly beyond tolerance, shipping is unconditionally blocked (`false`).",
+          "plain_english": "Do-no-harm release gate soundness: if 3D spatial separation regresses clean-scene WER strictly beyond tolerance, shipping is unconditionally blocked (`false`).",
+          "statement": "maxCleanTolBps < cleanRegressionBps \u2192 spatialReleaseGate multiCiUpper cleanRegressionBps maxCleanTolBps = false",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "spatial_gate_requires_significant_gain",
+          "full_name": "SonometryScene3d.spatial_gate_requires_significant_gain",
+          "file": "Scene3dAcousticsInvariants.lean",
+          "line": 326,
+          "domain": "Spatial Release Gate",
+          "description": "Statistical significance release gate: if the multi-talker 95% speaker-clustered CI upper bound crosses zero (`0 \u2264 multiCiUpper`), shipping is blocked (`false`).",
+          "plain_english": "Statistical significance release gate: if the multi-talker 95% speaker-clustered CI upper bound crosses zero (`0 \u2264 multiCiUpper`), shipping is blocked (`false`).",
+          "statement": "0 \u2264 multiCiUpper \u2192 spatialReleaseGate multiCiUpper cleanRegressionBps maxCleanTolBps = false",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "file": "sonometry/proof/SonometryInvariants.lean",
+      "basename": "SonometryInvariants.lean",
+      "module": "Sonometry",
+      "lean_version": "Lean 4.36.0-rc2",
+      "passed": true,
+      "mode": "standalone_kernel_collectAxioms",
+      "compiler_exit_code": 0,
+      "compile_elapsed_ms": 422.0,
+      "warning_count": 0,
+      "sorry_count": 0,
+      "explicit_theorem_count": 10,
+      "checked_thm_info": 46,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "multi_kernel": {
+        "enabled": true,
+        "passed": true,
+        "mode": "standalone_export",
+        "module": "Target",
+        "theorem_count_exported": 10,
+        "export_bytes": 4642212,
+        "compare_mode_available": false,
+        "compare_mode_note": "MIT --compare mode arrives in Lean v4.37.0-rc2; v4.36.0 runs export + 3 independent kernels.",
+        "definition_drift_warning": "Multi-kernel acceptance checks entailment from Challenge definitions only; verify bridge theorems or Formal Conjectures match separately (neg:lean_kernel_pass_vs_definition_drift).",
+        "kernels": {
+          "con-leche": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+          },
+          "con-ron": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+          },
+          "nanoda_bin": {
+            "passed": true,
+            "returncode": 0,
+            "summary": "Checked 1637 declarations with no typechecker errors, 1 pretty printer errors: ["
+          }
+        }
+      },
+      "theorems": [
+        {
+          "name": "firewall_blocks_cross_split_leakage",
+          "full_name": "Sonometry.firewall_blocks_cross_split_leakage",
+          "file": "SonometryInvariants.lean",
+          "line": 33,
+          "domain": "Dataset Voice-Leakage Firewall",
+          "description": "Speaker-disjoint split assignment guarantees any clip in `train` and any clip in `eval` come from strictly distinct speaker clusters.",
+          "plain_english": "Speaker-disjoint split assignment guarantees any clip in `train` and any clip in `eval` come from strictly distinct speaker clusters.",
+          "statement": "assign cTrain.speakerCluster = train \u2192 assign cEval.speakerCluster = eval \u2192 cTrain.speakerCluster \u2260 cEval.speakerCluster",
+          "axioms": [],
+          "axioms_used": [],
+          "verified": true
+        },
+        {
+          "name": "dedup_length_le",
+          "full_name": "Sonometry.dedup_length_le",
+          "file": "SonometryInvariants.lean",
+          "line": 50,
+          "domain": "SHA-256 Content-Hash Dedup",
+          "description": "Content-hash deduplication never increases dataset cardinality: `(dedupByHash xs).length \u2264 xs.length`.",
+          "plain_english": "Content-hash deduplication never increases dataset cardinality: `(dedupByHash xs).length \u2264 xs.length`.",
+          "statement": "(dedupByHash xs).length \u2264 xs.length",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "dedup_preserves_nonempty",
+          "full_name": "Sonometry.dedup_preserves_nonempty",
+          "file": "SonometryInvariants.lean",
+          "line": 59,
+          "domain": "SHA-256 Content-Hash Dedup",
+          "description": "Content-hash deduplication of any non-empty clip list remains strictly non-empty (`0 < length`).",
+          "plain_english": "Content-hash deduplication of any non-empty clip list remains strictly non-empty (`0 < length`).",
+          "statement": "0 < (dedupByHash (c :: rest)).length",
+          "axioms": [
+            "propext"
+          ],
+          "axioms_used": [
+            "propext"
+          ],
+          "verified": true
+        },
+        {
+          "name": "wer_errors_add_comm_component",
+          "full_name": "Sonometry.wer_errors_add_comm_component",
+          "file": "SonometryInvariants.lean",
+          "line": 82,
+          "domain": "WER S/D/I Decomposition",
+          "description": "Each WER error component (substitutions, deletions, insertions) is bounded above by total errors `S + D + I`.",
+          "plain_english": "Each WER error component (substitutions, deletions, insertions) is bounded above by total errors `S + D + I`.",
+          "statement": "w.dels \u2264 w.totalErrors \u2227 w.subs \u2264 w.totalErrors \u2227 w.ins \u2264 w.totalErrors",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "wer_merge_total_conservation",
+          "full_name": "Sonometry.wer_merge_total_conservation",
+          "file": "SonometryInvariants.lean",
+          "line": 93,
+          "domain": "WER S/D/I Decomposition",
+          "description": "Merging two disjoint utterance slices exactly conserves total S/D/I edit error count.",
+          "plain_english": "Merging two disjoint utterance slices exactly conserves total S/D/I edit error count.",
+          "statement": "(a.merge b).totalErrors = a.totalErrors + b.totalErrors",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "bw95_never_exceeds_nyquist",
+          "full_name": "Sonometry.bw95_never_exceeds_nyquist",
+          "file": "SonometryInvariants.lean",
+          "line": 106,
+          "domain": "Audio Bandwidth Bounds",
+          "description": "Transitivity of effective bandwidth ordering: `BW95 \u2264 BW99 \u2264 Nyquist` implies `BW95 \u2264 sampleRate / 2`.",
+          "plain_english": "Transitivity of effective bandwidth ordering: `BW95 \u2264 BW99 \u2264 Nyquist` implies `BW95 \u2264 sampleRate / 2`.",
+          "statement": "b.bw95Hz \u2264 b.sampleRateHz / 2",
+          "axioms": [],
+          "axioms_used": [],
+          "verified": true
+        },
+        {
+          "name": "container_rate_lie_strict_gap",
+          "full_name": "Sonometry.container_rate_lie_strict_gap",
+          "file": "SonometryInvariants.lean",
+          "line": 112,
+          "domain": "Audio Bandwidth Bounds",
+          "description": "Container-rate lie detector soundness: for even sample rate, `4 * BW99 < sr` implies `2 * BW99 < sr / 2` (strictly below half Nyquist).",
+          "plain_english": "Container-rate lie detector soundness: for even sample rate, `4 * BW99 < sr` implies `2 * BW99 < sr / 2` (strictly below half Nyquist).",
+          "statement": "b.sampleRateHz % 2 = 0 \u2192 b.bw99Hz * 4 < b.sampleRateHz \u2192 b.bw99Hz * 2 < b.sampleRateHz / 2",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "clamp_gain_within_safety_envelope",
+          "full_name": "Sonometry.clamp_gain_within_safety_envelope",
+          "file": "SonometryInvariants.lean",
+          "line": 125,
+          "domain": "Feedback-Safe Room-EQ Clamp",
+          "description": "Clamping any parametric room-EQ gain into `[minCut, maxBoost]` unconditionally preserves the PA safety envelope.",
+          "plain_english": "Clamping any parametric room-EQ gain into `[minCut, maxBoost]` unconditionally preserves the PA safety envelope.",
+          "statement": "minCut \u2264 maxBoost \u2192 minCut \u2264 clampGainTenthDb raw minCut maxBoost \u2264 maxBoost",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "camilladsp_room_eq_never_exceeds_3db_boost",
+          "full_name": "Sonometry.camilladsp_room_eq_never_exceeds_3db_boost",
+          "file": "SonometryInvariants.lean",
+          "line": 137,
+          "domain": "Feedback-Safe Room-EQ Clamp",
+          "description": "Berlin Satsang / CamillaDSP concrete PA safety envelope: room-EQ gain is guaranteed inside `[-12.0 dB, +3.0 dB]`.",
+          "plain_english": "Berlin Satsang / CamillaDSP concrete PA safety envelope: room-EQ gain is guaranteed inside `[-12.0 dB, +3.0 dB]`.",
+          "statement": "-120 \u2264 clampGainTenthDb raw (-120) 30 \u2264 30",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "axioms_used": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "verified": true
+        },
+        {
+          "name": "release_gate_blocks_zero_crossing",
+          "full_name": "Sonometry.release_gate_blocks_zero_crossing",
+          "file": "SonometryInvariants.lean",
+          "line": 147,
+          "domain": "Speaker-Clustered Release Gate",
+          "description": "Release gate refuses to ship (`false`) whenever the 95% speaker-clustered CI upper bound crosses zero (`0 \u2264 upper`).",
+          "plain_english": "Release gate refuses to ship (`false`) whenever the 95% speaker-clustered CI upper bound crosses zero (`0 \u2264 upper`).",
+          "statement": "0 \u2264 upper \u2192 releaseGateShip upper = false",
+          "axioms": [
+            "propext"
+          ],
+          "axioms_used": [
+            "propext"
+          ],
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

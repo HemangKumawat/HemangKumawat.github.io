@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonometry — Live 5-Stage Audio Physics, Leak Firewall &amp; Multi-Room Eval Report</title>
+  <meta name="description" content="Real end-to-end execution of the 5-stage audio dataset & evaluation pipeline across all 4 ai-coustics Hugging Face datasets, 48 real measured MIT room impulse responses, and Hemang's Hinglish voice corpus.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Crect x='6' y='13' width='3' height='6' rx='1.5' fill='%23F6F4EF' opacity='.6'/%3E%3Crect x='11' y='8' width='3' height='16' rx='1.5' fill='%2338D9C0'/%3E%3Crect x='16' y='5' width='3' height='22' rx='1.5' fill='%23FF6B42'/%3E%3Crect x='21' y='9' width='3' height='14' rx='1.5' fill='%23F6F4EF'/%3E%3Crect x='26' y='13' width='3' height='6' rx='1.5' fill='%23F6F4EF' opacity='.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../provenance.css">
+</head>
+<body>
+  <header class="report-header">
+    <div class="shell">
+      <div class="header-top">
+        <div class="brand-lockup">
+          <div class="signal-badge" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Sonometry v0.1 · Pure Rust + RTX 5070 Ti + DuckDB + Lean 4 · 30 Dec 2026</p>
+            <h1>5-Stage Audio Dataset &amp; Room-Acoustics Report</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a class="pill-btn" href="../" title="Back to main interview showcase">← Main Playground</a>
+          <a class="pill-btn" href="scene3d.html" style="background:var(--teal);color:#FFFFFF;border-color:var(--teal);" title="Open the interactive 3D Spatial Acoustics &amp; Binaural Audio-Scene Lab">3D Audio-Scene Lab →</a>
+          <div class="zoom-controls" role="group" aria-label="Text zoom for screen share">
+            <button type="button" class="pill-btn" id="zoom-out" title="Smaller text">A−</button>
+            <button type="button" class="pill-btn" id="zoom-reset" title="Reset text size">100%</button>
+            <button type="button" class="pill-btn" id="zoom-in" title="Larger text">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="lead">
+        Built and executed live on all <strong>4 public ai-coustics Hugging Face datasets</strong>, <strong>48 real measured MIT room impulse responses</strong>, and my own <strong>Hinglish phone corpus</strong> — uniting acoustic room correction (<code>Berlin_Satsang</code> / <code>CamillaDSP</code>) and audio-AI dataset evaluation into one verified Rust + GPU pipeline.
+      </p>
+
+      <div class="kpi-ribbon" id="kpi-ribbon">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <nav class="stage-nav" aria-label="Jump to report stage">
+        <a href="#findings" class="nav-pill is-active">Headline Findings</a>
+        <a href="#stage-physics" class="nav-pill">1–2 · Audio Physics</a>
+        <a href="#stage-leak" class="nav-pill">3 · ECAPA Leak Firewall</a>
+        <a href="#stage-stt" class="nav-pill">4 · Multi-STT &amp; Rust CIs</a>
+        <a href="#stage-rooms" class="nav-pill">Room EQ &amp; Multi-Room</a>
+        <a href="#stage-play" class="nav-pill">5 · Playable Audio Lab</a>
+        <a href="#stage-proofs" class="nav-pill">DuckDB &amp; Lean 4</a>
+        <a href="scene3d.html" class="nav-pill" style="background:var(--teal-soft);color:var(--teal);border-color:var(--teal);">★ 3D Spatial Lab &amp; Radar →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== HEADLINE FINDINGS ==================== -->
+    <section class="panel" id="findings">
+      <div class="panel-head">
+        <span class="stage-tag tag-accent">Live Run Learnings</span>
+        <div>
+          <h2>What Actually Popped Out of Running All 5 Stages for Real</h2>
+          <p class="panel-sub">Measured directly from downloaded Hugging Face Parquet files, SpeechBrain ECAPA-TDNN on RTX 5070 Ti, 3 cached Whisper models, <code>ai-coustics/extended-wer-normalizer</code>, and pure-Rust <code>sonometry</code>.</p>
+        </div>
+      </div>
+      <div class="findings-grid" id="findings-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGES 1 & 2: AUDIO PHYSICS ==================== -->
+    <section class="panel" id="stage-physics">
+      <div class="panel-head">
+        <span class="stage-tag tag-teal">Stages 01 &amp; 02 · Pure Rust (`1,073 files/s`)</span>
+        <div>
+          <h2>Ingest Dedup &amp; Waveform Physics Across All 713 Clips</h2>
+          <p class="panel-sub">SHA-256 content hashes, ITU-R BS.1770-4 LUFS/LRA/4× dBTP, active-burst gated loudness, Welch RealFFT BW95/BW99 vs. container Nyquist, and 7-band tonal balance measured once on ingest.</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="pill-group" id="phys-ds-filters" role="group" aria-label="Filter scatter by dataset"></div>
+        <div class="pill-group" id="phys-mode-toggle" role="group" aria-label="Scatter axis mode">
+          <button type="button" class="mini-pill is-active" data-mode="bw_lufs">BW99 (kHz) vs. Loudness (LUFS)</button>
+          <button type="button" class="mini-pill" data-mode="util_mud">BW99 / Nyquist % vs. Mud-to-Body (dB)</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="physics-scatter" width="980" height="310" aria-label="Interactive audio physics scatter plot"></canvas>
+        <div class="hover-bar" id="physics-hover">Hover or click any point to inspect exact clip physics (SHA-256, LUFS, BW99, Nyquist utilization, mud/body tilt).</div>
+      </div>
+
+      <div class="table-wrap" id="physics-summary-table"></div>
+    </section>
+
+    <!-- ==================== STAGE 3: ECAPA VOICE LEAKAGE FIREWALL ==================== -->
+    <section class="panel" id="stage-leak">
+      <div class="panel-head">
+        <span class="stage-tag tag-accent">Stage 03 · SpeechBrain ECAPA-TDNN (GPU `22.4s`)</span>
+        <div>
+          <h2>Voice-Embedding Leakage Firewall &amp; Noisy-Mix Drift Audit</h2>
+          <p class="panel-sub">192-dim L2-normalized speaker embeddings across all 1,163 waveforms catching cross-dataset speaker reuse even when <code>speaker_id</code> metadata is missing or renumbered.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="sub-card">
+          <div class="sub-kicker">5 × 5 Cross-Dataset Max Speaker Cosine Matrix</div>
+          <div id="ecapa-matrix-wrap"></div>
+          <p class="micro-note">Cells show maximum cross-dataset ECAPA cosine similarity and count of clip pairs ≥ 0.65. Diagonal excludes self-matches.</p>
+        </div>
+        <div class="sub-card">
+          <div class="sub-kicker">Critical Finding: Competing Speech Breaks Naive Leak Thresholds</div>
+          <div id="ecapa-drift-box"></div>
+          <div class="sub-kicker" style="margin-top:16px">Hinglish Train ↔ Held-Out Firewall Check</div>
+          <div id="hinglish-firewall-box"></div>
+        </div>
+      </div>
+
+      <div class="sub-card" style="margin-top:16px">
+        <div class="sub-kicker">Detected Cross-Dataset Voice Collisions (Cosine ≥ 0.55)</div>
+        <div class="table-wrap" id="ecapa-collisions-table"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: MULTI-STT & RUST BOOTSTRAP GATES ==================== -->
+    <section class="panel" id="stage-stt">
+      <div class="panel-head">
+        <span class="stage-tag tag-indigo">Stage 04 · Cached GPU Multi-STT + `extended-wer-normalizer` + Rust Bootstrap</span>
+        <div>
+          <h2>S/D/I Breakdown, Normalization Inflation &amp; Speaker-Clustered Release Gates</h2>
+          <p class="panel-sub">Every transcript cached by <code>(file_sha256, model)</code>, scored with both raw naive WER and Joschka's <code>extended-wer-normalizer v0.8.0</code>, then gated by pure-Rust 2,000-draw speaker-clustered bootstrap CIs.</p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="pill-group" id="stt-model-pills" role="group" aria-label="Select STT model">
+          <button type="button" class="mini-pill is-active" data-model="large-v3">faster-whisper-large-v3</button>
+          <button type="button" class="mini-pill" data-model="small.en">faster-whisper-small.en</button>
+          <button type="button" class="mini-pill" data-model="base.en">faster-whisper-base.en</button>
+        </div>
+        <span class="mono-pill" id="stt-cache-badge">Content-addressed GPU cache</span>
+      </div>
+
+      <div class="sdi-bars-wrap" id="stt-sdi-bars"></div>
+
+      <div class="sub-card" style="margin-top:18px">
+        <div class="sub-kicker">Pure-Rust Speaker-Clustered Bootstrap Release Gates (Clip 95% CI vs. Speaker-Clustered 95% CI, 2,000 Draws)</div>
+        <canvas id="bootstrap-forest" width="980" height="340" aria-label="Forest plot comparing clip-level vs speaker-clustered 95% CIs"></canvas>
+        <div class="table-wrap" id="bootstrap-table" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MULTI-ROOM STRESS & CAMILLADSP CORRECTION ==================== -->
+    <section class="panel" id="stage-rooms">
+      <div class="panel-head">
+        <span class="stage-tag tag-teal">Acoustic Room Correction Bridge · Berlin Satsang ↔ Dawn Chorus</span>
+        <div>
+          <h2>48 Real Measured MIT Rooms, Schroeder EDC &amp; Multi-Room Stress Benchmark</h2>
+          <p class="panel-sub">Solving Dawn Chorus's single-room gap with real measured MIT Room Impulse Responses: comparing raw reverberant rooms vs. bounded feedback-safe <code>CamillaDSP</code> parametric EQ generated directly by <code>sonometry room-ir</code>.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="sub-card">
+          <div class="sub-kicker">Multi-Room STT Degradation &amp; CamillaDSP EQ Effect (32 Balanced Utterances × 4 Real Rooms)</div>
+          <div class="pill-group" id="mr-model-pills" style="margin-bottom:10px">
+            <button type="button" class="mini-pill is-active" data-mrmodel="large-v3">large-v3</button>
+            <button type="button" class="mini-pill" data-mrmodel="small.en">small.en</button>
+            <button type="button" class="mini-pill" data-mrmodel="base.en">base.en</button>
+          </div>
+          <canvas id="multiroom-chart" width="460" height="260" aria-label="Multi-room WER comparison chart"></canvas>
+          <p class="micro-note" id="multiroom-takeaway"></p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-kicker">Inspect Real Room Impulse Response, Schroeder Decay &amp; CamillaDSP YAML</div>
+          <div class="pill-group" id="room-selector-pills" style="margin-bottom:10px"></div>
+          <canvas id="edc-canvas" width="460" height="175" aria-label="Schroeder energy decay curve"></canvas>
+          <div class="room-kpis" id="room-kpis"></div>
+          <div class="yaml-head">
+            <span class="sub-kicker" style="margin:0">Bounded Feedback-Safe CamillaDSP YAML (Lean 4: <code>[-12, +3] dB</code>)</span>
+            <button type="button" class="mini-pill" id="copy-yaml-btn">Copy YAML</button>
+          </div>
+          <pre class="code-box" id="room-yaml-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: PLAYABLE AUDIO LAB ==================== -->
+    <section class="panel" id="stage-play">
+      <div class="panel-head">
+        <span class="stage-tag tag-accent">Stage 05 · Playable Interactive Audio Report</span>
+        <div>
+          <h2>Listen Side by Side: Real Failure Clips, LTI-EQ Proof &amp; 4 Real Rooms</h2>
+          <p class="panel-sub">Click any case, switch tracks instantaneously, click anywhere on the spectrogram to seek, and compare real Whisper hypotheses against ground truth.</p>
+        </div>
+      </div>
+
+      <div class="pill-group" id="playable-case-tabs" style="margin-bottom:12px"></div>
+      <div class="audio-lab">
+        <div class="audio-lab-top">
+          <div>
+            <h3 id="play-case-title">—</h3>
+            <p class="micro-note" id="play-case-sub">—</p>
+          </div>
+          <div class="audio-transport">
+            <button type="button" class="play-btn" id="play-toggle-btn">▶ Play</button>
+            <span class="mono-pill" id="play-time">00.0s / 00.0s</span>
+          </div>
+        </div>
+
+        <div class="pill-group" id="playable-track-tabs" style="margin-bottom:12px"></div>
+
+        <div class="spec-box">
+          <div class="spec-top-row">
+            <span>Spectrogram + Real BW99 Line (click to seek)</span>
+            <span class="mono-note" id="play-track-sdi"></span>
+          </div>
+          <canvas id="play-spec-canvas" width="940" height="190"></canvas>
+          <div class="fft-row">
+            <span>Live Web Audio FFT</span>
+            <canvas id="play-fft-canvas" width="940" height="36"></canvas>
+          </div>
+        </div>
+
+        <div class="telem-strip" id="play-physics-tiles"></div>
+
+        <div class="transcript-compare">
+          <div class="tr-col">
+            <div class="sub-kicker">Ground Truth Reference</div>
+            <p id="play-ref-text">—</p>
+          </div>
+          <div class="tr-col">
+            <div class="sub-kicker">Cached Whisper Hypothesis (<span id="play-wer-badge">—</span>)</div>
+            <p id="play-hyp-text">—</p>
+          </div>
+        </div>
+        <audio id="report-audio" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <!-- ==================== DUCKDB LAKEHOUSE & LEAN 4 PROOFS ==================== -->
+    <section class="panel" id="stage-proofs">
+      <div class="panel-head">
+        <span class="stage-tag tag-indigo">Lakehouse SQL &amp; Formal Verification</span>
+        <div>
+          <h2>Millisecond DuckDB Parquet Queries &amp; Zero-<code>sorry</code> Lean 4 Proofs</h2>
+          <p class="panel-sub">Real queries executed against <code>lakehouse/{clips_physics,rooms_mit48,stt_evals}.parquet</code> + Croissant JSON-LD metadata + 9 machine-checked Lean 4.36 theorems.</p>
+        </div>
+      </div>
+
+      <div class="pill-group" id="duck-query-tabs" style="margin-bottom:12px"></div>
+      <div class="sub-card">
+        <div class="yaml-head">
+          <span class="sub-kicker" style="margin:0" id="duck-query-title">—</span>
+          <span class="mono-pill" id="duck-query-ms">— ms</span>
+        </div>
+        <pre class="code-box" id="duck-sql-box"></pre>
+        <div class="table-wrap" id="duck-result-table" style="margin-top:10px"></div>
+      </div>
+
+      <div class="two-col" style="margin-top:16px">
+        <div class="sub-card">
+          <div class="sub-kicker">Verified Lean 4.36 Theorems (<code>proof/SonometryInvariants.lean</code> · 0 sorry)</div>
+          <ul class="theorem-list">
+            <li><code>firewall_blocks_cross_split_leakage</code> — disjoint cluster map ⇒ zero train/eval speaker overlap</li>
+            <li><code>dedup_length_le</code> &amp; <code>dedup_preserves_nonempty</code> — SHA-256 dedup bounds &amp; safety</li>
+            <li><code>wer_errors_add_comm_component</code> &amp; <code>wer_merge_total_conservation</code> — exact S/D/I additivity</li>
+            <li><code>bw95_never_exceeds_nyquist</code> &amp; <code>container_rate_lie_strict_gap</code> — Nyquist bandwidth ordering</li>
+            <li><code>clamp_gain_within_safety_envelope</code> &amp; <code>camilladsp_room_eq_never_exceeds_3db_boost</code> — live PA feedback guard</li>
+            <li><code>release_gate_blocks_zero_crossing</code> — no ship if speaker-clustered CI crosses 0 pp</li>
+          </ul>
+        </div>
+        <div class="sub-card">
+          <div class="sub-kicker">Unified Architecture: Berlin Satsang ↔ ai-coustics</div>
+          <ul class="theorem-list">
+            <li><strong>Linear Time-Invariant (LTI) Room Physics:</strong> Farina ESS sweeps, Schroeder RT60/DRR/C50, modal resonance cuts, and bounded <code>CamillaDSP</code> biquads live directly in <code>sonometry room-ir</code>.</li>
+            <li><strong>Co-Channel Competing Speech:</strong> Physically overlaps foreground speech across <code>300–3,400 Hz</code> — proved empirically here that classical LTI EQ cannot separate it, requiring neural isolation (Quail VF) + clean evaluation data.</li>
+            <li><strong>Single Pure-Rust Binary:</strong> <code>3.1 MB</code> static musl (<code>#![forbid(unsafe_code)]</code>, 0 clippy warnings), runs on Hetzner Deck, ROG RTX 5070 Ti, and Apple Silicon MacBook Neo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="report-footer">
+    <div class="shell footer-inner">
+      <span>Hemang Kumawat · Berlin · <code>sonometry</code> v0.1.0 · Generated directly from verified GPU &amp; Rust runs</span>
+      <span id="footer-stamp">—</span>
+    </div>
+  </footer>
+
+  <script src="report.js" defer></script>
+  <script src="../provenance.js" defer></script>
+</body>
+</html>

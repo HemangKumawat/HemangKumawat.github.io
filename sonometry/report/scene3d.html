@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonometry 3D — Spatial Acoustics, Binaural Wave Separation &amp; Real-Codec Lab</title>
+  <meta name="description" content="Interactive 3D acoustic room physics, live binaural Dawn Chorus audio separation lab, 360° GCC-PHAT polar radar, AirTen zero-allocation Rust kernel, All_Science Rosetta unification, and Lean 4.36 verified proofs.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2338D9C0' stroke-width='2' stroke-dasharray='3 2'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23FF6B42'/%3E%3Ccircle cx='16' cy='6' r='2.4' fill='%2338D9C0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="scene3d.css">
+  <link rel="stylesheet" href="../provenance.css">
+</head>
+<body>
+  <header class="report-header">
+    <div class="shell">
+      <div class="header-top">
+        <div class="brand-lockup">
+          <div class="signal-badge" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Sonometry 3D · Pure Rust (Zero-Alloc) + RTX 5070 Ti + All_Science + Lean 4.36 · 30 Dec 2026</p>
+            <h1>3D Audio-Scene Perception &amp; Binaural Wave Physics Lab</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a class="pill-btn" href="../" title="Back to main interview showcase">← Main Playground</a>
+          <a class="pill-btn" href="index.html" title="Open the 5-stage audio dataset and room-acoustics report">5-Stage Report</a>
+          <div class="zoom-controls" role="group" aria-label="Text zoom for screen share">
+            <button type="button" class="pill-btn" id="zoom-out" title="Smaller text">A−</button>
+            <button type="button" class="pill-btn" id="zoom-reset" title="Reset text size">100%</button>
+            <button type="button" class="pill-btn" id="zoom-in" title="Larger text">A+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lead-row">
+        <p class="lead">
+          Uniting 3D head-mesh electromagnetic FEM (<strong>BioEM-RS Local Subtraction</strong>), 3D Helmholtz room acoustics (<strong>Allen-Berkley Image Sources + HUTUBS spherical-head diffraction</strong>), and <strong>ai-coustics' 2027 3D audio-scene perception</strong> — running live in zero-allocation pure Rust with real Dawn Chorus binaural stereo audio, real codecs, and machine-checked Lean 4 proofs.
+        </p>
+        <div class="headphone-badge" role="note">
+          <span aria-hidden="true">🎧</span>
+          <span>Wear headphones to hear 3D direction &amp; wave separation</span>
+        </div>
+      </div>
+
+      <div class="kpi-ribbon" id="kpi-ribbon">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <nav class="stage-nav" aria-label="Jump to section">
+        <a href="#walkthrough" class="nav-pill is-active">1 · 5-Min Physicist Guide</a>
+        <a href="#room-sim" class="nav-pill">2 · Interactive 3D Room</a>
+        <a href="#binaural-lab" class="nav-pill">3 · Live Binaural Audio Lab &amp; Radar</a>
+        <a href="#benchmark" class="nav-pill">4 · 5-Condition GPU Proof</a>
+        <a href="#science-proofs" class="nav-pill">5 · All_Science &amp; Lean 4.36</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== 1. UNDERSTAND EVERY PIECE IN 5 MINUTES ==================== -->
+    <section class="panel" id="walkthrough">
+      <div class="panel-head">
+        <span class="stage-tag tag-indigo">01 · Zero Unexplained Acronyms · Physicist Walkthrough</span>
+        <div>
+          <h2>Understand Every Piece in 5 Minutes</h2>
+          <p class="panel-sub">The exact same linear wave-splitting mathematics governs skull voltage modeling in brain imaging (EEG/MEG), sound waves bouncing in a Berlin room, and separating overlapping talkers in 3D space.</p>
+        </div>
+      </div>
+
+      <div class="pde-bridge" aria-label="Three-domain partial differential equation bridge">
+        <article class="pde-col">
+          <span class="pde-kicker">Domain A · BioEM-RS Head-Mesh FEM (Münster)</span>
+          <h3>Local Subtraction Finite Elements</h3>
+          <div class="pde-eq">∇·(σ ∇u) = ∇·Jᵖ &nbsp;⇒&nbsp; u = u_direct + u_boundary</div>
+          <p>A neural dipole inside the skull creates a sharp singularity that breaks naive meshes. <strong>Local Subtraction</strong> splits the potential into the exact analytic free-space field (<code>u_direct</code>) plus a smooth skull-boundary correction (<code>u_boundary</code>).</p>
+        </article>
+
+        <div class="pde-arrow" aria-hidden="true">↔</div>
+
+        <article class="pde-col is-teal">
+          <span class="pde-kicker">Domain B · HUTUBS &amp; Berlin Satsang Acoustics</span>
+          <h3>3D Helmholtz Room &amp; Head Diffraction</h3>
+          <div class="pde-eq">∇²p + k²p = −q &nbsp;⇒&nbsp; p = p_direct + p_boundary</div>
+          <p>Exact same operator split! The <strong>Image-Source Method</strong> (Allen &amp; Berkley, 1979) separates room pressure into the sharp line-of-sight wave (<code>p_direct</code>) plus virtual mirror-room wall reflections (<code>p_boundary</code>), diffracted around a 3D head (radius <code>a = 8.75 cm</code>).</p>
+        </article>
+
+        <div class="pde-arrow" aria-hidden="true">↔</div>
+
+        <article class="pde-col is-accent">
+          <span class="pde-kicker">Domain C · ai-coustics 2027 Audio-Scene Engine</span>
+          <h3>Unified 3D Spatial Perception + AirTen</h3>
+          <div class="pde-eq">(y_L, y_R) &nbsp;⇒&nbsp; (θ̂, ITD, ILD, clean 0° speech)</div>
+          <p>Instead of one black-box denoiser per task, a 3D scene engine localizes <em>who is speaking from where</em>, cancels off-axis talkers by wave geometry before any neural network, and runs inside fixed zero-allocation Rust memory buffers.</p>
+        </article>
+      </div>
+
+      <div class="concept-grid">
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-term">ITD &amp; ILD — How Two Ears Hear Direction</span>
+            <span class="concept-chip">Duplex Theory</span>
+          </div>
+          <p><strong>Interaural Time Difference (ITD)</strong> is the tiny arrival-time lag between ears (up to <code>656 µs</code> around a head via Woodworth-Schlosberg). <strong>Interaural Level Difference (ILD)</strong> is the high-frequency volume shadow cast by the head itself (Brown &amp; Duda shelf filter).</p>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-term">GCC-PHAT — Echo-Resistant Direction Compass</span>
+            <span class="concept-chip">Knapp &amp; Carter 1976</span>
+          </div>
+          <p><strong>Generalized Cross-Correlation with Phase Transform</strong> flattens every frequency to unit amplitude before correlating Left and Right ears. Stripping amplitude leaves razor-sharp time-of-arrival peaks even inside echoey rooms.</p>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-term">Why 1 Mic Fails Where 2 Mics Unmix</span>
+            <span class="concept-chip">Linear Rank</span>
+          </div>
+          <p>Two overlapping voices occupy the same <code>300–3,400 Hz</code> band. With <strong>1 microphone</strong> (1 equation, 2 unknowns), linear equalizer (LTI EQ) cannot separate them. With <strong>2 spaced microphones</strong> (2 equations, 2 unknowns), phase differences isolate the <code>0°</code> caller cleanly.</p>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-term">Spatial Aliasing Limit (f_alias = 980 Hz)</span>
+            <span class="concept-chip">c / (2d)</span>
+          </div>
+          <p>At ear spacing <code>d = 17.5 cm</code> and sound speed <code>c = 343 m/s</code>, waves above <code>980 Hz</code> have half-wavelengths shorter than the head, making raw phase wrap ambiguously. Below <code>980 Hz</code>, ITD is unique; above <code>~1.5 kHz</code>, head-shadow ILD breaks the tie.</p>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-term">AirTen Zero-Allocation Rust Kernel</span>
+            <span class="concept-chip">0 Heap Allocs</span>
+          </div>
+          <p>Real-time audio threads glitch if they ask the OS for memory mid-stream. Pre-allocating every FFT, window, and delay array once at startup guarantees deterministic microsecond frame times with <code>#![forbid(unsafe_code)]</code>.</p>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <span class="concept-term">What Real 8 kHz Telecom Codecs Break</span>
+            <span class="concept-chip">Sim-to-Real Gap</span>
+          </div>
+          <p>Narrowband phone codecs hard-slice everything above <code>4 kHz</code> — wiping out high-frequency ILD spatial cues and crisp consonants (<code>s/f/th</code>) — while <code>5%</code> bursty <strong>Gilbert-Elliott packet loss</strong> punches holes that spike speech-to-text deletions.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 2. HERO INTERACTIVE 3D ACOUSTIC ROOM CANVAS ==================== -->
+    <section class="panel" id="room-sim">
+      <div class="panel-head">
+        <span class="stage-tag tag-teal">02 · Interactive Wavefront &amp; Mirror-Image Sandbox</span>
+        <div>
+          <h2>3D Acoustic Room, Expanding Spherical Waves &amp; Live Binaural Panning</h2>
+          <p class="panel-sub">Drag the vermilion competing talker directly inside the room (or slide <code>−90°..+90°</code>) to watch direct wavefronts (<code>p_direct</code>), 1st-order mirror image-source reflections (<code>p_boundary</code>), Woodworth-Schlosberg ITD, Brown-Duda ILD, and 3D DRR update live.</p>
+        </div>
+      </div>
+
+      <div class="sim-toolbar">
+        <div class="slider-cluster">
+          <div class="slider-item">
+            <label for="sim-angle-slider">
+              <span>Competing Talker Angle (θ)</span>
+              <strong id="sim-angle-label">+55° (Right)</strong>
+            </label>
+            <input type="range" id="sim-angle-slider" min="-90" max="90" step="1" value="55">
+          </div>
+          <div class="slider-item">
+            <label for="sim-refl-slider">
+              <span>Wall Reflectivity (r)</span>
+              <strong id="sim-refl-label">0.76 (Reverberant Hall)</strong>
+            </label>
+            <input type="range" id="sim-refl-slider" min="0" max="0.85" step="0.01" value="0.76">
+          </div>
+        </div>
+
+        <div class="sim-action-cluster">
+          <div class="pill-group" id="wave-layer-pills" role="group" aria-label="Wavefront display layer">
+            <button type="button" class="mini-pill is-active" data-layer="all">All Waves</button>
+            <button type="button" class="mini-pill" data-layer="direct">Direct (p_direct)</button>
+            <button type="button" class="mini-pill" data-layer="boundary">Reflections (p_boundary)</button>
+          </div>
+          <button type="button" class="pill-btn" id="sim-anim-btn" title="Pause or resume wavefront animation">⏸ Pause Waves</button>
+          <button type="button" class="pill-btn is-teal" id="sim-audio-btn" title="Hear live binaural ITD + ILD stereo panning in headphones">🎧 Binaural Tone Preview</button>
+        </div>
+      </div>
+
+      <div class="room-stage-wrap">
+        <div class="stage-top-bar">
+          <div class="stage-legend">
+            <span class="legend-item"><span class="swatch is-teal"></span>Foreground 0° (p_direct)</span>
+            <span class="legend-item"><span class="swatch is-vermilion"></span>Competing Talker (drag me!)</span>
+            <span class="legend-item"><span class="swatch is-amber"></span>1st-Order Wall Bounce (p_boundary)</span>
+            <span class="legend-item"><span class="swatch is-ghost"></span>Allen-Berkley Mirror Image</span>
+          </div>
+          <span class="mono-note" style="color:#C2BEB4" id="room-dims-badge">Room: 6.0 m × 5.0 m × 2.8 m · c = 343 m/s · a = 8.75 cm</span>
+        </div>
+        <canvas id="room-canvas" width="1020" height="450" aria-label="Interactive 3D acoustic room floorplan showing direct spherical wavefronts and wall reflections"></canvas>
+      </div>
+
+      <div class="live-physics-strip" id="sim-physics-strip">
+        <div class="phys-tile is-teal">
+          <span class="phys-tile-val" id="readout-itd">+454 µs</span>
+          <span class="phys-tile-lbl">Woodworth-Schlosberg ITD</span>
+          <span class="phys-tile-sub" id="readout-itd-sub">Right ear leads · 7.3 samples @ 16 kHz</span>
+        </div>
+        <div class="phys-tile is-accent">
+          <span class="phys-tile-val" id="readout-ild">+14.7 dB</span>
+          <span class="phys-tile-lbl">Brown-Duda ILD (@ 4 kHz)</span>
+          <span class="phys-tile-sub" id="readout-ild-sub">Head shadows Left ear</span>
+        </div>
+        <div class="phys-tile is-amber">
+          <span class="phys-tile-val" id="readout-drr">+2.4 dB</span>
+          <span class="phys-tile-lbl">3D Room DRR (Direct / Reverb)</span>
+          <span class="phys-tile-sub" id="readout-drr-sub">Orders 1–3 image lattice (6 walls)</span>
+        </div>
+        <div class="phys-tile">
+          <span class="phys-tile-val" id="readout-falias">980 Hz</span>
+          <span class="phys-tile-lbl">Spatial Aliasing Ceiling (f_alias)</span>
+          <span class="phys-tile-sub">c / (2d) · d = 17.5 cm ear spacing</span>
+        </div>
+        <div class="phys-tile is-teal" id="readout-sep-tile">
+          <span class="phys-tile-val" id="readout-sep">55° apart</span>
+          <span class="phys-tile-lbl">Angular Separation (Δθ)</span>
+          <span class="phys-tile-sub" id="readout-sep-sub">Clean 2-mic spatial unmixing zone</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LIVE PLAYABLE BINAURAL AUDIO LAB & 360° RADAR ==================== -->
+    <section class="panel" id="binaural-lab">
+      <div class="panel-head">
+        <span class="stage-tag tag-accent">03 · Real Dawn Chorus Stereo Binaural WAVs + Synchronized Radar</span>
+        <div>
+          <h2>Live Playable Binaural Audio Lab &amp; 360° GCC-PHAT Polar Radar</h2>
+          <p class="panel-sub">Real overlapping human speakers from Dawn Chorus synthesized through our pure-Rust 3D room engine. Switch A → B → C → D → E mid-sentence while wearing headphones to hear pure physics unmix two voices with zero neural weights — then hear an 8 kHz phone codec + 5% packet loss break it.</p>
+        </div>
+      </div>
+
+      <div class="pill-group" id="scene-case-tabs" style="margin-bottom:12px" role="group" aria-label="Select binaural scene">
+        <div class="skeleton-card" style="width:100%;height:38px"></div>
+      </div>
+
+      <div class="lab-shell">
+        <div class="lab-header">
+          <div>
+            <h3 id="lab-scene-title">Loading verified 3D binaural scenes…</h3>
+            <p class="micro-note" id="lab-scene-sub">Fetching <code>data/scene3d_data.json</code> from pure-Rust + ROG RTX 5070 Ti benchmark run.</p>
+          </div>
+          <div class="audio-transport">
+            <button type="button" class="play-btn" id="lab-play-btn" disabled>▶ Play Track</button>
+            <span class="mono-pill" id="lab-time">00.0s / 00.0s</span>
+            <span class="mono-pill" id="lab-channel-badge">Stereo Binaural</span>
+          </div>
+        </div>
+
+        <div class="track-switcher" id="lab-track-switcher" role="group" aria-label="Switch A/B/C/D/E audio track">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <div class="instrument-grid">
+          <!-- Left: 360° GCC-PHAT Polar Spatial Radar -->
+          <div class="studio-box">
+            <div class="studio-top">
+              <span>360° GCC-PHAT Polar Radar</span>
+              <span class="mono-note" style="color:#38D9C0" id="radar-status">0° Target · +55° Interferer</span>
+            </div>
+            <canvas id="radar-canvas" width="340" height="310" aria-label="Synchronized 360 degree GCC-PHAT polar spatial radar"></canvas>
+            <div class="radar-telemetry">
+              <div class="radar-stat"><strong id="rt-az">—°</strong><span>GCC-PHAT Azimuth</span></div>
+              <div class="radar-stat"><strong id="rt-itd">— µs</strong><span>Measured ITD</span></div>
+              <div class="radar-stat"><strong id="rt-ild">— dB</strong><span>Measured ILD</span></div>
+              <div class="radar-stat"><strong id="rt-coh">—</strong><span>Coherence / Overlap</span></div>
+            </div>
+          </div>
+
+          <!-- Right: Stereo Spectrogram/Waveform + L/R Meters + Live FFT -->
+          <div class="studio-box">
+            <div class="studio-top">
+              <span>Stereo L/R Spectrogram &amp; Waveform (click to seek)</span>
+              <span class="mono-note" style="color:#F5C04F" id="lab-track-sdi">—</span>
+            </div>
+            <canvas id="lab-spec-canvas" width="620" height="225" aria-label="Stereo spectrogram and L/R waveform"></canvas>
+            <div class="meters-fft-grid">
+              <div class="lr-meters" aria-label="Real-time Left and Right ear levels">
+                <div class="lr-row">
+                  <span>L</span>
+                  <div class="lr-track"><div class="lr-fill" id="meter-l"></div></div>
+                  <span id="meter-l-db">-∞</span>
+                </div>
+                <div class="lr-row">
+                  <span>R</span>
+                  <div class="lr-track"><div class="lr-fill" id="meter-r"></div></div>
+                  <span id="meter-r-db">-∞</span>
+                </div>
+              </div>
+              <div>
+                <canvas id="lab-fft-canvas" width="430" height="44" aria-label="Live Web Audio stereo FFT spectrum"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AirTen Zero-Alloc Rust Kernel Telemetry -->
+        <div class="kernel-strip" id="kernel-telemetry">
+          <div class="skeleton-card" style="height:56px"></div>
+          <div class="skeleton-card" style="height:56px"></div>
+          <div class="skeleton-card" style="height:56px"></div>
+          <div class="skeleton-card" style="height:56px"></div>
+          <div class="skeleton-card" style="height:56px"></div>
+        </div>
+
+        <!-- Whisper large-v3 Ground Truth vs Hypothesis -->
+        <div class="transcript-compare">
+          <div class="tr-col">
+            <div class="sub-kicker">Ground Truth Foreground Reference (0° Speaker)</div>
+            <p class="tr-text" id="lab-ref-text">—</p>
+          </div>
+          <div class="tr-col">
+            <div class="sub-kicker">Cached Whisper <code>large-v3</code> Hypothesis · <span id="lab-wer-badge">—</span></div>
+            <p class="tr-text" id="lab-hyp-text">—</p>
+          </div>
+        </div>
+        <audio id="scene-audio" preload="auto"></audio>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 5-CONDITION EMPIRICAL BENCHMARK & RUST CIs ==================== -->
+    <section class="panel" id="benchmark">
+      <div class="panel-head">
+        <span class="stage-tag tag-indigo">04 · ROG RTX 5070 Ti GPU Proof · extended-wer-normalizer + Rust Bootstrap</span>
+        <div>
+          <h2>5-Condition Empirical Benchmark: 1-Mic vs. 2-Mic Physics vs. Real Codecs</h2>
+          <p class="panel-sub">Real balanced Dawn Chorus human talker pairs evaluated with cached <code>faster-whisper-large-v3</code>, Joschka's <code>extended-wer-normalizer</code>, and pure-Rust 2,000-draw speaker-clustered 95% confidence intervals.</p>
+        </div>
+      </div>
+
+      <div id="bench-sdi-wrap">
+        <div class="skeleton-block"></div>
+      </div>
+
+      <div class="sub-card">
+        <div class="sub-kicker">Pure-Rust Speaker-Clustered 95% Confidence Intervals vs. 0 pp Release Gate</div>
+        <canvas id="bench-forest-canvas" width="1020" height="290" aria-label="Bootstrap forest plot of speaker-clustered 95% CIs"></canvas>
+        <div class="table-wrap" id="bench-gates-table" style="margin-top:12px">
+          <div class="skeleton-block" style="height:90px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ALL_SCIENCE ROSETTA + LEAN 4.36 AUDIT ==================== -->
+    <section class="panel" id="science-proofs">
+      <div class="panel-head">
+        <span class="stage-tag tag-teal">05 · Verified Literature Grounding &amp; Formal Proof Audit</span>
+        <div>
+          <h2>All_Science Rosetta Operator Unification &amp; Lean 4.36 Theorems</h2>
+          <p class="panel-sub">Every equation, physical constant, and citation below is dynamically loaded from <code>data/science_foundation.json</code> (All_Science Rosetta + arXiv) and <code>data/lean_audit.json</code> (zero-sorry Lean 4.36 + <code>allsci_lean_axiom_audit</code>).</p>
+        </div>
+      </div>
+
+      <!-- Part A: All_Science Rosetta Bridges & Citations -->
+      <div style="margin-bottom:22px">
+        <div class="sub-kicker">All_Science Cross-Domain Rosetta Operator Bridges</div>
+        <div class="rosetta-grid" id="rosetta-bridges">
+          <div class="skeleton-block"></div>
+          <div class="skeleton-block"></div>
+          <div class="skeleton-block"></div>
+        </div>
+
+        <div class="sub-card" style="margin-bottom:14px">
+          <div class="sub-kicker">Governing Equations (12 Verified Laws across 4 Domains)</div>
+          <div class="table-wrap" id="science-equations-table">
+            <div class="skeleton-block" style="height:90px"></div>
+          </div>
+        </div>
+
+        <div class="sub-card" style="margin-bottom:14px">
+          <div class="sub-kicker">Verified Physical Constants &amp; Reference Azimuth Table</div>
+          <div class="table-wrap" id="science-constants-table">
+            <div class="skeleton-block" style="height:90px"></div>
+          </div>
+        </div>
+
+        <div class="sub-card" style="margin-bottom:14px">
+          <div class="sub-kicker">Verified Literature Citations (Physics, Acoustics, Spatial Perception &amp; Codecs)</div>
+          <div class="citation-list" id="science-citations">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+          <div class="trap-list" id="science-traps"></div>
+        </div>
+      </div>
+
+      <!-- Part B: Lean 4.36 Formal Proofs & Axiom Audit Receipt -->
+      <div>
+        <div class="sub-kicker">Machine-Checked Lean 4.36 Proofs &amp; <code>allsci_lean_axiom_audit</code> Receipt</div>
+        <div id="lean-audit-banner">
+          <div class="skeleton-card" style="height:64px;margin-bottom:12px"></div>
+        </div>
+        <div class="theorem-grid" id="lean-theorem-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="report-footer">
+    <div class="shell footer-inner">
+      <span>Hemang Kumawat · Berlin · <code>sonometry</code> 3D Audio-Scene Lab · Pure Rust + All_Science + Lean 4.36</span>
+      <span id="footer-stamp">Interactive physics active · Loading JSON artifacts…</span>
+    </div>
+  </footer>
+
+  <script src="scene3d.js" defer></script>
+  <script src="../provenance.js" defer></script>
+</body>
+</html>

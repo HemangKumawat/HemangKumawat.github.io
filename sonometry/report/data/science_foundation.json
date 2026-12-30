@@ -1,0 +1,593 @@
+{
+  "schema_version": "sonometry-science-foundation-v1.0",
+  "generated_at_berlin": "2026-12-30T09:55:00+01:00",
+  "author_role": "science-architect",
+  "markdown_spec_path": "sonometry/docs/ALL_SCIENCE_3D_ACOUSTICS_FOUNDATION.md",
+  "all_science_provenance": {
+    "engine": "All_Science v6.0 Open OAG",
+    "rosetta_chain_spec_version": "rosetta-spec-v0.3",
+    "rosetta_chain_spec_sha256": "ac6b92094821b50640fd13448fa4bdaa393478b492d3d41d65da22836f08f594",
+    "rosetta_entangle_spec_sha256": "90a7f41ab39994f00395986a9025c3784e624d9d0322ca3d2640dfbf121f8ce3",
+    "indexed_fields_count": 11,
+    "indexed_cards_count": 5499,
+    "entangled_field_pairs_count": 18,
+    "rosetta_operators_in_chain_spec": 66,
+    "rosetta_typed_carriers": 27,
+    "rosetta_operators_in_catalog": 91,
+    "gate_g8_verified_operators": "62/62",
+    "gate_g8_negative_atlas_rejection_rate": 1.0,
+    "gate_g8_live_corpus_blocks": {
+      "neg:bem_3shell_vs_fem_anisotropic": 540,
+      "neg:dempster_q_or_penalized_map_vs_marginal_likelihood": 2102,
+      "neg:mne_software_vs_operator": 320
+    },
+    "openalex_field_profiles_queried": [
+      {
+        "field": "Physics and Astronomy",
+        "works_harvested": 573,
+        "subfields_covered": 8,
+        "distinct_ror_labs": 290
+      },
+      {
+        "field": "Engineering",
+        "works_harvested": 592,
+        "subfields_covered": 13,
+        "distinct_ror_labs": 342
+      },
+      {
+        "field": "Neuroscience",
+        "works_harvested": 590,
+        "subfields_covered": 8,
+        "distinct_ror_labs": 329
+      },
+      {
+        "field": "Computer Science",
+        "works_harvested": 568,
+        "subfields_covered": 11,
+        "distinct_ror_labs": 308
+      }
+    ]
+  },
+  "physical_constants": {
+    "speed_of_sound_m_s": 343.0,
+    "speed_of_sound_mm_s": 343000,
+    "temperature_c": 20.0,
+    "head_radius_m": 0.0875,
+    "head_radius_mm": 87.5,
+    "mic_spacing_m": 0.175,
+    "mic_spacing_mm": 175,
+    "spatial_aliasing_hz": 980.0,
+    "brown_duda_omega0_rad_s": 7840.0,
+    "brown_duda_f0_hz": 1247.77,
+    "brown_duda_tau0_us": 127.55,
+    "brown_duda_alpha_min": 0.1,
+    "brown_duda_theta_min_deg": 150.0,
+    "brown_duda_theta_min_rad": 2.617993878,
+    "itd_max_woodworth_us": 655.82,
+    "itd_max_woodworth_path_m": 0.224945,
+    "itd_max_planar_us": 510.20,
+    "itd_max_kuhn_lf_us": 765.31,
+    "canonical_foreground_azimuth_deg": 0.0,
+    "canonical_interferer_azimuth_deg": 55.0,
+    "interferer_55deg_itd_ws_us": 453.85,
+    "interferer_55deg_itd_planar_us": 417.93,
+    "interferer_55deg_ild_1khz_db": 4.71,
+    "interferer_55deg_ild_4khz_db": 14.68,
+    "telecom_amr_nb_sr_hz": 8000,
+    "telecom_amr_nb_nyquist_hz": 4000,
+    "telecom_amr_nb_passband_hz": [300, 3400],
+    "gilbert_elliott_5pct_burst2p5": {
+      "frame_ms": 20,
+      "target_loss_rate": 0.05,
+      "mean_burst_packets": 2.5,
+      "mean_burst_ms": 50.0,
+      "p_gb": 0.02105,
+      "p_bg": 0.40
+    },
+    "azimuth_lookup_table": [
+      {"azimuth_deg": 0, "itd_ws_us": 0.0, "itd_planar_us": 0.0, "itd_kuhn_lf_us": 0.0, "alpha_right": 0.756, "alpha_left": 0.756, "ild_1khz_db": 0.0, "ild_4khz_db": 0.0, "ild_hf_asymptote_db": 0.0},
+      {"azimuth_deg": 15, "itd_ws_us": 132.81, "itd_planar_us": 132.05, "itd_kuhn_lf_us": 198.08, "alpha_right": 1.050, "alpha_left": 0.492, "ild_1khz_db": 1.70, "ild_4khz_db": 5.49, "ild_hf_asymptote_db": 6.59},
+      {"azimuth_deg": 30, "itd_ws_us": 261.12, "itd_planar_us": 255.10, "itd_kuhn_lf_us": 382.65, "alpha_right": 1.344, "alpha_left": 0.281, "ild_1khz_db": 3.13, "ild_4khz_db": 10.33, "ild_hf_asymptote_db": 13.58},
+      {"azimuth_deg": 45, "itd_ws_us": 380.74, "itd_planar_us": 360.77, "itd_kuhn_lf_us": 541.15, "alpha_right": 1.608, "alpha_left": 0.146, "ild_1khz_db": 4.19, "ild_4khz_db": 13.54, "ild_hf_asymptote_db": 20.81},
+      {"azimuth_deg": 55, "itd_ws_us": 453.85, "itd_planar_us": 417.93, "itd_kuhn_lf_us": 626.90, "alpha_right": 1.756, "alpha_left": 0.105, "ild_1khz_db": 4.71, "ild_4khz_db": 14.68, "ild_hf_asymptote_db": 24.45},
+      {"azimuth_deg": 60, "itd_ws_us": 488.07, "itd_planar_us": 441.85, "itd_kuhn_lf_us": 662.77, "alpha_right": 1.819, "alpha_left": 0.100, "ild_1khz_db": 4.92, "ild_4khz_db": 15.01, "ild_hf_asymptote_db": 25.19},
+      {"azimuth_deg": 90, "itd_ws_us": 655.82, "itd_planar_us": 510.20, "itd_kuhn_lf_us": 765.31, "alpha_right": 2.000, "alpha_left": 0.281, "ild_1khz_db": 5.31, "ild_4khz_db": 13.66, "ild_hf_asymptote_db": 17.03}
+    ]
+  },
+  "domain_unification": [
+    {
+      "id": "domain_1_bioem_fem",
+      "title": "3D Head-Mesh BioEM FEM (Local Subtraction)",
+      "pde": "-div(sigma * grad(u)) = div(j_p)",
+      "split": "u = chi * u_inf + u_corr  (u_direct + u_boundary)",
+      "plain_english": "In brain EEG/MEG physics, a neuron dipole creates a sharp field spike right at the source plus smooth boundary voltages bouncing off skull and scalp tissue. Local Subtraction isolates the analytical spike locally so the 3D mesh solver only solves the smooth boundary correction.",
+      "anchor_work": "Hemang M.Sc. Thesis (Wolters Group, Münster) & BioEM-RS; Höltershinken et al., SIAM J. Sci. Comput. 2025"
+    },
+    {
+      "id": "domain_2_helmholtz_hrtf",
+      "title": "TU Berlin HUTUBS 3D Head-Mesh HRTF & Helmholtz Room Acoustics",
+      "pde": "(Laplacian + k^2) p = -q,  k = 2*pi*f/c",
+      "split": "p = p_direct + p_boundary  (Image-Source Method + Head Scattering)",
+      "plain_english": "Sound in a room obeys the exact same PDE with a wave frequency term k^2. The microphone hears a crisp direct wave from the speaker's mouth (p_direct) plus mirrored wall echoes (p_boundary) bent around the 3D head — delaying the far ear (ITD) and shadowing high frequencies (ILD).",
+      "anchor_work": "TU Berlin HUTUBS (Brinkmann et al. 2019), Allen & Berkley (1979), Woodworth & Schlosberg (1954), Brown & Duda (1998)"
+    },
+    {
+      "id": "domain_3_zero_alloc_spatial",
+      "title": "Zero-Allocation 3D Audio-Scene Perception & Spatial Separation",
+      "pde": "Y(f,t) = a(theta_1,f) S_1 + a(theta_2,f) S_2",
+      "split": "0 deg foreground (ITD=0, ILD=0) vs +55 deg interferer (ITD=454 us, ILD=4.7-14.7 dB)",
+      "plain_english": "With 1 microphone, two overlapping voices share the exact same 300-3400 Hz band, so linear EQ boosts or cuts both equally. With 2 spaced microphones, wave arrival timing (GCC-PHAT) and head shadow (ILD) tag every time-frequency bin with a direction — unmixing voices purely from physics inside a pre-allocated zero-malloc Rust arena.",
+      "anchor_work": "Knapp & Carter (1976), Roman et al. (2003), Yilmaz & Rickard (2004), AirTen-style fixed-arena Rust DSP"
+    },
+    {
+      "id": "domain_4_codec_sim2real",
+      "title": "Real-Codec Sim-to-Real Gap & Bursty Packet Loss",
+      "pde": "y_rx = L_GE(Codec(p_direct + p_boundary))",
+      "split": "Clean studio (48 kHz) vs VoIP Opus 16k vs 8 kHz telecom + 5% bursty Gilbert-Elliott dropout",
+      "plain_english": "Lab benchmarks break on real phone lines: 8 kHz codecs slice off consonant hiss and high-frequency ILD cues above 3.4 kHz, while Gilbert-Elliott bursts drop 50 ms chunks right across syllable onsets. Pooled average WER also hides 2.86x human-vs-TTS gaps unless gated with speaker-clustered CIs.",
+      "anchor_work": "Valin et al. RFC 6716 (Opus), 3GPP TS 26.071 (AMR-NB), Gilbert (1960) & Elliott (1963), Dawn Chorus multi-room eval"
+    }
+  ],
+  "rosetta_bridges": [
+    {
+      "id": "bridge_fem_to_tikhonov",
+      "operator_ids": ["op:elliptic_fem_stiffness", "op:euler_lagrange_first_variation", "op:tikhonov_linear_inverse"],
+      "chain_status": "DIRECT_CERTIFIED",
+      "direct_certified_count": 5,
+      "repaired_chain_count": 8,
+      "title": "3D Elliptic FEM Stiffness -> Regularized Minimum-Norm / Wiener Inverse",
+      "equation_normal_form": "K = sum_T K_T >= 0  ==>  (A^T A + lam I)^-1 A^T = A^T (A A^T + lam I)^-1",
+      "lean_theorems": [
+        "AllScience.GeneratedRosetta.fem_element_sum_psd",
+        "AllScience.Rosetta.ridge_tikhonov_eq_mne"
+      ],
+      "domains_bridged": ["eeg-meg-source-imaging", "computational-science-numerical", "cryo-em-reconstruction", "3d-room-acoustics"],
+      "acoustic_bridge_note": "Links BioEM tetrahedral FEM head assembly directly to linear L2 Tikhonov / Wiener spatial filtering under one Woodbury push-through identity."
+    },
+    {
+      "id": "bridge_fem_to_greens_repaired",
+      "operator_ids": ["op:elliptic_fem_stiffness", "adapter:dirichlet_grounding_pin", "op:greens_resolvent_krr_representer"],
+      "chain_status": "BLOCKED_THEN_REPAIRED",
+      "blocked_trap_path_count": 4,
+      "repaired_chain_count": 13,
+      "blocked_by_trap": "neg:same_lambda_tikhonov_shift_vs_krr_resolvent",
+      "repair_adapter": "adapter:dirichlet_grounding_pin",
+      "title": "Singular Elliptic Stiffness -> Dirichlet Reference Pin -> Discrete Green Resolvent",
+      "equation_normal_form": "K*1 = 0 (psd, spd=0)  --[Dirichlet pin]-->  K_red > 0  ==>  (I + lam L)^-1 = K(K + lam I)^-1",
+      "lean_theorems": [
+        "AllScience.GeneratedRosetta.fem_element_sum_psd",
+        "AllScience.Campaign2.Q2_02.anisotropic_p1_element_sum_spd",
+        "AllScience.ExtendedRosetta.P3_08.AllScience.Rosetta.singular_laplacian_not_unital_inverse"
+      ],
+      "domains_bridged": ["eeg-meg-source-imaging", "numerical-pde-elliptic", "3d-room-acoustics"],
+      "acoustic_bridge_note": "Both Neumann-boundary EEG potentials and rigid-wall k=0 acoustic pressure modes carry a constant nullspace that must be grounded/damped before Green-function inversion."
+    },
+    {
+      "id": "bridge_dft_parseval_wiener",
+      "operator_ids": ["op:circulant_dft_cyclic_convolution", "op:parseval_plancherel_unitary_energy", "op:tikhonov_linear_inverse"],
+      "chain_status": "DIRECT_CERTIFIED",
+      "direct_certified_count": 3,
+      "repaired_chain_count": 0,
+      "title": "Unitary DFT Convolution -> Parseval Energy Isometry -> Spectral Wiener Masking",
+      "equation_normal_form": "C = F^H diag(F c) F  ==>  ||U x||_2^2 = ||x||_2^2  ==>  W(f) = S_ss / (S_ss + S_nn)",
+      "lean_theorems": [
+        "AllScience.Rosetta.circulant_2x2_eigenvectors",
+        "AllScience.ExtendedRosetta.P3_03.AllScience.Rosetta.forward_euler_rotation_doubles_l2",
+        "AllScience.Rosetta.ridge_tikhonov_eq_mne"
+      ],
+      "domains_bridged": ["signal-processing", "computational-science-numerical", "3d-spatial-audio"],
+      "acoustic_bridge_note": "Certifies zero-padded STFT GCC-PHAT, Parseval direct/boundary energy conservation (DRR), and frequency-bin Wiener spatial masking inside fixed-size FFT buffers."
+    },
+    {
+      "id": "bridge_helmholtz_hodge",
+      "operator_ids": ["op:helmholtz_hodge_decomposition"],
+      "chain_status": "VERIFIED_OPERATOR",
+      "title": "Orthogonal Helmholtz-Hodge 3-Slot Decomposition (Grad + Curl + Harmonic)",
+      "equation_normal_form": "omega = d(phi) + delta(psi) + h,  with mutual orthogonality",
+      "lean_theorems": [
+        "AllScience.ExtendedRosetta.P10_01.AllScience.ExtendedRosetta.P10_01.helmholtz_hodge_orthogonal_triangle"
+      ],
+      "domains_bridged": ["computational-science-numerical", "theoretical-physics-math", "3d-helmholtz-acoustics"],
+      "acoustic_bridge_note": "Formalizes orthogonal field decomposition and guards against dropping boundary/harmonic components (neg:two_term_helmholtz_drops_harmonic)."
+    },
+    {
+      "id": "bridge_causal_streaming_ssd",
+      "operator_ids": ["op:ssd_1ss_causal_linear_attention", "op:kalman_gp_3dvar_map"],
+      "chain_status": "VERIFIED_OPERATOR",
+      "title": "Strictly Causal 1-Semiseparable Streaming Filter & State-Space Duality",
+      "equation_normal_form": "y_t = sum_{s <= t} (prod_{i=s+1}^t a_i)(C_t . B_s) x_s  (lower-triangular causal filtration)",
+      "lean_theorems": [
+        "AllScience.Rosetta.ssd_unroll_eq_semiseparable_mask",
+        "AllScience.Rosetta.kalman_gain_eq_gp_posterior_map"
+      ],
+      "domains_bridged": ["computational-science-numerical", "eeg-meg-source-imaging", "realtime-streaming-dsp"],
+      "acoustic_bridge_note": "Maps directly to AirTen-style strictly causal frame-by-frame audio processing (no future-frame lookahead leakage)."
+    },
+    {
+      "id": "bridge_perron_gilbert_elliott",
+      "operator_ids": ["op:perron_frobenius_markov_r0_pagerank"],
+      "chain_status": "VERIFIED_OPERATOR",
+      "title": "Perron-Frobenius Markov Stationary Law -> Gilbert-Elliott Packet Loss",
+      "equation_normal_form": "P^T pi = pi, 1^T pi = 1  ==>  pi_B = p_GB / (p_GB + p_BG), E[L_burst] = 1 / p_BG",
+      "lean_theorems": [
+        "AllScience.ExtendedRosetta.P3_06.AllScience.Rosetta.open_leontief_output_not_perron_vector"
+      ],
+      "domains_bridged": ["probability-markov-chains", "telecom-voip-eval"],
+      "acoustic_bridge_note": "Certifies the exact stationary dropout fraction and burst-length expectation for VoIP packet-loss stress tests."
+    }
+  ],
+  "equations": [
+    {
+      "id": "eq_01_bioem_local_subtraction",
+      "domain": "domain_1_bioem_fem",
+      "title": "BioEM Local Subtraction Decomposition",
+      "latex": "-\\nabla\\cdot(\\sigma\\nabla u)=\\nabla\\cdot\\mathbf{j}^p,\\quad u = \\chi u^\\infty + u^{\\mathrm{corr}} \\equiv u_{\\mathrm{direct}} + u_{\\mathrm{boundary}}",
+      "ascii": "-div(sigma * grad(u)) = div(j_p);  u = chi * u_inf + u_corr = u_direct + u_boundary",
+      "plain_english": "Splits the 3D head potential into an analytical localized source singularity plus a smooth mesh-solved boundary correction.",
+      "lean_invariant_ref": "local_subtraction_helmholtz_linearity"
+    },
+    {
+      "id": "eq_02_helmholtz_pde",
+      "domain": "domain_2_helmholtz_hrtf",
+      "title": "3D Acoustic Helmholtz Equation",
+      "latex": "(\\nabla^2 + k^2)\\,p(\\mathbf{x},\\omega) = -q(\\mathbf{x},\\omega),\\quad k = \\frac{\\omega}{c} = \\frac{2\\pi f}{c}",
+      "ascii": "(Laplacian + k^2) p(x, w) = -q(x, w),  k = 2*pi*f / c  (c = 343 m/s)",
+      "plain_english": "Governing wave equation for 3D room pressure fields and head-mesh HRTF scattering; reduces to EEG Poisson as k -> 0.",
+      "lean_invariant_ref": "local_subtraction_helmholtz_linearity"
+    },
+    {
+      "id": "eq_03_allen_berkley_ism",
+      "domain": "domain_2_helmholtz_hrtf",
+      "title": "Allen-Berkley Image-Source Decomposition",
+      "latex": "p(t) = \\underbrace{\\frac{1}{4\\pi R_0}\\delta\\!\\left(t - \\frac{R_0}{c}\\right)}_{p_{\\mathrm{direct}}} + \\underbrace{\\sum_{\\mathbf{m}\\neq\\mathbf{0}} \\frac{\\mathcal{R}(\\mathbf{m})}{4\\pi R_{\\mathbf{m}}}\\delta\\!\\left(t - \\frac{R_{\\mathbf{m}}}{c}\\right)}_{p_{\\mathrm{boundary}}}",
+      "ascii": "p(t) = p_direct + p_boundary = (1/(4*pi*R0))*delta(t - R0/c) + sum_{m!=0} (R_m/(4*pi*Rm))*delta(t - Rm/c)",
+      "plain_english": "Exact acoustic twin of Local Subtraction: one crisp free-space direct path plus mirrored image-source reflections from room walls.",
+      "lean_invariant_ref": "direct_boundary_energy_conservation"
+    },
+    {
+      "id": "eq_04_woodworth_itd",
+      "domain": "domain_2_helmholtz_hrtf",
+      "title": "Woodworth-Schlosberg Spherical-Head ITD",
+      "latex": "\\tau_{\\mathrm{WS}}(\\theta) = \\operatorname{sgn}(\\theta)\\,\\frac{a}{c}\\bigl(\\sin|\\theta| + |\\theta|\\bigr),\\quad |\\theta|\\le\\frac{\\pi}{2},\\quad |\\tau_{\\mathrm{WS}}| \\le 655.82\\,\\mu\\mathrm{s}",
+      "ascii": "tau_WS(theta) = sgn(theta) * (a/c) * (sin|theta| + |theta|),  a=0.0875 m, c=343 m/s",
+      "plain_english": "Interaural time delay accounting for sound creeping around the curved skull; reaches 453.85 us at 55 deg and 655.82 us at 90 deg.",
+      "lean_invariant_ref": "itd_causality_bound"
+    },
+    {
+      "id": "eq_05_brown_duda_ild",
+      "domain": "domain_2_helmholtz_hrtf",
+      "title": "Brown-Duda Head-Shadowing Shelf Filter (Continuous & Bilinear Digital)",
+      "latex": "H_{\\mathrm{hs}}(s,\\theta_{\\mathrm{ear}}) = \\frac{\\alpha(\\theta_{\\mathrm{ear}})s + \\omega_0}{s + \\omega_0},\\quad \\omega_0=\\frac{2c}{a},\\quad \\alpha(\\theta_{\\mathrm{ear}}) = \\left(1+\\frac{\\alpha_{\\min}}{2}\\right) + \\left(1-\\frac{\\alpha_{\\min}}{2}\\right)\\cos\\!\\left(\\frac{\\theta_{\\mathrm{ear}}}{\\theta_{\\min}}\\pi\\right)",
+      "ascii": "H_hs(z) = (b0 + b1*z^-1)/(1 + a1*z^-1); kappa=w0/(2*fs); b0=(a+kappa)/(1+kappa), b1=(kappa-a)/(1+kappa), a1=(kappa-1)/(1+kappa)",
+      "plain_english": "Low frequencies diffract around the head with 0 dB ILD, while frequencies above ~1.25 kHz are shadowed by up to 20 dB at the far ear.",
+      "lean_invariant_ref": "itd_causality_bound"
+    },
+    {
+      "id": "eq_06_gcc_phat",
+      "domain": "domain_3_zero_alloc_spatial",
+      "title": "Knapp-Carter GCC-PHAT Broadband DOA",
+      "latex": "R_{LR}^{\\mathrm{PHAT}}(\\tau) = \\mathcal{F}^{-1}\\!\\left\\{\\frac{X_L(f)X_R^*(f)}{|X_L(f)X_R^*(f)|+\\epsilon}\\right\\}(\\tau),\\quad \\hat{\\tau}=\\arg\\max_{|\\tau|\\le\\tau_{\\max}} R_{LR}^{\\mathrm{PHAT}}(\\tau)",
+      "ascii": "R_PHAT(tau) = IFFT( (X_L * conj(X_R)) / (|X_L * conj(X_R)| + eps) )",
+      "plain_english": "Normalizes magnitude spectrum so room echo coloration drops out and only the sharp inter-ear phase slope peaks at the talker's delay.",
+      "lean_invariant_ref": "itd_causality_bound"
+    },
+    {
+      "id": "eq_07_spatial_aliasing",
+      "domain": "domain_3_zero_alloc_spatial",
+      "title": "2-Mic Spatial Aliasing Ceiling",
+      "latex": "f_{\\mathrm{alias}} = \\frac{c}{2d} = \\frac{343.0}{2\\times 0.175} = 980.0\\,\\mathrm{Hz}\\quad\\Longleftrightarrow\\quad 2 d f \\le c",
+      "ascii": "f_alias = c / (2 * d) = 980.0 Hz  <=>  2 * d * f <= c",
+      "plain_english": "Above 980 Hz half a wavelength is shorter than the 17.5 cm ear spacing, so single-frequency phase wraps; broadband GCC-PHAT + high-frequency ILD break the ambiguity.",
+      "lean_invariant_ref": "spatial_aliasing_nyquist_bound"
+    },
+    {
+      "id": "eq_08_one_mic_sir_invariance",
+      "domain": "domain_3_zero_alloc_spatial",
+      "title": "Why 1-Mic LTI EQ Cannot Separate Co-Channel Speech",
+      "latex": "Y=H_1 S_1 + H_2 S_2 \\implies \\mathrm{SIR}_{\\mathrm{out}}(f,t) = \\frac{|W(f)H_1 S_1|^2}{|W(f)H_2 S_2|^2} = \\mathrm{SIR}_{\\mathrm{in}}(f,t)\\quad (M=1 < K=2)",
+      "ascii": "SIR_out(f,t) = |W(f)*H1*S1|^2 / |W(f)*H2*S2|^2 = SIR_in(f,t) for any LTI filter W(f) != 0",
+      "plain_english": "Any fixed EQ filter multiplies both overlapping voices by the exact same gain at every frequency, leaving their ratio completely unchanged.",
+      "lean_invariant_ref": "single_mic_underdetermined"
+    },
+    {
+      "id": "eq_09_two_mic_spatial_mask",
+      "domain": "domain_3_zero_alloc_spatial",
+      "title": "Pure-Physics 2-Mic Delay-and-Sum + IPD/ILD Coherence Mask",
+      "latex": "\\hat{S}_0(f,t) = \\max\\!\\left(M_{\\min},\\;\\gamma_{LR}^+(f,t)\\,e^{-\\Delta\\phi^2/(2\\sigma_\\phi^2)-\\mathrm{ILD}_{\\mathrm{dB}}^2/(2\\sigma_L^2)}\\right)\\cdot\\frac{X_L(f,t)+X_R(f,t)}{2}",
+      "ascii": "S0_hat = max(M_min, Re(X_L*conj(X_R))_+ / (|X_L||X_R|+eps) * exp(-ipd^2/(2*sig_p^2) - ild_db^2/(2*sig_l^2))) * 0.5*(X_L+X_R)",
+      "plain_english": "Passes sound arriving simultaneously at both ears with equal level (0 deg foreground) and suppresses off-axis speech (+55 deg) with zero neural weights.",
+      "lean_invariant_ref": "multi_mic_rank_feasibility"
+    },
+    {
+      "id": "eq_10_zero_alloc_arena",
+      "domain": "domain_3_zero_alloc_spatial",
+      "title": "AirTen-Style Pre-Allocated Fixed Arena Invariant",
+      "latex": "B_{\\mathrm{fft}} + B_{\\mathrm{window}} + B_{\\mathrm{spec}} + B_{\\mathrm{delay}} \\le B_{\\mathrm{arena}} \\implies \\mathrm{allocs}(\\mathrm{process\\_frame}) = 0",
+      "ascii": "fftBuf + windowBuf + specBuf + delayBuf <= arenaCap  =>  heap_allocs(process_frame) = 0",
+      "plain_english": "All FFT, window, spectrum, and delay buffers are allocated once at init so the real-time audio callback never touches the system heap.",
+      "lean_invariant_ref": "zero_alloc_arena_safety"
+    },
+    {
+      "id": "eq_11_codec_bandwidth_ceiling",
+      "domain": "domain_4_codec_sim2real",
+      "title": "Telecom Codec Effective Bandwidth Ceiling",
+      "latex": "B_{\\mathrm{eff}} \\le \\min\\bigl(f_{\\mathrm{Nyquist,codec}},\\; f_{\\mathrm{Nyquist,container}}\\bigr)",
+      "ascii": "BW_eff <= min(codecNyquist, containerNyquist)  (AMR-NB: 4000 Hz Nyquist, 300-3400 Hz passband)",
+      "plain_english": "Upsampling an 8 kHz phone call into a 48 kHz WAV container cannot restore lost fricative or high-frequency ILD information above 4 kHz.",
+      "lean_invariant_ref": "codec_bandwidth_ceiling"
+    },
+    {
+      "id": "eq_12_gilbert_elliott_loss",
+      "domain": "domain_4_codec_sim2real",
+      "title": "Gilbert-Elliott 2-State Bursty Packet-Loss Channel",
+      "latex": "P=\\begin{pmatrix}1-p_{GB}&p_{GB}\\\\p_{BG}&1-p_{BG}\\end{pmatrix},\\quad \\pi_B=\\frac{p_{GB}}{p_{GB}+p_{BG}},\\quad \\mathbb{E}[L_{\\mathrm{burst}}]=\\frac{1}{p_{BG}}",
+      "ascii": "pi_B = p_GB / (p_GB + p_BG); E[L_burst] = 1 / p_BG  (5% loss, 2.5-pkt burst => p_BG=0.40, p_GB=0.02105)",
+      "plain_english": "Real VoIP packet losses cluster in 40-60 ms bursts rather than isolated random drops, erasing whole stop consonants and syllable onsets.",
+      "lean_invariant_ref": "gilbert_elliott_packet_preservation"
+    }
+  ],
+  "negative_traps": [
+    {
+      "id": "neg:bem_3shell_vs_fem_anisotropic",
+      "failure_class": "operator_topology_mismatch",
+      "blocked_operators": ["op:elliptic_fem_stiffness", "op:graph_laplacian_nonneg_weights"],
+      "live_corpus_blocks": 540,
+      "lean_evidence_ref": "QuckieMasters/proof/FemForwardInvariants.lean",
+      "allsci_reason": "3-shell isotropic BEM cannot represent skull spongiosa/compacta anisotropy, CSF compartments, or skull holes; treating BEM as FEM hides 5-15 mm localization bias.",
+      "acoustic_3d_implication": "Analytical spherical-head models (Woodworth-Schlosberg / Brown-Duda) capture horizontal ITD/ILD cleanly but do NOT replace individual 3D head+pinna mesh BEM/FEM HRTFs (TU Berlin HUTUBS) for elevation pinna notches and front-back disambiguation."
+    },
+    {
+      "id": "neg:two_term_helmholtz_drops_harmonic",
+      "failure_class": "topology_omission",
+      "blocked_operators": ["op:helmholtz_hodge_decomposition"],
+      "lean_evidence_ref": "All_Science/proof/ExtendedRosettaWaveE.lean",
+      "allsci_reason": "A two-term Helmholtz solver omitting the harmonic slot succeeds on filled faces but fails on cycles/multiply-connected domains.",
+      "acoustic_3d_implication": "Evaluating speech models on anechoic direct-wave audio (p_direct) drops boundary reflections and standing room modes (p_boundary), overstating real-room ASR accuracy."
+    },
+    {
+      "id": "neg:toeplitz_whittle_vs_circulant_dft",
+      "failure_class": "boundary_condition_mismatch",
+      "blocked_operators": ["op:circulant_dft_cyclic_convolution"],
+      "lean_evidence_ref": "All_Science/proof/ExactRosettaBridges.lean",
+      "allsci_reason": "Finite-window Toeplitz operators are not diagonalized by the periodic unitary DFT without boundary wrap-around error.",
+      "acoustic_3d_implication": "Linear room-IR convolution and GCC-PHAT cross-correlation require >=2N zero-padding so cyclic FFT wrap-around does not inject phantom negative-lag reflections."
+    },
+    {
+      "id": "neg:ctf_phase_flip_or_division_inverts_symbol",
+      "failure_class": "spectral_null_noninvertibility",
+      "blocked_operators": ["op:fourier_convolution_toeplitz_symbol"],
+      "lean_evidence_ref": "All_Science/proof/ExtendedRosettaWaveE.lean",
+      "allsci_reason": "Pointwise symbol division is undefined at spectral zeros and cannot recover energy annihilated by the forward transfer function.",
+      "acoustic_3d_implication": "Naive inverse room-EQ blows up on room cancellation notches (motivating CamillaDSP [-12, +3] dB safety clamps) and 1-mic LTI filtering cannot invert co-channel multi-talker interference."
+    },
+    {
+      "id": "neg:same_lambda_tikhonov_shift_vs_krr_resolvent",
+      "failure_class": "mathematical_precondition_mismatch",
+      "blocked_operators": ["op:greens_resolvent_krr_representer"],
+      "lean_evidence_ref": "All_Science/proof/ExtendedRosettaWaveA.lean",
+      "allsci_reason": "Singular PSD stiffness/Laplacian operators (K*1=0) violate SPD preconditions; (I + lam L)^-1 != (L + lam I)^-1 except at lam=1.",
+      "acoustic_3d_implication": "Requires explicit Dirichlet grounding (adapter:dirichlet_grounding_pin) in FEM solvers and nonzero damping floor M_min/eps in acoustic Wiener masking."
+    },
+    {
+      "id": "neg:rts_smoother_vs_causal_ssd",
+      "failure_class": "measurability_double_dipping",
+      "blocked_operators": ["op:ssd_1ss_causal_linear_attention"],
+      "lean_evidence_ref": "All_Science/proof/ExactRosettaBridges.lean",
+      "allsci_reason": "Two-pass / bidirectional smoothers depend on future observations y_{>t} whereas causal streaming filters are strictly lower-triangular.",
+      "acoustic_3d_implication": "Real-time Voice AI kernels (AirTen / Scene3dKernel) must benchmark strictly causal single-frame streaming latency, never conflating offline bidirectional separation scores with live call performance."
+    },
+    {
+      "id": "neg:marginal_split_conformal_is_conditional_coverage",
+      "failure_class": "subgroup_coverage_collapse",
+      "blocked_operators": ["op:exchangeability_split_conformal_coverage"],
+      "lean_evidence_ref": "All_Science/proof/ExtendedRosettaWaveA.lean",
+      "allsci_reason": "Valid marginal coverage across a pooled dataset can coexist with severe conditional failure on minority/harder strata.",
+      "acoustic_3d_implication": "Dawn Chorus pooled WER (19.92%) hides a 2.86x real-human vs machine-TTS gap (25.97% vs 9.07%), proving release gates must stratify by speaker/room/codec with speaker-clustered CIs."
+    },
+    {
+      "id": "neg:mne_software_vs_operator",
+      "failure_class": "homonym_slot_collision",
+      "blocked_operators": ["op:tikhonov_linear_inverse"],
+      "live_corpus_blocks": 320,
+      "lean_evidence_ref": "All_Science/tests/test_primitives.py::test_homonym_mne_software_vs_algorithm_disambiguation",
+      "allsci_reason": "Equating a software suite (MNE-Python) with a single mathematical estimator (L2-MNE) corrupts benchmark attribution.",
+      "acoustic_3d_implication": "Similarly, reporting a container format (48 kHz WAV) or encoder wrapper (ffmpeg) without specifying effective codec passband (BW99 / Opus 16k SILK vs AMR-NB 8k) corrupts audio eval attribution."
+    }
+  ],
+  "citations": [
+    {
+      "id": "holtershinken2025local",
+      "domain": "domain_1_bioem_fem",
+      "authors": "M. B. Höltershinken, P. Lange, T. Erdbrügger, Y. Buschermöhle, F. Wallois, A. Buyx, S. Pursiainen, J. Vorwerk, C. Engwer, C. H. Wolters",
+      "year": 2025,
+      "title": "The Local Subtraction Approach for EEG and MEG Forward Modeling",
+      "venue": "SIAM Journal on Scientific Computing, 47(1), B160–B189",
+      "doi": "10.1137/23M1582874",
+      "arxiv": "2302.12785v2",
+      "url": "https://doi.org/10.1137/23M1582874",
+      "role": "Primary Local Subtraction FEM singularity-splitting formulation (u = chi*u_inf + u_corr) in Wolters Group / DUNEuro."
+    },
+    {
+      "id": "soderholm2026interplay",
+      "domain": "domain_1_bioem_fem",
+      "authors": "S. Söderholm, J. Lahtinen, S. Pursiainen",
+      "year": 2026,
+      "title": "Forward-Inverse Interplay in FEM-Based EEG Source Imaging: Distributional Signatures of Advanced Source Models and Inverse Solvers",
+      "venue": "arXiv preprint",
+      "doi": null,
+      "arxiv": "2604.20448v4",
+      "url": "https://arxiv.org/abs/2604.20448",
+      "role": "Evaluates FEM forward-model choices (including DUNEuro Local Subtraction) propagating into regularized EEG inverse solutions."
+    },
+    {
+      "id": "brinkmann2019hutubs",
+      "domain": "domain_2_helmholtz_hrtf",
+      "authors": "F. Brinkmann, M. Dinakaran, R. Pelzer, P. Grosche, D. Voss, S. Weinzierl",
+      "year": 2019,
+      "title": "A Cross-Evaluated Database of Measured and Simulated HRTFs Including 3D Head Meshes, Anthropometric Features, and Headphone Impulse Responses (HUTUBS)",
+      "venue": "Journal of the Audio Engineering Society, 67(9), 705–718",
+      "doi": "10.17743/jaes.2019.0024",
+      "dataset_doi": "10.14279/depositonce-8487",
+      "arxiv": null,
+      "url": "https://doi.org/10.17743/jaes.2019.0024",
+      "role": "TU Berlin 96-subject 3D head-mesh acoustic BEM/measured HRTF benchmark directly bridging 3D head meshes to binaural perception."
+    },
+    {
+      "id": "arend2023hrtf",
+      "domain": "domain_2_helmholtz_hrtf",
+      "authors": "J. M. Arend, C. Pörschmann, S. Weinzierl, F. Brinkmann",
+      "year": 2023,
+      "title": "Magnitude-Corrected and Time-Aligned Interpolation of Head-Related Transfer Functions",
+      "venue": "arXiv preprint (TU Berlin Audio Communication Group)",
+      "doi": null,
+      "arxiv": "2303.09966v1",
+      "url": "https://arxiv.org/abs/2303.09966",
+      "role": "Demonstrates separating time-of-arrival phase alignment (ITD) from spectral magnitude (ILD/pinna) during continuous HRTF rendering."
+    },
+    {
+      "id": "allen1979image",
+      "domain": "domain_2_helmholtz_hrtf",
+      "authors": "J. B. Allen, D. A. Berkley",
+      "year": 1979,
+      "title": "Image method for efficiently simulating small-room acoustics",
+      "venue": "Journal of the Acoustical Society of America, 65(4), 943–950",
+      "doi": "10.1121/1.382599",
+      "arxiv": null,
+      "url": "https://doi.org/10.1121/1.382599",
+      "role": "Canonical 3D shoebox Helmholtz image-source room impulse response formulation explicitly splitting p_direct + p_boundary."
+    },
+    {
+      "id": "schlecht2023damping",
+      "domain": "domain_2_helmholtz_hrtf",
+      "authors": "S. J. Schlecht, K. Prawda, R. Rabenstein",
+      "year": 2023,
+      "title": "Damping Density of an Absorptive Shoebox Room Derived from the Image-Source Method",
+      "venue": "arXiv preprint",
+      "doi": null,
+      "arxiv": "2310.07363v1",
+      "url": "https://arxiv.org/abs/2310.07363",
+      "role": "Analytical bridge connecting shoebox image-source reflection counts to room decay distributions and Schroeder/Eyring reverberation."
+    },
+    {
+      "id": "woodworth1954experimental",
+      "domain": "domain_2_helmholtz_hrtf",
+      "authors": "R. S. Woodworth, H. Schlosberg",
+      "year": 1954,
+      "title": "Experimental Psychology (rev. ed.)",
+      "venue": "Holt, Rinehart and Winston, New York",
+      "doi": null,
+      "arxiv": null,
+      "url": null,
+      "role": "Classic spherical-head creeping-wave ITD formula tau(theta) = (a/c)(sin(theta) + theta)."
+    },
+    {
+      "id": "kuhn1977itd",
+      "domain": "domain_2_helmholtz_hrtf",
+      "authors": "G. F. Kuhn",
+      "year": 1977,
+      "title": "Model for the interaural time differences in the azimuthal plane",
+      "venue": "Journal of the Acoustical Society of America, 62(1), 157–167",
+      "doi": "10.1121/1.381498",
+      "arxiv": null,
+      "url": "https://doi.org/10.1121/1.381498",
+      "role": "Derives frequency-dependent spherical diffraction ITD showing low-frequency limit (3a/c)sin(theta) vs high-frequency (2a/c)sin(theta)."
+    },
+    {
+      "id": "brown1998structural",
+      "domain": "domain_2_helmholtz_hrtf",
+      "authors": "C. P. Brown, R. O. Duda",
+      "year": 1998,
+      "title": "A structural model for binaural sound synthesis",
+      "venue": "IEEE Transactions on Speech and Audio Processing, 6(5), 476–488",
+      "doi": "10.1109/89.709673",
+      "arxiv": null,
+      "url": "https://doi.org/10.1109/89.709673",
+      "role": "1-pole/1-zero structural head-shadowing shelf filter (omega_0 = 2c/a, alpha_min = 0.1, theta_min = 150 deg) capturing spherical ILD and antipodal bright spot."
+    },
+    {
+      "id": "knapp1976gcc",
+      "domain": "domain_3_zero_alloc_spatial",
+      "authors": "C. H. Knapp, G. C. Carter",
+      "year": 1976,
+      "title": "The generalized correlation method for estimation of time delay",
+      "venue": "IEEE Transactions on Acoustics, Speech, and Signal Processing, 24(4), 320–327",
+      "doi": "10.1109/TASSP.1976.1162830",
+      "arxiv": null,
+      "url": "https://doi.org/10.1109/TASSP.1976.1162830",
+      "role": "Canonical GCC-PHAT phase-transform cross-correlation for reverberation-robust broadband TDOA/DOA estimation."
+    },
+    {
+      "id": "grondin2018gcc",
+      "domain": "domain_3_zero_alloc_spatial",
+      "authors": "F. Grondin, J. Glass",
+      "year": 2018,
+      "title": "A Study of the Complexity and Accuracy of Direction of Arrival Estimation Methods Based on GCC-PHAT for a Pair of Close Microphones",
+      "venue": "arXiv preprint",
+      "doi": null,
+      "arxiv": "1811.11787v1",
+      "url": "https://arxiv.org/abs/1811.11787",
+      "role": "Benchmarks low-latency parabolic/interpolated GCC-PHAT DOA estimation specifically for compact 2-microphone pairs."
+    },
+    {
+      "id": "roman2003segregation",
+      "domain": "domain_3_zero_alloc_spatial",
+      "authors": "N. Roman, D. Wang, G. J. Brown",
+      "year": 2003,
+      "title": "Speech segregation based on sound localization",
+      "venue": "Journal of the Acoustical Society of America, 114(4), 2236–2252",
+      "doi": "10.1121/1.1610463",
+      "arxiv": null,
+      "url": "https://doi.org/10.1121/1.1610463",
+      "role": "Proves joint ITD+ILD binaural time-frequency masking separates competing talkers even in reverberant rooms."
+    },
+    {
+      "id": "yilmaz2004duet",
+      "domain": "domain_3_zero_alloc_spatial",
+      "authors": "Ö. Yılmaz, S. Rickard",
+      "year": 2004,
+      "title": "Blind separation of speech mixtures via time-frequency masking",
+      "venue": "IEEE Transactions on Signal Processing, 52(7), 1830–1847",
+      "doi": "10.1109/TSP.2004.828896",
+      "arxiv": null,
+      "url": "https://doi.org/10.1109/TSP.2004.828896",
+      "role": "Establishes W-disjoint orthogonality of speech in STFT space, explaining why 2-mic ITD/ILD masks unmix competing talkers while 1-mic LTI filters fail."
+    },
+    {
+      "id": "valin2012opus",
+      "domain": "domain_4_codec_sim2real",
+      "authors": "J.-M. Valin, K. Vos, T. Terriberry",
+      "year": 2012,
+      "title": "Definition of the Opus Audio Codec (RFC 6716)",
+      "venue": "IETF Standards Track RFC 6716",
+      "doi": "10.17487/RFC6716",
+      "arxiv": null,
+      "url": "https://doi.org/10.17487/RFC6716",
+      "role": "Hybrid SILK (LP) + CELT (MDCT) real-time VoIP audio codec standard spanning 6-510 kbps and 8-48 kHz."
+    },
+    {
+      "id": "drude2021opus_asr",
+      "domain": "domain_4_codec_sim2real",
+      "authors": "L. Drude, J. Heymann, A. Schwarz, J.-M. Valin",
+      "year": 2021,
+      "title": "Multi-channel Opus compression for far-field automatic speech recognition with a fixed bitrate budget",
+      "venue": "arXiv preprint",
+      "doi": null,
+      "arxiv": "2106.07994v1",
+      "url": "https://arxiv.org/abs/2106.07994",
+      "role": "Quantifies how low-bitrate Opus coding alters multi-channel spatial phase cues and downstream far-field ASR WER."
+    },
+    {
+      "id": "gilbert1960_elliott1963",
+      "domain": "domain_4_codec_sim2real",
+      "authors": "E. N. Gilbert (1960); E. O. Elliott (1963)",
+      "year": 1960,
+      "title": "Capacity of a Burst-Noise Channel (1960) & Estimates of Error Rates for Codes on Burst-Noise Channels (1963)",
+      "venue": "The Bell System Technical Journal, 39(5), 1253–1265 & 42(5), 1977–1997",
+      "doi": "10.1002/j.1538-7305.1960.tb03959.x",
+      "companion_doi": "10.1002/j.1538-7305.1963.tb00955.x",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/j.1538-7305.1960.tb03959.x",
+      "role": "Canonical 2-state Markov bursty packet-loss channel model for VoIP dropout stress testing (paired with Dissen et al. 2024 arXiv:2406.18928v1 on Whisper packet-loss ASR robustness and 3GPP TS 26.071 AMR-NB)."
+    }
+  ]
+}
