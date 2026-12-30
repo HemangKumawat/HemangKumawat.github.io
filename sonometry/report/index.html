@@ -83,7 +83,7 @@
     <!-- ==================== STAGES 1 & 2: AUDIO PHYSICS ==================== -->
     <section class="panel" id="stage-physics">
       <div class="panel-head">
-        <span class="stage-tag tag-teal">Stages 01 &amp; 02 · Pure Rust (`1,073 files/s`)</span>
+        <span class="stage-tag tag-teal">Stages 01 &amp; 02 · Pure Rust (<code>1,073 files/s</code>)</span>
         <div>
           <h2>Ingest Dedup &amp; Waveform Physics Across All 713 Clips</h2>
           <p class="panel-sub">SHA-256 content hashes, ITU-R BS.1770-4 LUFS/LRA/4× dBTP, active-burst gated loudness, Welch RealFFT BW95/BW99 vs. container Nyquist, and 7-band tonal balance measured once on ingest.</p>
@@ -109,7 +109,7 @@
     <!-- ==================== STAGE 3: ECAPA VOICE LEAKAGE FIREWALL ==================== -->
     <section class="panel" id="stage-leak">
       <div class="panel-head">
-        <span class="stage-tag tag-accent">Stage 03 · SpeechBrain ECAPA-TDNN (GPU `22.4s`)</span>
+        <span class="stage-tag tag-accent">Stage 03 · SpeechBrain ECAPA-TDNN (GPU <code>22.4s</code>)</span>
         <div>
           <h2>Voice-Embedding Leakage Firewall &amp; Noisy-Mix Drift Audit</h2>
           <p class="panel-sub">192-dim L2-normalized speaker embeddings across all 1,163 waveforms catching cross-dataset speaker reuse even when <code>speaker_id</code> metadata is missing or renumbered.</p>
@@ -139,7 +139,7 @@
     <!-- ==================== STAGE 4: MULTI-STT & RUST BOOTSTRAP GATES ==================== -->
     <section class="panel" id="stage-stt">
       <div class="panel-head">
-        <span class="stage-tag tag-indigo">Stage 04 · Cached GPU Multi-STT + `extended-wer-normalizer` + Rust Bootstrap</span>
+        <span class="stage-tag tag-indigo">Stage 04 · Cached GPU Multi-STT + <code>extended-wer-normalizer</code> + Rust Bootstrap</span>
         <div>
           <h2>S/D/I Breakdown, Normalization Inflation &amp; Speaker-Clustered Release Gates</h2>
           <p class="panel-sub">Every transcript cached by <code>(file_sha256, model)</code>, scored with both raw naive WER and Joschka's <code>extended-wer-normalizer v0.8.0</code>, then gated by pure-Rust 2,000-draw speaker-clustered bootstrap CIs.</p>

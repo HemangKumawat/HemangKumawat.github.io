@@ -25,11 +25,11 @@
     hemang_hinglish_voice: '#7C3AED',
   };
   const DS_LABELS = {
-    dawn_chorus_en: 'Dawn Chorus (450)',
-    aic_test_calls_en: 'Test Calls (110)',
-    aic_drive_thru_intercom_en: 'Drive-Thru (34)',
-    voice_focus_examples: 'VF Examples (10)',
-    hemang_hinglish_voice: 'Hinglish Phone (109)',
+    dawn_chorus_en: 'ai-coustics · Dawn Chorus (450)',
+    aic_test_calls_en: 'ai-coustics · Test Calls (110)',
+    aic_drive_thru_intercom_en: 'ai-coustics · Drive-Thru (34)',
+    voice_focus_examples: 'ai-coustics · VF Examples (10)',
+    hemang_hinglish_voice: 'MY DATA · Hinglish Phone (109)',
   };
 
   // Presentation Zoom
@@ -114,7 +114,7 @@
     ctx.fillRect(0, 0, W, H);
 
     const pts = DATA.scatter_points.filter((p) => physFilter === 'all' || p.ds === physFilter);
-    const pL = 62, pR = 24, pT = 22, pB = 42;
+    const pL = 76, pR = 24, pT = 24, pB = 42;
     const isBw = physMode === 'bw_lufs';
     const xMin = isBw ? -55 : -25;
     const xMax = isBw ? -5 : 15;
@@ -138,7 +138,7 @@
       const yv = yMin + (i / 5) * (yMax - yMin);
       const py = yOf(yv);
       ctx.beginPath(); ctx.moveTo(pL, py); ctx.lineTo(W - pR, py); ctx.stroke();
-      ctx.fillText(isBw ? `${yv.toFixed(1)}k` : `${yv.toFixed(0)}%`, 10, py + 4);
+      ctx.fillText(isBw ? `${yv.toFixed(1)}k` : `${yv.toFixed(0)}%`, 26, py + 4);
     }
 
     // Highlight threshold line
@@ -188,14 +188,42 @@
       }
     }
     ctx.globalAlpha = 1;
+
+    // In-canvas color legend (top-right) so My Data vs Public HF sets are unmistakable
+    const legItems = [
+      { k: 'hemang_hinglish_voice', t: 'MY DATA: Hinglish Phone (109)', bold: true },
+      { k: 'dawn_chorus_en', t: 'Public: Dawn Chorus (450)' },
+      { k: 'aic_test_calls_en', t: 'Public: Test Calls (110)' },
+      { k: 'aic_drive_thru_intercom_en', t: 'Public: Drive-Thru (34 · 48kHz lie)' },
+      { k: 'voice_focus_examples', t: 'Public: VF Examples (10)' },
+    ];
+    const lx = W - 266, ly = pT + 6, lw = 240, lh = legItems.length * 18 + 12;
+    ctx.fillStyle = 'rgba(255,255,255,0.93)';
+    ctx.strokeStyle = '#DDD7CA';
+    ctx.lineWidth = 1;
+    ctx.fillRect(lx, ly, lw, lh);
+    ctx.strokeRect(lx, ly, lw, lh);
+    legItems.forEach((it, i) => {
+      const y = ly + 16 + i * 18;
+      ctx.fillStyle = DS_COLORS[it.k];
+      ctx.beginPath(); ctx.arc(lx + 12, y - 4, 4.5, 0, Math.PI * 2); ctx.fill();
+      if (it.k === 'aic_drive_thru_intercom_en') {
+        ctx.strokeStyle = '#18181B'; ctx.lineWidth = 1; ctx.stroke();
+      }
+      ctx.fillStyle = it.bold ? '#5B21B6' : '#18181B';
+      ctx.font = it.bold ? '700 11px Inter, sans-serif' : '500 11px Inter, sans-serif';
+      ctx.fillText(it.t, lx + 23, y);
+    });
   }
 
   function setupPhysicsSection() {
     const host = document.getElementById('phys-ds-filters');
-    const keys = ['all', 'dawn_chorus_en', 'aic_test_calls_en', 'aic_drive_thru_intercom_en', 'voice_focus_examples', 'hemang_hinglish_voice'];
-    host.innerHTML = keys.map((k) =>
-      `<button type="button" class="mini-pill ${k === 'all' ? 'is-active' : ''}" data-ds="${k}">${k === 'all' ? 'All 713 Clips' : DS_LABELS[k]}</button>`
-    ).join('');
+    const keys = ['all', 'hemang_hinglish_voice', 'dawn_chorus_en', 'aic_test_calls_en', 'aic_drive_thru_intercom_en', 'voice_focus_examples'];
+    host.innerHTML = keys.map((k) => {
+      const dot = k === 'all' ? '' : `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${DS_COLORS[k]};${k === 'aic_drive_thru_intercom_en' ? 'border:1.2px solid #18181B;' : ''}"></span>`;
+      const extraStyle = k === 'hemang_hinglish_voice' ? ' style="border-color:#7C3AED;color:#5B21B6;background:#F5F0FF;"' : '';
+      return `<button type="button" class="mini-pill ${k === 'all' ? 'is-active' : ''}" data-ds="${k}"${extraStyle}>${dot}${k === 'all' ? 'All 713 Clips' : DS_LABELS[k]}</button>`;
+    }).join('');
     host.querySelectorAll('.mini-pill').forEach((b) => {
       b.addEventListener('click', () => {
         host.querySelectorAll('.mini-pill').forEach((x) => x.classList.remove('is-active'));
